@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; connect-src 'self' http://localhost:3001 http://127.0.0.1:3001; base-uri 'self'; form-action 'self';" />
+  <title>Client &amp; Admin Portal — Vebzio Studio</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+</head>
+<body class="min-h-screen">
+  <header class="sticky top-0 z-40 glass-header">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <a href="/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:text-brand-500">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Public Site
+        </a>
+        <span class="text-slate-400">|</span>
+        <span class="font-display font-bold text-sm text-slate-900 dark:text-white inline-flex items-center gap-1.5">
+          <i data-lucide="lock" class="w-4 h-4 text-brand-500"></i> Vebzio Studio Portal
+        </span>
+      </div>
+      <button type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme"
+        class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
+        <i data-lucide="sun" data-icon="sun" class="w-4 h-4 hidden"></i>
+        <i data-lucide="moon" data-icon="moon" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <div id="staticModeNotice" class="hidden rounded-2xl border border-amber-500/40 bg-amber-500/10 p-5 text-sm text-amber-800 dark:text-amber-200 flex items-start gap-3">
+      <i data-lucide="shield-alert" class="w-5 h-5 shrink-0 mt-0.5"></i>
+      <div>
+        <div class="font-bold">Static Hosting Mode Detected</div>
+        <p class="text-xs mt-1">
+          The dynamic Backend API (<span class="font-mono">/api/v1/*</span>) is not attached to this static host. Run <span class="font-mono">npm run dev</span> locally or configure <span class="font-mono">VITE_API_BASE_URL</span> to enable live authentication and CRM database management.
+        </p>
+      </div>
+    </div>
+
+    <!-- Unauthenticated Views -->
+    <section id="portalAuthSection" class="grid md:grid-cols-2 gap-6">
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-card">
+        <h1 class="text-xl font-bold text-slate-950 dark:text-white mb-1">Sign In to Portal</h1>
+        <p class="text-xs text-slate-500 mb-5">Access client milestone status or studio lead pipeline (RBAC protected).</p>
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label for="loginEmail" class="block text-xs font-semibold mb-1">Email</label>
+            <input type="email" id="loginEmail" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
+          </div>
+          <div>
+            <label for="loginPassword" class="block text-xs font-semibold mb-1">Password</label>
+            <input type="password" id="loginPassword" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm">Sign In</button>
+        </form>
+
+        <hr class="my-6 border-slate-200 dark:border-slate-800" />
+        <h2 class="text-sm font-bold text-slate-900 dark:text-white mb-2">Password Recovery</h2>
+        <form id="forgotForm" class="flex gap-2">
+          <input type="email" id="forgotEmail" required placeholder="Account email..." aria-label="Password recovery email"
+            class="flex-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-slate-800 text-white text-xs font-semibold hover:bg-slate-700">Send Reset</button>
+        </form>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-card">
+        <div class="flex items-center gap-2 mb-1">
+          <i data-lucide="user-plus" class="w-4 h-4 text-brand-500"></i>
+          <h2 class="text-xl font-bold text-slate-950 dark:text-white">Create Client Account</h2>
+        </div>
+        <p class="text-xs text-slate-500 mb-5">Minimum 10 chars with uppercase, lowercase, number, and symbol (Argon2id hashed).</p>
+        <form id="registerForm" class="space-y-4">
+          <div>
+            <label for="regName" class="block text-xs font-semibold mb-1">Full Name</label>
+            <input type="text" id="regName" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
+          </div>
+          <div>
+            <label for="regEmail" class="block text-xs font-semibold mb-1">Email Address</label>
+            <input type="email" id="regEmail" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
+          </div>
+          <div>
+            <label for="regPassword" class="block text-xs font-semibold mb-1">Password</label>
+            <input type="password" id="regPassword" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-brand-600 text-white font-semibold text-sm">Register Account</button>
+        </form>
+        <div id="portalAuthMessage" role="status" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- Authenticated Dashboard -->
+    <section id="portalDashboardSection" class="hidden space-y-6">
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 id="portalUserName" class="text-xl font-bold text-slate-950 dark:text-white">User</h1>
+          <p id="portalUserMeta" class="text-xs font-mono text-slate-500 mt-0.5"></p>
+        </div>
+        <button type="button" id="logoutBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="log-out" class="w-4 h-4"></i> Sign Out
+        </button>
+      </div>
+
+      <!-- Staff Lead Pipeline (ADMIN / MANAGER only) -->
+      <div id="staffPipelineSection" class="hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-950 dark:text-white">Lead &amp; Consultation Pipeline</h2>
+            <p id="enquiriesTotalBadge" class="text-xs font-mono text-slate-500">0 total enquiries</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="filterStatus" aria-label="Filter by status" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs">
+              <option value="">All Statuses</option>
+              <option value="NEW">NEW</option>
+              <option value="REVIEWING">REVIEWING</option>
+              <option value="SCOPED">SCOPED</option>
+              <option value="PROPOSAL_SENT">PROPOSAL_SENT</option>
+              <option value="WON">WON</option>
+              <option value="ARCHIVED">ARCHIVED</option>
+            </select>
+            <input type="search" id="filterSearch" placeholder="Search name/company..." aria-label="Search enquiries"
+              class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs" />
+            <button type="button" id="applyFiltersBtn" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold">Apply</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] font-mono uppercase text-slate-500">
+                <th class="py-2 pr-4">Client</th>
+                <th class="py-2 pr-4">Solution &amp; City</th>
+                <th class="py-2 pr-4">Brief</th>
+                <th class="py-2 pr-4">Status</th>
+                <th class="py-2 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="enquiriesTableBody"></tbody>
+          </table>
+        </div>
+        <div id="enquiriesEmptyState" class="hidden py-8 text-center text-xs text-slate-500">No enquiries match this filter.</div>
+        <div class="flex justify-end">
+          <button type="button" id="nextPageBtn" disabled class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold disabled:opacity-40">Next Page →</button>
+        </div>
+      </div>
+
+      <!-- Account Deletion (DPDP / GDPR Compliance) -->
+      <div class="rounded-2xl border border-rose-500/30 bg-rose-500/5 p-6 space-y-3">
+        <div class="flex items-center gap-2 text-rose-600 dark:text-rose-400 font-bold text-sm">
+          <i data-lucide="trash-2" class="w-4 h-4"></i> Delete Account &amp; Personal Data
+        </div>
+        <p class="text-xs text-slate-600 dark:text-slate-400">
+          Permanently deletes your portal user credentials, revokes all active sessions, and anonymizes personal contact fields on submitted enquiries.
+        </p>
+        <form id="deleteAccountForm" class="flex flex-wrap gap-3 items-center">
+          <input type="password" id="deleteConfirmPassword" required placeholder="Confirm current password" aria-label="Confirm current password to delete account"
+            class="px-3.5 py-2 rounded-xl border border-rose-300 dark:border-rose-800 bg-white dark:bg-slate-950 text-xs" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">Permanently Delete My Account</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastNotification" role="status" aria-live="polite"
+    class="fixed bottom-5 left-5 z-50 max-w-sm rounded-xl bg-slate-900 text-white border border-slate-700 px-4 py-3 shadow-2xl flex items-center gap-3 text-xs font-medium translate-y-6 opacity-0 pointer-events-none transition duration-200">
+    <span id="toastIndicator" class="h-2.5 w-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toastMessage">Notification</span>
+  </div>
+
+  <script type="module" src="/src/pages/admin.ts"></script>
+</body>
+</html>
+
