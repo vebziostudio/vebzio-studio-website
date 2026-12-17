@@ -4,14 +4,18 @@
   "description": "Remote-first software engineering, static & dynamic websites, web apps, custom software, and IT consulting for Kolhapur, Pune, and Mumbai.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#090D16",
+  "background_color": "#FFFFFF",
   "theme_color": "#4F46E5",
   "icons": [
     {
       "src": "/assets/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
+    },
+    {
+      "src": "/assets/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
   ]
 }
-
