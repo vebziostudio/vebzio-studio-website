@@ -56,6 +56,7 @@ import {
   submitEnquiryLead
 } from '../services/api';
 import { escapeHtml, initThemeController, showToast, trapFocus } from '../utils/dom';
+import { initGtm, trackEvent } from '../utils/gtm';
 
 const LUCIDE_ICON_SET = {
   ArrowRight,
@@ -389,7 +390,14 @@ function initCaseStudies(): void {
     modal.classList.remove('hidden');
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('overflow-hidden');
-    refreshIcons();
+    // Track WhatsApp CTA clicks in GTM dataLayer
+  document.querySelectorAll<HTMLAnchorElement>('a[href*="wa.me/"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      trackEvent('whatsapp_click', { location: link.closest('section')?.id || 'floating' });
+    });
+  });
+
+  refreshIcons();
     releaseModalTrap = trapFocus(modalCard, closeModal);
   };
 
@@ -425,7 +433,14 @@ function initCaseStudies(): void {
       grid.innerHTML = '';
       grid.classList.add('hidden');
       emptyState.classList.remove('hidden');
-      refreshIcons();
+      // Track WhatsApp CTA clicks in GTM dataLayer
+  document.querySelectorAll<HTMLAnchorElement>('a[href*="wa.me/"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      trackEvent('whatsapp_click', { location: link.closest('section')?.id || 'floating' });
+    });
+  });
+
+  refreshIcons();
       return;
     }
 
@@ -488,7 +503,14 @@ function initCaseStudies(): void {
       });
     });
 
-    refreshIcons();
+    // Track WhatsApp CTA clicks in GTM dataLayer
+  document.querySelectorAll<HTMLAnchorElement>('a[href*="wa.me/"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      trackEvent('whatsapp_click', { location: link.closest('section')?.id || 'floating' });
+    });
+  });
+
+  refreshIcons();
   };
 
   filterBtns.forEach((btn) => {
@@ -617,7 +639,14 @@ function initFaqAccordion(): void {
       });
     });
 
-    refreshIcons();
+    // Track WhatsApp CTA clicks in GTM dataLayer
+  document.querySelectorAll<HTMLAnchorElement>('a[href*="wa.me/"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      trackEvent('whatsapp_click', { location: link.closest('section')?.id || 'floating' });
+    });
+  });
+
+  refreshIcons();
   };
 
   searchInput?.addEventListener('input', () => render(searchInput.value));
@@ -701,6 +730,12 @@ function initEnquiryForm(): void {
     submitLabel.textContent = 'Request Free IT Consultation';
 
     if (result.ok) {
+      trackEvent('enquiry_submitted', {
+        city: parsed.data.city,
+        solution_type: parsed.data.solutionType,
+        budget_range: parsed.data.budgetRange,
+        mode: result.mode
+      });
       idempotencyKey = crypto.randomUUID();
       form.reset();
       statusBanner.className =
@@ -754,6 +789,7 @@ function initScrollWidgets(): void {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initGtm();
   initThemeController();
   initMobileDrawer();
   initArchitectureCard();
@@ -779,6 +815,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // Update footer contact details safely
   const phoneEl = document.getElementById('contactPhoneDisplay');
   if (phoneEl) phoneEl.textContent = STUDIO_CONTACT.phoneDisplay;
+
+  // Track WhatsApp CTA clicks in GTM dataLayer
+  document.querySelectorAll<HTMLAnchorElement>('a[href*="wa.me/"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      trackEvent('whatsapp_click', { location: link.closest('section')?.id || 'floating' });
+    });
+  });
 
   refreshIcons();
 });

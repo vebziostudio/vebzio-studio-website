@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://www.googletagmanager.com; base-uri 'self';" />
   <title>Privacy Policy — Vebzio Studio</title>
   <meta name="description" content="Privacy Policy for Vebzio Studio (vebziostudio.me) explaining lead enquiry handling, DPDP Act 2023 compliance, data security, retention, and deletion rights." />
   <link rel="canonical" href="https://vebziostudio.me/privacy.html" />
@@ -54,7 +54,7 @@
     <section class="space-y-3">
       <h2 class="text-xl font-bold text-slate-950 dark:text-white">3. Cookies, Local Storage &amp; Telemetry</h2>
       <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-        The public showcase uses minimal browser <span class="font-mono">localStorage</span> solely to remember your Dark/Light theme preference. When signing into the optional Client/Admin Portal, strictly necessary <span class="font-mono">HttpOnly</span>, <span class="font-mono">SameSite=Lax</span> authentication cookies and CSRF verification cookies are issued. We do not embed invasive cross-site ad trackers.
+        The public showcase uses minimal browser <span class="font-mono">localStorage</span> to remember your Light/Dark theme preference and uses Google Tag Manager / Google Analytics (GA4) solely for aggregated traffic and conversion measurement (such as consultation enquiry clicks). When signing into the optional Client/Admin Portal, strictly necessary <span class="font-mono">HttpOnly</span>, <span class="font-mono">SameSite=Lax</span> authentication cookies and CSRF verification cookies are issued. We do not sell personal data or embed third-party ad networks.
       </p>
     </section>
 
