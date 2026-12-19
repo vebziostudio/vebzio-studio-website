@@ -36,15 +36,30 @@ export class AppDatabase {
     const checkStmt = this.db.prepare('SELECT 1 FROM _migrations WHERE name = ?');
     const insertStmt = this.db.prepare('INSERT INTO _migrations (name) VALUES (?)');
 
+    const pending: string[] = [];
     for (const file of files) {
       const existing = checkStmt.get(file);
-      if (existing) continue;
-      const sql = fs.readFileSync(path.join(migrationsDir, file), 'utf8');
-      this.transaction(() => {
-        this.db.exec(sql);
-        insertStmt.run(file);
-      });
-      applied.push(file);
+      if (!existing) pending.push(file);
+    }
+
+    if (pending.length === 0) {
+      return [];
+    }
+
+    // Temporarily disable FK checks outside transactions for schema migrations that rebuild tables
+    this.db.exec('PRAGMA foreign_keys = OFF;');
+    try {
+      for (const file of pending) {
+        const sql = fs.readFileSync(path.join(migrationsDir, file), 'utf8');
+        this.transaction(() => {
+          this.db.exec(sql);
+          insertStmt.run(file);
+        });
+        applied.push(file);
+      }
+    } finally {
+      this.db.exec('PRAGMA foreign_keys = ON;');
+      this.db.exec('PRAGMA foreign_key_check;');
     }
 
     return applied;

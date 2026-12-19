@@ -160,9 +160,14 @@ export async function submitEnquiryLead(
           email: payload.email,
           phone: payload.phone,
           company: payload.companyName,
+          industry: payload.industry || '',
           city: payload.city,
           solution_type: payload.solutionType,
           budget_range: payload.budgetRange,
+          expected_timeline: payload.expectedTimeline || '',
+          package_category: payload.packageCategory || '',
+          package_name: payload.packageName || '',
+          package_price: payload.packagePrice || '',
           message: payload.projectBrief
         })
       });
@@ -191,10 +196,14 @@ export function buildWhatsAppEnquiryUrl(payload: Partial<EnquiryInput>): string 
   const lines = [
     `Hello Vebzio Studio, I'd like to discuss a project:`,
     payload.fullName ? `• Name: ${payload.fullName}` : '',
-    payload.companyName ? `• Company: ${payload.companyName}` : '',
-    payload.city ? `• City: ${payload.city}` : '',
+    payload.companyName ? `• Business: ${payload.companyName}` : '',
+    payload.industry ? `• Industry: ${payload.industry}` : '',
+    payload.city ? `• Location: ${payload.city}` : '',
+    payload.packageCategory ? `• Category: ${payload.packageCategory}` : '',
+    payload.packageName ? `• Package: ${payload.packageName}${payload.packagePrice ? ` (${payload.packagePrice})` : ''}` : '',
     payload.solutionType ? `• Solution: ${payload.solutionType}` : '',
     payload.budgetRange ? `• Budget: ${payload.budgetRange}` : '',
+    payload.expectedTimeline ? `• Timeline: ${payload.expectedTimeline}` : '',
     payload.projectBrief ? `• Brief: ${payload.projectBrief}` : ''
   ].filter(Boolean);
   const text = encodeURIComponent(lines.join('\n'));
@@ -202,22 +211,30 @@ export function buildWhatsAppEnquiryUrl(payload: Partial<EnquiryInput>): string 
 }
 
 export function buildMailtoEnquiryUrl(payload: Partial<EnquiryInput>): string {
+  const packageSubject = payload.packageName ? ` [${payload.packageName}]` : '';
   const subject = encodeURIComponent(
-    `[Vebzio Studio Consultation] ${payload.solutionType ?? 'Project Enquiry'} — ${payload.city ?? 'Maharashtra'}`
+    `[Vebzio Studio Consultation]${packageSubject} ${payload.solutionType ?? 'Project Enquiry'} — ${payload.industry || payload.city || 'India'}`
   );
   const body = encodeURIComponent(
     [
       `Name: ${payload.fullName ?? ''}`,
       `Email: ${payload.email ?? ''}`,
       `Phone / WhatsApp: ${payload.phone ?? ''}`,
-      `Company: ${payload.companyName ?? ''}`,
-      `City: ${payload.city ?? ''}`,
+      `Business Name: ${payload.companyName ?? ''}`,
+      payload.industry ? `Industry: ${payload.industry}` : '',
+      `Location: ${payload.city ?? 'PAN India / Global'}`,
+      payload.packageCategory ? `Selected Category: ${payload.packageCategory}` : '',
+      payload.packageName ? `Selected Package: ${payload.packageName}` : '',
+      payload.packagePrice ? `Package Price: ${payload.packagePrice}` : '',
       `Solution Type: ${payload.solutionType ?? ''}`,
-      `Budget Range: ${payload.budgetRange ?? ''}`,
+      `Estimated Budget: ${payload.budgetRange ?? 'To be discussed'}`,
+      payload.expectedTimeline ? `Expected Timeline: ${payload.expectedTimeline}` : '',
       '',
       'Project Brief:',
       payload.projectBrief ?? ''
-    ].join('\n')
+    ]
+      .filter((line) => line !== '')
+      .join('\n')
   );
   return `mailto:${STUDIO_CONTACT.email}?subject=${subject}&body=${body}`;
 }

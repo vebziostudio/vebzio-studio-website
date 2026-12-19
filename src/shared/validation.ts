@@ -1,4 +1,9 @@
 import { z } from 'zod';
+import {
+  OFFICIAL_ADDITIONAL_SERVICE_PRICES,
+  SPECIAL_ENQUIRY_PACKAGES,
+  findOfficialPackage
+} from './packageCatalog.js';
 
 export const CITIES = [
   'Kolhapur',
@@ -9,6 +14,7 @@ export const CITIES = [
 ] as const;
 
 export const SOLUTION_TYPES = [
+  'Website Development',
   'Static Website',
   'Dynamic Website',
   'Web Application',
@@ -25,15 +31,41 @@ export const BUDGET_RANGES = [
   '₹25,000 – ₹75,000',
   '₹75,000 – ₹2,00,000',
   '₹2,00,000 – ₹5,00,000',
-  '₹5,00,000+ / Enterprise'
+  '₹5,00,000+ / Enterprise',
+  'To be discussed'
+] as const;
+
+export const INDUSTRIES = [
+  'Real Estate',
+  'Healthcare & Clinics',
+  'Restaurants & Hospitality',
+  'Manufacturing',
+  'Educational Institutes',
+  'Gyms & Fitness',
+  'Marketing Agencies',
+  'Professional Services',
+  'Retail & E-Commerce',
+  'Other / General Business'
+] as const;
+
+export const EXPECTED_TIMELINES = [
+  'Immediate (< 2 weeks)',
+  '1–2 months',
+  '2–3 months',
+  '3+ months / Flexible',
+  'Not decided yet'
 ] as const;
 
 export const ENQUIRY_STATUSES = [
   'NEW',
+  'CONTACTED',
+  'QUALIFIED',
   'REVIEWING',
   'SCOPED',
   'PROPOSAL_SENT',
+  'NEGOTIATION',
   'WON',
+  'LOST',
   'ARCHIVED'
 ] as const;
 
@@ -42,6 +74,8 @@ export const USER_ROLES = ['ADMIN', 'MANAGER', 'USER'] as const;
 export type City = (typeof CITIES)[number];
 export type SolutionType = (typeof SOLUTION_TYPES)[number];
 export type BudgetRange = (typeof BUDGET_RANGES)[number];
+export type IndustryType = (typeof INDUSTRIES)[number];
+export type ExpectedTimeline = (typeof EXPECTED_TIMELINES)[number];
 export type EnquiryStatus = (typeof ENQUIRY_STATUSES)[number];
 export type UserRole = (typeof USER_ROLES)[number];
 
@@ -59,34 +93,108 @@ const cleanString = (max: number) =>
     .transform((v) => v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim())
     .pipe(z.string().max(max));
 
-export const enquiryInputSchema = z.object({
-  fullName: cleanString(120).pipe(
-    z.string().min(2, 'Please enter your full name (at least 2 characters).')
-  ),
-  email: cleanString(254).pipe(
-    z.string().email('Please provide a valid work or personal email address.')
-  ),
-  phone: cleanString(24).pipe(
-    z
-      .string()
-      .regex(/^\+?[0-9\s\-()]{8,20}$/, 'Enter a valid phone or WhatsApp number (8–20 digits).')
-  ),
-  companyName: cleanString(160).optional().default(''),
-  city: z.enum(CITIES, { message: 'Please select a target city or region.' }),
-  solutionType: z.enum(SOLUTION_TYPES, {
-    message: 'Please choose a solution type.'
-  }),
-  budgetRange: z.enum(BUDGET_RANGES, {
-    message: 'Please select an estimated budget range.'
-  }),
-  projectBrief: cleanString(3000).pipe(
-    z.string().min(15, 'Please share at least 15 characters describing your goals or system requirements.')
-  ),
-  consentAccepted: z.literal(true, {
-    message: 'Please accept the Privacy Policy consent to submit your enquiry.'
-  }),
-  websiteUrl: z.string().max(200).optional().default('')
-});
+export const enquiryInputSchema = z
+  .object({
+    fullName: cleanString(120).pipe(
+      z.string().min(2, 'Please enter your full name (at least 2 characters).')
+    ),
+    email: cleanString(254).pipe(
+      z.string().email('Please provide a valid work or personal email address.')
+    ),
+    phone: cleanString(24).pipe(
+      z
+        .string()
+        .regex(/^\+?[0-9\s\-()]{8,20}$/, 'Enter a valid phone or WhatsApp number (8–20 digits).')
+    ),
+    companyName: cleanString(160).optional().default(''),
+    industry: cleanString(100).optional().default(''),
+    city: z.enum(CITIES, { message: 'Please select a target city or region.' }).optional().default('PAN India / Global'),
+    solutionType: z.enum(SOLUTION_TYPES, {
+      message: 'Please choose a solution type.'
+    }),
+    budgetRange: z
+      .enum(BUDGET_RANGES, {
+        message: 'Please select an estimated budget range.'
+      })
+      .optional()
+      .default('To be discussed'),
+    expectedTimeline: cleanString(80).optional().default(''),
+    packageCategory: cleanString(120).optional().default(''),
+    packageName: cleanString(120).optional().default(''),
+    packagePrice: cleanString(60).optional().default(''),
+    projectBrief: cleanString(3000).pipe(
+      z.string().min(15, 'Please share at least 15 characters describing your goals or system requirements.')
+    ),
+    consentAccepted: z.literal(true, {
+      message: 'Please accept the Privacy Policy consent to submit your enquiry.'
+    }),
+    websiteUrl: z.string().max(200).optional().default('')
+  })
+  .superRefine((data, ctx) => {
+    const pkgName = data.packageName.trim();
+    const pkgCat = data.packageCategory.trim();
+    const pkgPrice = data.packagePrice.trim();
+
+    if (!pkgName && !pkgCat && !pkgPrice) {
+      return;
+    }
+
+    const officialPkg = findOfficialPackage(pkgName);
+    if (officialPkg) {
+      if (pkgCat !== officialPkg.category) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['packageCategory'],
+          message: 'Selected category does not match the official package catalog.'
+        });
+      }
+      if (pkgPrice !== officialPkg.price) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['packagePrice'],
+          message: 'Selected package price does not match the official package price.'
+        });
+      }
+      return;
+    }
+
+    const additionalPrice = OFFICIAL_ADDITIONAL_SERVICE_PRICES[pkgName];
+    if (additionalPrice) {
+      if (pkgCat !== 'Additional Services') {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['packageCategory'],
+          message: 'Selected category must be Additional Services for this add-on.'
+        });
+      }
+      if (pkgPrice !== additionalPrice) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['packagePrice'],
+          message: 'Selected add-on price does not match the approved price list.'
+        });
+      }
+      return;
+    }
+
+    const specialPkg = SPECIAL_ENQUIRY_PACKAGES[pkgName];
+    if (specialPkg) {
+      if (pkgCat !== specialPkg.category || pkgPrice !== specialPkg.price) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['packagePrice'],
+          message: 'Selected service package details do not match approved pricing.'
+        });
+      }
+      return;
+    }
+
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ['packageName'],
+      message: 'Please select a valid Vebzio Studio service package.'
+    });
+  });
 
 export type EnquiryInput = z.infer<typeof enquiryInputSchema>;
 

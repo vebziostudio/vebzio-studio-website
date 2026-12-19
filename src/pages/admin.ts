@@ -26,9 +26,14 @@ interface EnquiryDto {
   email: string;
   phone: string;
   company_name: string;
+  industry?: string;
   city: string;
   solution_type: string;
   budget_range: string;
+  expected_timeline?: string;
+  package_category?: string;
+  package_name?: string;
+  package_price?: string;
   project_brief: string;
   status: EnquiryStatus;
   created_at: string;
@@ -119,7 +124,13 @@ async function loadEnquiries(cursor?: string): Promise<void> {
         </td>
         <td class="py-3 pr-4">
           <div class="font-semibold text-brand-600 dark:text-brand-400">${escapeHtml(item.solution_type)}</div>
+          ${
+            item.package_name
+              ? `<div class="mt-0.5 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[11px] font-mono font-semibold">${escapeHtml(item.package_name)}${item.package_price ? ` • ${escapeHtml(item.package_price)}` : ''}</div>`
+              : ''
+          }
           <div class="text-slate-500">${escapeHtml(item.city)} • ${escapeHtml(item.budget_range)}</div>
+          ${item.industry || item.expected_timeline ? `<div class="text-[11px] text-slate-400">${escapeHtml([item.industry, item.expected_timeline].filter(Boolean).join(' • '))}</div>` : ''}
         </td>
         <td class="py-3 pr-4 max-w-xs">
           <p class="line-clamp-2 text-slate-600 dark:text-slate-300">${escapeHtml(item.project_brief)}</p>

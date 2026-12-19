@@ -4,10 +4,18 @@ export default {
   darkMode: 'class',
   content: [
     './index.html',
+    './pricing.html',
     './privacy.html',
     './terms.html',
     './admin.html',
     './404.html',
+    './pricing/**/*.html',
+    './about/**/*.html',
+    './contact/**/*.html',
+    './services/**/*.html',
+    './solutions/**/*.html',
+    './projects/**/*.html',
+    './insights/**/*.html',
     './src/**/*.{ts,js,html}'
   ],
   theme: {

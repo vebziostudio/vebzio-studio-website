@@ -37,9 +37,14 @@ export class EnquiryService {
         email: input.email.toLowerCase(),
         phone: input.phone,
         companyName: input.companyName,
+        industry: input.industry ?? '',
         city: input.city,
         solutionType: input.solutionType,
         budgetRange: input.budgetRange,
+        expectedTimeline: input.expectedTimeline ?? '',
+        packageCategory: input.packageCategory ?? '',
+        packageName: input.packageName ?? '',
+        packagePrice: input.packagePrice ?? '',
         projectBrief: input.projectBrief,
         idempotencyKey: meta.idempotencyKey,
         sourceIpHash: ipHash
@@ -49,7 +54,12 @@ export class EnquiryService {
         action: 'ENQUIRY_CREATED',
         resourceType: 'enquiry',
         resourceId: record.id,
-        metadata: { city: record.city, solutionType: record.solution_type }
+        metadata: {
+          city: record.city,
+          industry: record.industry || undefined,
+          solutionType: record.solution_type,
+          packageName: record.package_name || undefined
+        }
       });
       return record;
     });

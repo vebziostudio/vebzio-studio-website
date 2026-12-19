@@ -9,7 +9,20 @@ import {
   verifyPassword
 } from '../../server/src/utils/crypto.js';
 import { redactSensitiveData } from '../../server/src/utils/logger.js';
-import { enquiryInputSchema, passwordPolicySchema } from '../../src/shared/validation.js';
+import {
+  ADDITIONAL_SERVICES,
+  BUSINESS_POSITIONING,
+  DELIVERY_STANDARDS,
+  PAYMENT_STRUCTURE,
+  PRICING_CATEGORIES
+} from '../../src/data/pricingData.js';
+import { OFFICIAL_PACKAGE_LOOKUP } from '../../src/shared/packageCatalog.js';
+import {
+  ENQUIRY_STATUSES,
+  enquiryInputSchema,
+  passwordPolicySchema,
+  updateEnquirySchema
+} from '../../src/shared/validation.js';
 
 test('enquiryInputSchema accepts valid Kolhapur custom software enquiry and strips control chars', () => {
   const result = enquiryInputSchema.safeParse({
@@ -93,5 +106,90 @@ test('HMAC signature verification and PII log redaction work accurately', () => 
   assert.equal(redacted.accessToken, '[REDACTED]');
   assert.equal(redacted.email, 'fo***@vebziostudio.me');
   assert.equal(redacted.city, 'Pune');
+});
+
+test('Official pricing catalog preserves all 10 packages, services, standards, and milestones', () => {
+  const allPackages = PRICING_CATEGORIES.flatMap((c) => c.packages);
+  assert.equal(PRICING_CATEGORIES.length, 3);
+  assert.equal(allPackages.length, 10);
+  assert.equal(OFFICIAL_PACKAGE_LOOKUP.length, 10);
+  assert.equal(ADDITIONAL_SERVICES.items.length, 13);
+  assert.equal(DELIVERY_STANDARDS.rows.length, 11);
+  assert.equal(PAYMENT_STRUCTURE.rows.length, 3);
+  assert.equal(PAYMENT_STRUCTURE.terms.length, 7);
+  assert.equal(BUSINESS_POSITIONING.categories.length, 4);
+
+  const popularNames = allPackages.filter((p) => p.badge === 'POPULAR').map((p) => p.name);
+  assert.deepEqual(popularNames, [
+    'Business Website',
+    'Professional Application',
+    'Professional Enterprise Software'
+  ]);
+
+  for (const row of PAYMENT_STRUCTURE.rows) {
+    assert.equal(row.advancePct + row.milestonePct + row.finalPct, 100);
+  }
+});
+
+test('enquiryInputSchema accepts valid official package metadata and rejects tampered package prices', () => {
+  const validPkg = enquiryInputSchema.safeParse({
+    fullName: 'Sneha Deshmukh',
+    email: 'sneha@startup.in',
+    phone: '+91 98220 33445',
+    companyName: 'Sahyadri Digital',
+    city: 'Pune',
+    solutionType: 'Dynamic Website',
+    budgetRange: 'Under ₹25,000',
+    packageCategory: 'Website Development',
+    packageName: 'Business Website',
+    packagePrice: '₹9,999',
+    projectBrief: 'Need a 6-page business website with WhatsApp integration and SEO setup.',
+    consentAccepted: true
+  });
+  assert.equal(validPkg.success, true);
+
+  const tamperedPrice = enquiryInputSchema.safeParse({
+    fullName: 'Sneha Deshmukh',
+    email: 'sneha@startup.in',
+    phone: '+91 98220 33445',
+    city: 'Pune',
+    solutionType: 'Dynamic Website',
+    budgetRange: 'Under ₹25,000',
+    packageCategory: 'Website Development',
+    packageName: 'Business Website',
+    packagePrice: '₹199',
+    projectBrief: 'Attempting to tamper with official package price.',
+    consentAccepted: true
+  });
+  assert.equal(tamperedPrice.success, false);
+});
+
+test('enquiryInputSchema applies streamlined defaults for optional city/budgetRange and accepts industry & timeline', () => {
+  const streamlined = enquiryInputSchema.safeParse({
+    fullName: 'Dr. Kavita Joshi',
+    email: 'kavita@careclinic.in',
+    phone: '+91 98111 22334',
+    industry: 'Healthcare & Clinics',
+    solutionType: 'Website Development',
+    expectedTimeline: '1–2 months',
+    projectBrief: 'Looking for an appointment-ready clinic website with WhatsApp enquiry routing.',
+    consentAccepted: true
+  });
+  assert.equal(streamlined.success, true);
+  if (streamlined.success) {
+    assert.equal(streamlined.data.city, 'PAN India / Global');
+    assert.equal(streamlined.data.budgetRange, 'To be discussed');
+    assert.equal(streamlined.data.industry, 'Healthcare & Clinics');
+    assert.equal(streamlined.data.expectedTimeline, '1–2 months');
+    assert.equal(streamlined.data.solutionType, 'Website Development');
+  }
+});
+
+test('updateEnquirySchema accepts all official CRM pipeline statuses', () => {
+  for (const status of ['CONTACTED', 'QUALIFIED', 'NEGOTIATION', 'LOST'] as const) {
+    assert.ok(ENQUIRY_STATUSES.includes(status));
+    const parsed = updateEnquirySchema.safeParse({ status, note: `Pipeline stage moved to ${status}` });
+    assert.equal(parsed.success, true);
+  }
 });
 

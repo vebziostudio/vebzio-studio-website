@@ -12,6 +12,7 @@
     "build:web": "vite build",
     "build:api": "tsc -p tsconfig.server.json",
     "preview": "vite preview --port 4173",
+    "gen:pages": "tsx scripts/generate-site-pages.ts",
     "start:api": "node dist-server/server/src/index.js",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.server.json && tsc --noEmit -p tsconfig.tests.json",
     "db:migrate": "tsx scripts/migrate.ts",
@@ -39,6 +40,7 @@
     "autoprefixer": "^10.4.21",
     "concurrently": "^9.1.2",
     "postcss": "^8.5.3",
+    "rollup": "npm:@rollup/wasm-node@^4.71.1",
     "tailwindcss": "^3.4.17",
     "tsx": "^4.19.4",
     "typescript": "^5.8.3",
@@ -46,5 +48,8 @@
   },
   "engines": {
     "node": ">=22.0.0"
+  },
+  "overrides": {
+    "rollup": "$rollup"
   }
 }

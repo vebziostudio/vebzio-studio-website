@@ -252,9 +252,14 @@ export function createAppServer(config: AppConfig): ServerBundle {
       enquiry: {
         id: result.enquiry.id,
         fullName: result.enquiry.full_name,
+        industry: result.enquiry.industry,
         city: result.enquiry.city,
         solutionType: result.enquiry.solution_type,
         budgetRange: result.enquiry.budget_range,
+        expectedTimeline: result.enquiry.expected_timeline,
+        packageCategory: result.enquiry.package_category,
+        packageName: result.enquiry.package_name,
+        packagePrice: result.enquiry.package_price,
         status: result.enquiry.status,
         createdAt: result.enquiry.created_at
       },

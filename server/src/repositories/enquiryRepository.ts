@@ -9,9 +9,14 @@ export interface EnquiryRecord {
   email: string;
   phone: string;
   company_name: string;
+  industry: string;
   city: City;
   solution_type: SolutionType;
   budget_range: BudgetRange;
+  expected_timeline: string;
+  package_category: string;
+  package_name: string;
+  package_price: string;
   project_brief: string;
   status: EnquiryStatus;
   consent_accepted: number;
@@ -50,9 +55,14 @@ export class EnquiryRepository {
     email: string;
     phone: string;
     companyName: string;
+    industry?: string;
     city: City;
     solutionType: SolutionType;
     budgetRange: BudgetRange;
+    expectedTimeline?: string;
+    packageCategory?: string;
+    packageName?: string;
+    packagePrice?: string;
     projectBrief: string;
     idempotencyKey: string | null;
     sourceIpHash: string;
@@ -61,10 +71,10 @@ export class EnquiryRepository {
     this.db
       .prepare(
         `INSERT INTO enquiries (
-          id, user_id, full_name, email, phone, company_name, city,
-          solution_type, budget_range, project_brief, consent_accepted,
-          idempotency_key, source_ip_hash
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)`
+          id, user_id, full_name, email, phone, company_name, industry, city,
+          solution_type, budget_range, expected_timeline, package_category, package_name, package_price,
+          project_brief, consent_accepted, idempotency_key, source_ip_hash
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)`
       )
       .run(
         id,
@@ -73,9 +83,14 @@ export class EnquiryRepository {
         input.email,
         input.phone,
         input.companyName,
+        input.industry ?? '',
         input.city,
         input.solutionType,
         input.budgetRange,
+        input.expectedTimeline ?? '',
+        input.packageCategory ?? '',
+        input.packageName ?? '',
+        input.packagePrice ?? '',
         input.projectBrief,
         input.idempotencyKey,
         input.sourceIpHash

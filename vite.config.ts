@@ -1,5 +1,38 @@
-import { resolve } from 'node:path';
+import { existsSync, readdirSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
+
+function collectHtmlInputs(): Record<string, string> {
+  const inputs: Record<string, string> = {
+    main: resolve(__dirname, 'index.html'),
+    pricingLegacy: resolve(__dirname, 'pricing.html'),
+    privacy: resolve(__dirname, 'privacy.html'),
+    terms: resolve(__dirname, 'terms.html'),
+    admin: resolve(__dirname, 'admin.html'),
+    notFound: resolve(__dirname, '404.html')
+  };
+
+  const routeRoots = ['pricing', 'about', 'contact', 'services', 'solutions', 'projects', 'insights'];
+  for (const root of routeRoots) {
+    const absRoot = resolve(__dirname, root);
+    if (!existsSync(absRoot)) continue;
+
+    const rootIndex = join(absRoot, 'index.html');
+    if (existsSync(rootIndex)) {
+      inputs[root] = rootIndex;
+    }
+
+    for (const entry of readdirSync(absRoot, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const nestedIndex = join(absRoot, entry.name, 'index.html');
+      if (existsSync(nestedIndex)) {
+        inputs[`${root}_${entry.name}`] = nestedIndex;
+      }
+    }
+  }
+
+  return inputs;
+}
 
 function preloadCriticalFontsPlugin(): Plugin {
   return {
@@ -45,13 +78,7 @@ export default defineConfig({
     sourcemap: false,
     target: 'es2022',
     rollupOptions: {
-      input: {
-        main: resolve(__dirname, 'index.html'),
-        privacy: resolve(__dirname, 'privacy.html'),
-        terms: resolve(__dirname, 'terms.html'),
-        admin: resolve(__dirname, 'admin.html'),
-        notFound: resolve(__dirname, '404.html')
-      }
+      input: collectHtmlInputs()
     }
   },
   server: {

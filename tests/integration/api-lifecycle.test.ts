@@ -303,6 +303,52 @@ test('Full API lifecycle: Auth, Refresh Rotation, RBAC, Enquiries Pagination, We
     });
     assert.equal(adminMetrics.status, 200);
 
+    // 5B. Package-linked enquiry persistence & backend price integrity enforcement
+    const tamperedPkgRes = await fetch(`${baseUrl}/api/v1/enquiries`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fullName: 'Tamper Test',
+        email: 'tamper@example.in',
+        phone: '+91 98220 44556',
+        city: 'Mumbai',
+        solutionType: 'Web Application',
+        budgetRange: '₹25,000 – ₹75,000',
+        packageCategory: 'Application Development',
+        packageName: 'Professional Application',
+        packagePrice: '₹499',
+        projectBrief: 'Should reject forged price for official package.',
+        consentAccepted: true
+      })
+    });
+    assert.equal(tamperedPkgRes.status, 400);
+
+    const validPkgRes = await fetch(`${baseUrl}/api/v1/enquiries`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fullName: 'Aarav Joshi',
+        email: 'aarav@punecloud.in',
+        phone: '+91 98220 55667',
+        companyName: 'PuneCloud Systems',
+        city: 'Pune',
+        solutionType: 'Web Application',
+        budgetRange: '₹25,000 – ₹75,000',
+        packageCategory: 'Application Development',
+        packageName: 'Professional Application',
+        packagePrice: '₹29,999',
+        projectBrief: 'Looking for role-based dashboards, REST API integration, and email alerts.',
+        consentAccepted: true
+      })
+    });
+    assert.equal(validPkgRes.status, 201);
+    const validPkgJson = (await validPkgRes.json()) as {
+      data: { enquiry: { packageCategory: string; packageName: string; packagePrice: string } };
+    };
+    assert.equal(validPkgJson.data.enquiry.packageCategory, 'Application Development');
+    assert.equal(validPkgJson.data.enquiry.packageName, 'Professional Application');
+    assert.equal(validPkgJson.data.enquiry.packagePrice, '₹29,999');
+
     // 6. Payment Verification & Webhook Security (HMAC + Replay + Idempotency)
     const invRes = await fetch(`${baseUrl}/api/v1/invoices`, {
       method: 'POST',
@@ -386,6 +432,71 @@ test('Full API lifecycle: Auth, Refresh Rotation, RBAC, Enquiries Pagination, We
       body: webhookBody
     });
     assert.equal(whStale.status, 400);
+
+    // 6B. Streamlined Enquiry Defaults + Industry/Timeline + Full CRM Status Pipeline
+    const crmEnqRes = await fetch(`${baseUrl}/api/v1/enquiries`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Idempotency-Key': 'crm-pipeline-test-key-1'
+      },
+      body: JSON.stringify({
+        fullName: 'Siddharth Deshmukh',
+        email: 'siddharth@puneclinics.in',
+        phone: '+91 98225 44556',
+        companyName: 'Sahyadri Health Hub',
+        industry: 'Healthcare & Clinics',
+        solutionType: 'Website Development',
+        expectedTimeline: '1–2 months',
+        projectBrief: 'Need a multi-doctor appointment booking website with automated WhatsApp reminders.',
+        consentAccepted: true,
+        websiteUrl: ''
+      })
+    });
+    assert.equal(crmEnqRes.status, 201);
+    const crmEnqJson = (await crmEnqRes.json()) as {
+      data: {
+        enquiry: {
+          id: string;
+          city: string;
+          budgetRange: string;
+          industry: string;
+          expectedTimeline: string;
+        };
+      };
+    };
+    assert.equal(crmEnqJson.data.enquiry.city, 'PAN India / Global');
+    assert.equal(crmEnqJson.data.enquiry.budgetRange, 'To be discussed');
+    assert.equal(crmEnqJson.data.enquiry.industry, 'Healthcare & Clinics');
+    assert.equal(crmEnqJson.data.enquiry.expectedTimeline, '1–2 months');
+
+    const crmEnqId = crmEnqJson.data.enquiry.id;
+    for (const nextStatus of ['CONTACTED', 'QUALIFIED', 'NEGOTIATION', 'LOST'] as const) {
+      const stageRes = await fetch(`${baseUrl}/api/v1/enquiries/${crmEnqId}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Cookie: cookieHeader(mgrJar),
+          'X-CSRF-Token': mgrJar.vebzio_csrf!
+        },
+        body: JSON.stringify({ status: nextStatus, note: `CRM stage -> ${nextStatus}` })
+      });
+      assert.equal(stageRes.status, 200);
+      const stageJson = (await stageRes.json()) as { data: { enquiry: { status: string } } };
+      assert.equal(stageJson.data.enquiry.status, nextStatus);
+    }
+
+    const lostListRes = await fetch(`${baseUrl}/api/v1/enquiries?status=LOST`, {
+      headers: { Cookie: cookieHeader(adminJar) }
+    });
+    assert.equal(lostListRes.status, 200);
+    const lostListJson = (await lostListRes.json()) as {
+      data: { items: Array<{ id: string; industry: string; expected_timeline: string }> };
+    };
+    const matchedLost = lostListJson.data.items.find((item) => item.id === crmEnqId);
+    assert.ok(matchedLost);
+    assert.equal(matchedLost?.industry, 'Healthcare & Clinics');
+    assert.equal(matchedLost?.expected_timeline, '1–2 months');
 
     // 7. Account Deletion deletes user and anonymizes enquiry PII
     const delAccount = await fetch(`${baseUrl}/api/v1/account`, {

@@ -65,3 +65,68 @@
   @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-brand-600 focus:text-white focus:font-semibold focus:shadow-lg;
 }
 
+@keyframes pricingEnter {
+  from {
+    opacity: 0.72;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pricingFeatureEnter {
+  from {
+    opacity: 0.78;
+    transform: translateX(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pricingGradientFlow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.pricing-animate-in {
+  animation: pricingEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pricing-card {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-4px);
+}
+
+.pricing-popular-accent {
+  background: linear-gradient(90deg, #4F46E5, #10B981, #818CF8, #4F46E5);
+  background-size: 250% 100%;
+  animation: pricingGradientFlow 6s ease infinite;
+}
+
+.pricing-animate-in .pricing-feature-item {
+  animation: pricingFeatureEnter 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--stagger-idx, 0) * 18ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing-card:hover {
+    transform: none;
+  }
+  .pricing-popular-accent {
+    animation: none !important;
+  }
+}
+
+

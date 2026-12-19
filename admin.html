@@ -7,6 +7,7 @@
   <title>Client &amp; Admin Portal — Vebzio Studio</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
 </head>
 <body class="min-h-screen">
   <header class="sticky top-0 z-40 glass-header">
@@ -113,10 +114,14 @@
             <select id="filterStatus" aria-label="Filter by status" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs">
               <option value="">All Statuses</option>
               <option value="NEW">NEW</option>
+              <option value="CONTACTED">CONTACTED</option>
+              <option value="QUALIFIED">QUALIFIED</option>
               <option value="REVIEWING">REVIEWING</option>
               <option value="SCOPED">SCOPED</option>
               <option value="PROPOSAL_SENT">PROPOSAL_SENT</option>
+              <option value="NEGOTIATION">NEGOTIATION</option>
               <option value="WON">WON</option>
+              <option value="LOST">LOST</option>
               <option value="ARCHIVED">ARCHIVED</option>
             </select>
             <input type="search" id="filterSearch" placeholder="Search name/company..." aria-label="Search enquiries"

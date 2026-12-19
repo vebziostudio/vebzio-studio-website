@@ -7,19 +7,28 @@ import {
   ArrowRight,
   ArrowUp,
   BarChart3,
+  Briefcase,
+  Building2,
   Check,
   CheckCircle2,
   ChevronDown,
   Code2,
   Copy,
   Cpu,
+  Dumbbell,
   ExternalLink,
+  Factory,
+  FileCheck,
   Globe,
+  GraduationCap,
+  HeartPulse,
   Layers,
   LayoutTemplate,
+  LifeBuoy,
   Lock,
   Mail,
   MapPin,
+  Megaphone,
   Menu,
   MessageSquare,
   Moon,
@@ -29,52 +38,67 @@ import {
   SearchCheck,
   ShieldCheck,
   ShoppingBag,
+  Sliders,
   Sparkles,
   Sun,
+  Target,
   Terminal,
+  Utensils,
   Workflow,
   X,
   Zap,
   createIcons
 } from 'lucide';
 
+import { initPackageEnquiryModal } from '../components/packageEnquiryModal';
+import { type PackageSelection } from '../components/pricingSection';
 import {
-  ARCHITECTURE_TABS,
-  BUILD_SPECTRUM,
-  CASE_STUDIES,
+  bindSharedSiteShell,
+  initConsultationForm,
+  syncEnquiryFormWithPackage
+} from '../components/siteShell';
+import { renderProductPreview, type PreviewKind } from '../components/visualPreviews';
+import { HOMEPAGE_INDUSTRIES } from '../data/industriesData';
+import { ADDITIONAL_SERVICES, PAYMENT_STRUCTURE, PRICING_CATEGORIES } from '../data/pricingData';
+import { PROJECT_CASE_STUDIES, type ProjectCaseStudy } from '../data/projectsData';
+import { CORE_SERVICES } from '../data/servicesData';
+import {
   DELIVERY_PROCESS,
   FAQ_ITEMS,
-  SERVICE_PILLARS,
   STUDIO_CONTACT,
-  type CaseStudy,
+  WHY_CHOOSE_VEBZIO,
   type CaseStudyCategory
 } from '../data/studioData';
 import type { BudgetRange, City, SolutionType } from '../shared/validation';
-import {
-  buildMailtoEnquiryUrl,
-  buildWhatsAppEnquiryUrl,
-  submitEnquiryLead
-} from '../services/api';
-import { escapeHtml, initThemeController, showToast, trapFocus } from '../utils/dom';
-import { initGtm, trackEvent } from '../utils/gtm';
+import { escapeHtml, trapFocus } from '../utils/dom';
+import { trackEvent } from '../utils/gtm';
 
 const LUCIDE_ICON_SET = {
   ArrowRight,
   ArrowUp,
   BarChart3,
+  Briefcase,
+  Building2,
   Check,
   CheckCircle2,
   ChevronDown,
   Code2,
   Copy,
   Cpu,
+  Dumbbell,
   ExternalLink,
+  Factory,
+  FileCheck,
   Globe,
+  GraduationCap,
+  HeartPulse,
   Layers,
   LayoutTemplate,
+  LifeBuoy,
   Lock,
   Mail,
   MapPin,
+  Megaphone,
   Menu,
   MessageSquare,
   Moon,
@@ -84,9 +108,12 @@ const LUCIDE_ICON_SET = {
   SearchCheck,
   ShieldCheck,
   ShoppingBag,
+  Sliders,
   Sparkles,
   Sun,
+  Target,
   Terminal,
+  Utensils,
   Workflow,
   X,
   Zap
@@ -96,221 +123,158 @@ function refreshIcons(): void {
   createIcons({ icons: LUCIDE_ICON_SET });
 }
 
-const CITY_FOCUS_NOTES: Record<'Kolhapur' | 'Pune' | 'Mumbai', string> = {
-  Kolhapur: 'Foundry & Manufacturing ERP • SME Static/Dynamic Sites • Local Search Dominance',
-  Pune: 'B2B SaaS Web Apps • IT Architecture Advisory • Interactive BI Dashboards',
-  Mumbai: 'Headless E-Commerce & Razorpay • AI Invoice Pipelines • Enterprise Portals'
-};
-
 function preselectSolutionAndScroll(solution: SolutionType, city?: City): void {
   const selectEl = document.getElementById('enquirySolution') as HTMLSelectElement | null;
-  if (selectEl) {
-    selectEl.value = solution;
-  }
+  if (selectEl) selectEl.value = solution;
   if (city) {
     const cityEl = document.getElementById('enquiryCity') as HTMLSelectElement | null;
     if (cityEl) cityEl.value = city;
   }
-  const contactSection = document.getElementById('contact');
-  contactSection?.scrollIntoView({ behavior: 'smooth' });
+  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
   window.setTimeout(() => {
     (document.getElementById('enquiryName') as HTMLInputElement | null)?.focus();
   }, 400);
 }
 
-function initMobileDrawer(): void {
-  const openBtn = document.getElementById('mobileMenuBtn');
-  const closeBtn = document.getElementById('drawerCloseBtn');
-  const drawer = document.getElementById('mobileDrawer');
-  const backdrop = document.getElementById('drawerBackdrop');
-  if (!openBtn || !closeBtn || !drawer || !backdrop) return;
+function initHeroProductPreview(): void {
+  const mount = document.getElementById('heroPreviewMount');
+  const tabBtns = document.querySelectorAll<HTMLButtonElement>('[data-hero-preview]');
+  if (!mount || tabBtns.length === 0) return;
 
-  let releaseTrap: (() => void) | null = null;
-
-  const close = () => {
-    drawer.classList.add('translate-x-full');
-    backdrop.classList.add('hidden');
-    openBtn.setAttribute('aria-expanded', 'false');
-    document.body.classList.remove('overflow-hidden');
-    releaseTrap?.();
-    releaseTrap = null;
-    openBtn.focus();
-  };
-
-  const open = () => {
-    drawer.classList.remove('translate-x-full');
-    backdrop.classList.remove('hidden');
-    openBtn.setAttribute('aria-expanded', 'true');
-    document.body.classList.add('overflow-hidden');
-    releaseTrap = trapFocus(drawer, close);
-  };
-
-  openBtn.addEventListener('click', open);
-  closeBtn.addEventListener('click', close);
-  backdrop.addEventListener('click', close);
-  drawer.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
-}
-
-function initArchitectureCard(): void {
-  const codeEl = document.getElementById('archCodeDisplay');
-  const filenameEl = document.getElementById('archFilename');
-  const copyBtn = document.getElementById('archCopyBtn');
-  const tabBtns = document.querySelectorAll<HTMLButtonElement>('[data-arch-tab]');
-  const cityBtns = document.querySelectorAll<HTMLButtonElement>('[data-arch-city]');
-  const cityNoteEl = document.getElementById('archCityNote');
-  if (!codeEl || !filenameEl) return;
-
-  let activeTab: 'config' | 'capabilities' | 'regional' = 'config';
-
-  const renderTab = (tab: 'config' | 'capabilities' | 'regional') => {
-    activeTab = tab;
-    const data = ARCHITECTURE_TABS[tab];
-    filenameEl.textContent = data.filename;
-    codeEl.textContent = data.code;
-
+  const setTab = (kind: PreviewKind) => {
+    mount.innerHTML = renderProductPreview(kind);
     tabBtns.forEach((btn) => {
-      const isSelected = btn.dataset.archTab === tab;
-      btn.setAttribute('aria-selected', String(isSelected));
-      btn.className = isSelected
-        ? 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-brand-600 text-white transition'
-        : 'px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-400 hover:text-white hover:bg-slate-800/80 transition';
+      const selected = btn.dataset.heroPreview === kind;
+      btn.setAttribute('aria-selected', String(selected));
+      btn.className = selected
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white shadow-sm transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
     });
   };
 
   tabBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const target = btn.dataset.archTab as 'config' | 'capabilities' | 'regional' | undefined;
-      if (target) renderTab(target);
+      const kind = btn.dataset.heroPreview as PreviewKind | undefined;
+      if (kind) setTab(kind);
     });
   });
 
-  cityBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const city = btn.dataset.archCity as 'Kolhapur' | 'Pune' | 'Mumbai' | undefined;
-      if (!city || !cityNoteEl) return;
-      cityNoteEl.textContent = `${city}: ${CITY_FOCUS_NOTES[city]}`;
-      cityBtns.forEach((b) => {
-        const active = b.dataset.archCity === city;
-        b.setAttribute('aria-pressed', String(active));
-        b.className = active
-          ? 'px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-          : 'px-2.5 py-1 rounded-md text-xs font-medium text-slate-400 border border-slate-800 hover:text-slate-200';
-      });
-    });
-  });
-
-  copyBtn?.addEventListener('click', async () => {
-    const code = ARCHITECTURE_TABS[activeTab].code;
-    try {
-      await navigator.clipboard.writeText(code);
-      showToast(`Copied ${ARCHITECTURE_TABS[activeTab].filename} to clipboard.`, 'info');
-    } catch {
-      showToast('Clipboard permission unavailable in this browser context.', 'info');
-    }
-  });
-
-  renderTab('config');
+  setTab('website');
 }
 
-function renderBuildSpectrum(): void {
-  const container = document.getElementById('buildSpectrumGrid');
+function renderCoreServices(): void {
+  const container = document.getElementById('coreServicesGrid');
   if (!container) return;
 
-  container.innerHTML = BUILD_SPECTRUM.map(
-    (item) => `
-      <article class="flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6 shadow-card hover:border-brand-500/60 transition">
+  container.innerHTML = CORE_SERVICES.map(
+    (srv) => `
+      <article class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card hover:border-brand-500/60 hover:shadow-glow transition flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-brand-50 text-brand-700 dark:bg-brand-900/50 dark:text-brand-200 border border-brand-200/70 dark:border-brand-700/50">
-              ${escapeHtml(item.badge)}
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <div class="w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center border border-brand-200/70 dark:border-brand-700/40">
+              <i data-lucide="${escapeHtml(srv.icon)}" class="w-5 h-5"></i>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+              ${escapeHtml(srv.startingPriceNote)}
             </span>
-            <span class="text-xs font-mono text-slate-500 dark:text-slate-400">${escapeHtml(item.deliveryWindow)}</span>
           </div>
-          <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1">${escapeHtml(item.title)}</h3>
-          <div class="text-sm font-mono font-bold text-emerald-700 dark:text-emerald-400 mb-2">${escapeHtml(item.startingBudget)}</div>
-          <p class="text-xs font-semibold text-brand-600 dark:text-brand-400 mb-3">${escapeHtml(item.tagline)}</p>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">${escapeHtml(item.description)}</p>
-          <ul class="space-y-1.5 mb-5">
-            ${item.bestFor
-              .map(
-                (useCase) => `
-              <li class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
-                <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
-                <span>${escapeHtml(useCase)}</span>
-              </li>`
-              )
-              .join('')}
-          </ul>
+
+          <h3 class="text-xl font-extrabold text-slate-950 dark:text-white mb-2">${escapeHtml(srv.title)}</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">${escapeHtml(srv.shortDescription)}</p>
+
+          <div class="mb-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 p-3.5">
+            <div class="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+              Problems Solved
+            </div>
+            <ul class="space-y-1.5">
+              ${srv.problemsSolved
+                .map(
+                  (prob) => `
+                <li class="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300">
+                  <i data-lucide="check" class="w-3.5 h-3.5 text-brand-500 shrink-0 mt-0.5"></i>
+                  <span>${escapeHtml(prob)}</span>
+                </li>`
+                )
+                .join('')}
+            </ul>
+          </div>
+
+          <div class="mb-5">
+            <div class="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+              Includes
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${srv.keyFeatures
+                .map(
+                  (feat) =>
+                    `<span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200">${escapeHtml(feat)}</span>`
+                )
+                .join('')}
+            </div>
+          </div>
         </div>
-        <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
-          <div class="flex flex-wrap gap-1.5 mb-4">
-            ${item.stack
-              .map(
-                (tech) =>
-                  `<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-700 dark:text-slate-300">${escapeHtml(tech)}</span>`
-              )
-              .join('')}
-          </div>
-          <button type="button" data-select-solution="${escapeHtml(item.solutionType)}"
-            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 text-white hover:bg-brand-600 dark:bg-slate-800 dark:hover:bg-brand-600 transition">
-            <span>Scope ${escapeHtml(item.title)}</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+
+        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <a href="${escapeHtml(srv.url)}"
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
+            <span>Explore ${escapeHtml(srv.title)}</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+          </a>
+          <button type="button" data-service-consult="${escapeHtml(srv.solutionType)}"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-brand-600 dark:bg-slate-800 dark:hover:bg-brand-600 text-white transition">
+            Get a Free Consultation
           </button>
         </div>
       </article>
     `
   ).join('');
 
-  container.querySelectorAll<HTMLButtonElement>('[data-select-solution]').forEach((btn) => {
+  container.querySelectorAll<HTMLButtonElement>('[data-service-consult]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const sol = btn.dataset.selectSolution as SolutionType;
-      preselectSolutionAndScroll(sol);
+      preselectSolutionAndScroll(btn.dataset.serviceConsult as SolutionType);
     });
   });
 }
 
-function renderServicePillars(): void {
-  const container = document.getElementById('servicePillarsGrid');
+function renderIndustrySolutions(): void {
+  const container = document.getElementById('industriesGrid');
   if (!container) return;
 
-  container.innerHTML = SERVICE_PILLARS.map(
-    (pillar) => `
-      <article class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6 hover:shadow-glow hover:border-brand-500/60 transition flex flex-col justify-between">
+  container.innerHTML = HOMEPAGE_INDUSTRIES.map(
+    (ind) => `
+      <article class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-5 shadow-card hover:border-brand-500/60 transition flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center border border-brand-200/70 dark:border-brand-700/40">
-              <i data-lucide="${escapeHtml(pillar.icon)}" class="w-5 h-5"></i>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center border border-brand-200/70 dark:border-brand-700/40 shrink-0">
+              <i data-lucide="${escapeHtml(ind.icon)}" class="w-5 h-5"></i>
             </div>
-            <span class="font-mono text-xs font-bold text-slate-400 dark:text-slate-500">PILLAR ${escapeHtml(pillar.number)}</span>
+            <h3 class="text-base font-extrabold text-slate-950 dark:text-white leading-snug">${escapeHtml(ind.name)}</h3>
           </div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">${escapeHtml(pillar.title)}</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">${escapeHtml(pillar.summary)}</p>
-          <ul class="space-y-2 mb-5">
-            ${pillar.deliverables
+
+          <div class="space-y-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+            <p><strong class="text-slate-900 dark:text-white">Challenge:</strong> ${escapeHtml(ind.commonChallenges)}</p>
+            <p><strong class="text-slate-900 dark:text-white">Solution:</strong> ${escapeHtml(ind.proposedSolution)}</p>
+            <p><strong class="text-emerald-700 dark:text-emerald-400">Benefit:</strong> ${escapeHtml(ind.operationalBenefits)}</p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            ${ind.softwareFeatures
               .map(
-                (item) => `
-              <li class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
-                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
-                <span>${escapeHtml(item)}</span>
-              </li>`
+                (f) =>
+                  `<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-700 dark:text-slate-300">${escapeHtml(f)}</span>`
               )
               .join('')}
-          </ul>
+          </div>
         </div>
-        <button type="button" data-pillar-solution="${escapeHtml(pillar.solutionType)}"
-          class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
-          <span>Consult on this pillar</span>
-          <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
-        </button>
+
+        <a href="${escapeHtml(ind.url)}"
+          class="pt-3 border-t border-slate-100 dark:border-slate-800 inline-flex items-center justify-between text-xs font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
+          <span>View ${escapeHtml(ind.name)} Solution</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1"></i>
+        </a>
       </article>
     `
   ).join('');
-
-  container.querySelectorAll<HTMLButtonElement>('[data-pillar-solution]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      preselectSolutionAndScroll(btn.dataset.pillarSolution as SolutionType);
-    });
-  });
 }
 
 function initCaseStudies(): void {
@@ -331,6 +295,7 @@ function initCaseStudies(): void {
   const modalMetrics = document.getElementById('modalCaseMetrics');
   const modalStack = document.getElementById('modalCaseStack');
   const modalConsultBtn = document.getElementById('modalCaseConsultBtn');
+  const modalFullLink = document.getElementById('modalCaseFullLink') as HTMLAnchorElement | null;
 
   if (!grid || !emptyState) return;
 
@@ -338,7 +303,7 @@ function initCaseStudies(): void {
   let searchQuery = '';
   let releaseModalTrap: (() => void) | null = null;
   let lastFocusedTrigger: HTMLElement | null = null;
-  let activeModalCase: CaseStudy | null = null;
+  let activeModalCase: ProjectCaseStudy | null = null;
 
   const closeModal = () => {
     if (!modal) return;
@@ -350,7 +315,7 @@ function initCaseStudies(): void {
     lastFocusedTrigger?.focus();
   };
 
-  const openModal = (cs: CaseStudy, trigger: HTMLElement) => {
+  const openModal = (cs: ProjectCaseStudy, trigger: HTMLElement) => {
     if (!modal || !modalCard || !modalTitle || !modalMeta || !modalProblem || !modalArchList || !modalMetrics || !modalStack) {
       return;
     }
@@ -358,7 +323,8 @@ function initCaseStudies(): void {
     lastFocusedTrigger = trigger;
     modalTitle.textContent = cs.title;
     modalMeta.textContent = `${cs.clientLabel} • ${cs.city} • ${cs.engagementTag}`;
-    modalProblem.textContent = cs.problem;
+    modalProblem.textContent = cs.businessChallenge;
+    if (modalFullLink) modalFullLink.href = cs.url;
 
     modalArchList.innerHTML = cs.architecture
       .map(
@@ -390,14 +356,7 @@ function initCaseStudies(): void {
     modal.classList.remove('hidden');
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('overflow-hidden');
-    // Track WhatsApp CTA clicks in GTM dataLayer
-  document.querySelectorAll<HTMLAnchorElement>('a[href*="wa.me/"]').forEach((link) => {
-    link.addEventListener('click', () => {
-      trackEvent('whatsapp_click', { location: link.closest('section')?.id || 'floating' });
-    });
-  });
-
-  refreshIcons();
+    refreshIcons();
     releaseModalTrap = trapFocus(modalCard, closeModal);
   };
 
@@ -408,14 +367,12 @@ function initCaseStudies(): void {
   modalConsultBtn?.addEventListener('click', () => {
     const target = activeModalCase;
     closeModal();
-    if (target) {
-      preselectSolutionAndScroll(target.solutionType, target.city);
-    }
+    if (target) preselectSolutionAndScroll(target.solutionType, target.city);
   });
 
   const render = () => {
     const q = searchQuery.toLowerCase().trim();
-    const filtered = CASE_STUDIES.filter((cs) => {
+    const filtered = PROJECT_CASE_STUDIES.filter((cs) => {
       const catMatch = activeCategory === 'All' || cs.category === activeCategory;
       const textMatch =
         q === '' ||
@@ -426,21 +383,14 @@ function initCaseStudies(): void {
     });
 
     if (countBadge) {
-      countBadge.textContent = `Showing ${filtered.length} of ${CASE_STUDIES.length}`;
+      countBadge.textContent = `Showing ${filtered.length} of ${PROJECT_CASE_STUDIES.length}`;
     }
 
     if (filtered.length === 0) {
       grid.innerHTML = '';
       grid.classList.add('hidden');
       emptyState.classList.remove('hidden');
-      // Track WhatsApp CTA clicks in GTM dataLayer
-  document.querySelectorAll<HTMLAnchorElement>('a[href*="wa.me/"]').forEach((link) => {
-    link.addEventListener('click', () => {
-      trackEvent('whatsapp_click', { location: link.closest('section')?.id || 'floating' });
-    });
-  });
-
-  refreshIcons();
+      refreshIcons();
       return;
     }
 
@@ -450,7 +400,7 @@ function initCaseStudies(): void {
     grid.innerHTML = filtered
       .map(
         (cs) => `
-        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6 flex flex-col justify-between shadow-card hover:border-brand-500/60 transition">
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 flex flex-col justify-between shadow-card hover:border-brand-500/60 transition">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
@@ -463,33 +413,40 @@ function initCaseStudies(): void {
             <p class="text-[11px] font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-1">${escapeHtml(cs.engagementTag)}</p>
             <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">${escapeHtml(cs.title)}</h3>
             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">${escapeHtml(cs.summary)}</p>
-            <div class="grid grid-cols-3 gap-2 mb-4">
-              ${cs.impactMetrics
+            <ul class="space-y-1 mb-4">
+              ${cs.keyFeatures
+                .slice(0, 3)
                 .map(
-                  (m) => `
-                <div class="rounded-lg bg-slate-50 dark:bg-slate-800/60 p-2 border border-slate-200/70 dark:border-slate-800">
-                  <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(m.label)}</div>
-                  <div class="text-xs font-mono font-bold text-slate-900 dark:text-white truncate">${escapeHtml(m.value)}</div>
-                </div>`
+                  (feat) => `
+                <li class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
+                  <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
+                  <span>${escapeHtml(feat)}</span>
+                </li>`
                 )
                 .join('')}
-            </div>
+            </ul>
           </div>
-          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
             <div class="flex flex-wrap gap-1.5">
               ${cs.stack
-                .slice(0, 3)
+                .slice(0, 4)
                 .map(
                   (tech) =>
                     `<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-700 dark:text-slate-300">${escapeHtml(tech)}</span>`
                 )
                 .join('')}
             </div>
-            <button type="button" data-open-case="${escapeHtml(cs.id)}"
-              class="shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
-              <span>Inspect</span>
-              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </button>
+            <div class="flex items-center justify-between gap-3">
+              <a href="${escapeHtml(cs.url)}"
+                class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
+                <span>View Case Study</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </a>
+              <button type="button" data-open-case="${escapeHtml(cs.id)}"
+                class="text-xs font-mono font-semibold text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
+                Quick Inspect
+              </button>
+            </div>
           </div>
         </article>
       `
@@ -498,19 +455,12 @@ function initCaseStudies(): void {
 
     grid.querySelectorAll<HTMLButtonElement>('[data-open-case]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const found = CASE_STUDIES.find((c) => c.id === btn.dataset.openCase);
+        const found = PROJECT_CASE_STUDIES.find((c) => c.id === btn.dataset.openCase);
         if (found) openModal(found, btn);
       });
     });
 
-    // Track WhatsApp CTA clicks in GTM dataLayer
-  document.querySelectorAll<HTMLAnchorElement>('a[href*="wa.me/"]').forEach((link) => {
-    link.addEventListener('click', () => {
-      trackEvent('whatsapp_click', { location: link.closest('section')?.id || 'floating' });
-    });
-  });
-
-  refreshIcons();
+    refreshIcons();
   };
 
   filterBtns.forEach((btn) => {
@@ -555,13 +505,15 @@ function renderProcessSteps(): void {
 
   container.innerHTML = DELIVERY_PROCESS.map(
     (step) => `
-      <div class="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6 shadow-card">
-        <div class="flex items-center justify-between mb-4">
-          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl font-mono font-bold text-sm bg-brand-600 text-white">${escapeHtml(step.step)}</span>
-          <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">${escapeHtml(step.duration)}</span>
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-5 shadow-card flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl font-mono font-bold text-xs bg-brand-600 text-white">${escapeHtml(step.step)}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">${escapeHtml(step.duration)}</span>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">${escapeHtml(step.title)}</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">${escapeHtml(step.description)}</p>
         </div>
-        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">${escapeHtml(step.title)}</h3>
-        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">${escapeHtml(step.description)}</p>
         <ul class="space-y-1.5 pt-3 border-t border-slate-100 dark:border-slate-800">
           ${step.outputs
             .map(
@@ -576,6 +528,225 @@ function renderProcessSteps(): void {
       </div>
     `
   ).join('');
+}
+
+function renderWhyChooseSection(): void {
+  const container = document.getElementById('whyChooseGrid');
+  if (!container) return;
+
+  container.innerHTML = WHY_CHOOSE_VEBZIO.map(
+    (item) => `
+      <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-5 shadow-card flex flex-col justify-between">
+        <div>
+          <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center border border-brand-200/70 dark:border-brand-700/40 mb-3">
+            <i data-lucide="${escapeHtml(item.icon)}" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-slate-950 dark:text-white mb-1.5">${escapeHtml(item.title)}</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">${escapeHtml(item.description)}</p>
+        </div>
+        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] font-mono font-semibold text-emerald-700 dark:text-emerald-400">
+          ${escapeHtml(item.evidence)}
+        </div>
+      </article>
+    `
+  ).join('');
+}
+
+function renderHomepagePricingTabbed(
+  container: HTMLElement,
+  onSelectPackage: (selection: PackageSelection, triggerEl?: HTMLElement) => void
+): void {
+  let activeTab: string = 'website-development';
+
+  const render = () => {
+    const activeCat = PRICING_CATEGORIES.find((c) => c.id === activeTab);
+    const isDetailsTab = activeTab === 'details-terms';
+
+    container.innerHTML = `
+      <div class="space-y-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="max-w-3xl space-y-3">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 border border-brand-200/70 dark:border-brand-700/50">
+              TRANSPARENT INR PRICING
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-950 dark:text-white">
+              Approved Service Packages &amp; Milestone Billing
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+              Select a category below to compare exact packages, deliverables, support terms, and payment splits—or view the full <a href="/pricing/" class="text-brand-600 dark:text-brand-400 font-semibold underline">Pricing Guide</a>.
+            </p>
+          </div>
+          <a href="/pricing/" class="self-start lg:self-end inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:border-brand-500 transition">
+            <span>View Full Pricing &amp; Standards</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Homepage Pricing Categories">
+          ${PRICING_CATEGORIES.map(
+            (cat) => `
+            <button type="button" role="tab" aria-selected="${activeTab === cat.id}" data-home-pricing-tab="${escapeHtml(cat.id)}"
+              class="${
+                activeTab === cat.id
+                  ? 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow-sm transition'
+                  : 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500/50 transition'
+              }">
+              ${escapeHtml(cat.heading)} (${cat.packages.length})
+            </button>`
+          ).join('')}
+          <button type="button" role="tab" aria-selected="${isDetailsTab}" data-home-pricing-tab="details-terms"
+            class="${
+              isDetailsTab
+                ? 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow-sm transition'
+                : 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500/50 transition'
+            }">
+            Additional Services &amp; Payment Terms
+          </button>
+        </div>
+
+        ${
+          activeCat
+            ? `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span>${escapeHtml(activeCat.description)}</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold">${escapeHtml(activeCat.budgetLabel)}</span>
+            </div>
+            ${
+              activeCat.importantNote
+                ? `<div class="rounded-xl border border-amber-500/35 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-900 dark:text-amber-200">${escapeHtml(activeCat.importantNote)}</div>`
+                : ''
+            }
+            <div class="grid grid-cols-1 md:grid-cols-2 ${activeCat.packages.length === 4 ? 'xl:grid-cols-4' : 'lg:grid-cols-3'} gap-6">
+              ${activeCat.packages
+                .map((pkg) => {
+                  const isPopular = pkg.badge === 'POPULAR';
+                  return `
+                  <article data-package-card="${escapeHtml(pkg.id)}"
+                    class="rounded-2xl ${isPopular ? 'border-2 border-brand-500/80 shadow-glow' : 'border border-slate-200 dark:border-slate-800 shadow-card'} bg-white dark:bg-slate-900/80 overflow-hidden flex flex-col justify-between pricing-card">
+                    ${isPopular ? '<div class="h-1.5 w-full pricing-popular-accent" aria-hidden="true"></div>' : ''}
+                    <div class="p-6 flex-1 flex flex-col">
+                      <div class="flex items-start justify-between gap-2 mb-2">
+                        <h3 class="text-lg font-extrabold text-slate-950 dark:text-white">${escapeHtml(pkg.name)}</h3>
+                        ${isPopular ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-brand-600 text-white">POPULAR</span>' : ''}
+                      </div>
+                      <p class="text-xs text-slate-600 dark:text-slate-300 mb-4">${escapeHtml(pkg.description)}</p>
+                      <div class="text-2xl sm:text-3xl font-extrabold font-mono text-slate-950 dark:text-white pb-4 mb-4 border-b border-slate-100 dark:border-slate-800">${escapeHtml(pkg.price)}</div>
+                      <ul class="space-y-2 mb-6 flex-1">
+                        ${pkg.features
+                          .map(
+                            (f) => `
+                          <li class="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-200">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 ${isPopular ? 'text-brand-600 dark:text-brand-400' : 'text-emerald-500'} shrink-0 mt-0.5"></i>
+                            <span>${escapeHtml(f)}</span>
+                          </li>`
+                          )
+                          .join('')}
+                      </ul>
+                    </div>
+                    <div class="px-6 pb-6">
+                      <button type="button"
+                        data-package-cta="true"
+                        data-pkg-category="${escapeHtml(activeCat.heading)}"
+                        data-pkg-name="${escapeHtml(pkg.name)}"
+                        data-pkg-price="${escapeHtml(pkg.price)}"
+                        data-pkg-solution="${escapeHtml(pkg.solutionType)}"
+                        data-pkg-budget="${escapeHtml(pkg.budgetRange)}"
+                        class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold ${isPopular ? 'bg-brand-600 hover:bg-brand-700 text-white' : 'bg-slate-900 hover:bg-brand-600 dark:bg-slate-800 text-white'} transition">
+                        <span>${escapeHtml(pkg.ctaLabel)}</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                      </button>
+                    </div>
+                  </article>
+                `;
+                })
+                .join('')}
+            </div>
+          </div>
+        `
+            : `
+          <div class="grid lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-6 shadow-card">
+              <h3 class="text-lg font-bold text-slate-950 dark:text-white mb-3">Additional Services &amp; Support</h3>
+              <div class="grid sm:grid-cols-2 gap-2.5 text-xs">
+                ${ADDITIONAL_SERVICES.items
+                  .map(
+                    (item) => `
+                  <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800">
+                    <span class="font-medium text-slate-800 dark:text-slate-200">${escapeHtml(item.service)}</span>
+                    <span class="font-mono font-bold text-emerald-700 dark:text-emerald-400 shrink-0">${escapeHtml(item.price)}</span>
+                  </div>`
+                  )
+                  .join('')}
+              </div>
+              <p class="mt-4 text-xs text-slate-500 dark:text-slate-400">${escapeHtml(ADDITIONAL_SERVICES.note)}</p>
+            </div>
+            <div class="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-6 shadow-card space-y-4">
+              <h3 class="text-lg font-bold text-slate-950 dark:text-white">Payment Milestones &amp; Scope Terms</h3>
+              <div class="space-y-2 text-xs">
+                ${PAYMENT_STRUCTURE.rows
+                  .map(
+                    (r) => `
+                  <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800">
+                    <span class="font-bold text-slate-900 dark:text-white">${escapeHtml(r.category)}</span>
+                    <span class="font-mono text-brand-600 dark:text-brand-400 font-semibold">${escapeHtml(r.advance)} / ${escapeHtml(r.developmentMilestone)} / ${escapeHtml(r.finalDelivery)}</span>
+                  </div>`
+                  )
+                  .join('')}
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                ${PAYMENT_STRUCTURE.terms
+                  .map((t) => `<li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5"></i><span>${escapeHtml(t)}</span></li>`)
+                  .join('')}
+              </ul>
+            </div>
+          </div>
+        `
+        }
+
+        <div class="rounded-2xl border border-brand-200/70 dark:border-brand-700/40 bg-brand-50/70 dark:bg-brand-900/20 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="text-sm font-semibold text-slate-900 dark:text-white">
+            Not sure which solution you need? Request a custom consultation.
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="#contact" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">
+              Request Custom Consultation
+            </a>
+            <a href="/pricing/" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:border-brand-500 transition">
+              Open Full Pricing Page
+            </a>
+          </div>
+        </div>
+      </div>
+    `;
+
+    container.querySelectorAll<HTMLButtonElement>('[data-home-pricing-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.homePricingTab || 'website-development';
+        render();
+      });
+    });
+
+    container.querySelectorAll<HTMLButtonElement>('[data-package-cta="true"]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        onSelectPackage(
+          {
+            category: btn.dataset.pkgCategory || '',
+            packageName: btn.dataset.pkgName || '',
+            packagePrice: btn.dataset.pkgPrice || '',
+            solutionType: (btn.dataset.pkgSolution as SolutionType) || 'Dynamic Website',
+            budgetRange: (btn.dataset.pkgBudget as BudgetRange) || 'Under ₹25,000'
+          },
+          btn
+        );
+      });
+    });
+
+    refreshIcons();
+  };
+
+  render();
 }
 
 function initFaqAccordion(): void {
@@ -604,7 +775,7 @@ function initFaqAccordion(): void {
     list.innerHTML = matches
       .map(
         (item, idx) => `
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 overflow-hidden">
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 overflow-hidden">
           <h3>
             <button type="button"
               id="faq-btn-${escapeHtml(item.id)}"
@@ -639,185 +810,41 @@ function initFaqAccordion(): void {
       });
     });
 
-    // Track WhatsApp CTA clicks in GTM dataLayer
-  document.querySelectorAll<HTMLAnchorElement>('a[href*="wa.me/"]').forEach((link) => {
-    link.addEventListener('click', () => {
-      trackEvent('whatsapp_click', { location: link.closest('section')?.id || 'floating' });
-    });
-  });
-
-  refreshIcons();
+    refreshIcons();
   };
 
   searchInput?.addEventListener('input', () => render(searchInput.value));
   render();
 }
 
-function initEnquiryForm(): void {
-  const form = document.getElementById('enquiryForm') as HTMLFormElement | null;
-  const submitBtn = document.getElementById('enquirySubmitBtn') as HTMLButtonElement | null;
-  const submitLabel = document.getElementById('enquirySubmitLabel');
-  const statusBanner = document.getElementById('enquiryStatusBanner');
-  const fallbackPanel = document.getElementById('enquiryStaticFallback');
-  const waFallbackLink = document.getElementById('fallbackWhatsAppLink') as HTMLAnchorElement | null;
-  const emailFallbackLink = document.getElementById('fallbackEmailLink') as HTMLAnchorElement | null;
-  if (!form || !submitBtn || !submitLabel || !statusBanner) return;
-
-  const setFieldError = (fieldName: string, message: string) => {
-    const errEl = document.querySelector<HTMLElement>(`[data-field-error="${fieldName}"]`);
-    if (errEl) {
-      errEl.textContent = message;
-      errEl.classList.toggle('hidden', message === '');
-    }
-  };
-
-  const clearErrors = () => {
-    document.querySelectorAll<HTMLElement>('[data-field-error]').forEach((el) => {
-      el.textContent = '';
-      el.classList.add('hidden');
-    });
-  };
-
-  let idempotencyKey = crypto.randomUUID();
-  let validationModulePromise: Promise<typeof import('../shared/validation')> | null = null;
-  const loadValidation = () => {
-    if (!validationModulePromise) {
-      validationModulePromise = import('../shared/validation');
-    }
-    return validationModulePromise;
-  };
-
-  // Preload validation schema chunk lazily when user starts interacting with the form
-  form.addEventListener('focusin', () => void loadValidation(), { once: true });
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    clearErrors();
-    statusBanner.classList.add('hidden');
-    fallbackPanel?.classList.add('hidden');
-
-    const { enquiryInputSchema } = await loadValidation();
-
-    const raw = {
-      fullName: (document.getElementById('enquiryName') as HTMLInputElement).value,
-      email: (document.getElementById('enquiryEmail') as HTMLInputElement).value,
-      phone: (document.getElementById('enquiryPhone') as HTMLInputElement).value,
-      companyName: (document.getElementById('enquiryCompany') as HTMLInputElement).value,
-      city: (document.getElementById('enquiryCity') as HTMLSelectElement).value as City,
-      solutionType: (document.getElementById('enquirySolution') as HTMLSelectElement).value as SolutionType,
-      budgetRange: (document.getElementById('enquiryBudget') as HTMLSelectElement).value as BudgetRange,
-      projectBrief: (document.getElementById('enquiryBrief') as HTMLTextAreaElement).value,
-      consentAccepted: (document.getElementById('enquiryConsent') as HTMLInputElement).checked,
-      websiteUrl: (document.getElementById('enquiryWebsiteTrap') as HTMLInputElement).value
-    };
-
-    const parsed = enquiryInputSchema.safeParse(raw);
-    if (!parsed.success) {
-      for (const issue of parsed.error.issues) {
-        const field = String(issue.path[0] || '');
-        if (field) setFieldError(field, issue.message);
-      }
-      showToast('Please review the highlighted fields before submitting.', 'error');
-      return;
-    }
-
-    submitBtn.disabled = true;
-    submitLabel.textContent = 'Submitting Brief...';
-
-    const result = await submitEnquiryLead(parsed.data, idempotencyKey);
-
-    submitBtn.disabled = false;
-    submitLabel.textContent = 'Request Free IT Consultation';
-
-    if (result.ok) {
-      trackEvent('enquiry_submitted', {
-        city: parsed.data.city,
-        solution_type: parsed.data.solutionType,
-        budget_range: parsed.data.budgetRange,
-        mode: result.mode
-      });
-      idempotencyKey = crypto.randomUUID();
-      form.reset();
-      statusBanner.className =
-        'mt-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm text-emerald-800 dark:text-emerald-200';
-      statusBanner.textContent = result.enquiryId
-        ? `${result.message} Reference ID: ${result.enquiryId.slice(0, 8).toUpperCase()}`
-        : result.message;
-      statusBanner.classList.remove('hidden');
-      showToast('Consultation request received! We reply within 2 business hours.', 'success');
-      return;
-    }
-
-    if (result.details) {
-      for (const detail of result.details) {
-        if (detail.field) setFieldError(detail.field, detail.reason);
-      }
-    }
-
-    statusBanner.className =
-      result.mode === 'static-handoff'
-        ? 'mt-4 rounded-xl border border-brand-500/40 bg-brand-500/10 p-4 text-sm text-slate-800 dark:text-slate-200'
-        : 'mt-4 rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-700 dark:text-rose-200';
-    statusBanner.textContent = result.message;
-    statusBanner.classList.remove('hidden');
-
-    if (result.mode === 'static-handoff' && fallbackPanel) {
-      if (waFallbackLink) waFallbackLink.href = buildWhatsAppEnquiryUrl(parsed.data);
-      if (emailFallbackLink) emailFallbackLink.href = buildMailtoEnquiryUrl(parsed.data);
-      fallbackPanel.classList.remove('hidden');
-    }
-  });
-}
-
-function initScrollWidgets(): void {
-  const backTop = document.getElementById('backToTopBtn');
-  if (!backTop) return;
-
-  window.addEventListener(
-    'scroll',
-    () => {
-      const visible = window.scrollY > 420;
-      backTop.classList.toggle('opacity-0', !visible);
-      backTop.classList.toggle('pointer-events-none', !visible);
-    },
-    { passive: true }
-  );
-
-  backTop.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-}
-
 document.addEventListener('DOMContentLoaded', () => {
-  initGtm();
-  initThemeController();
-  initMobileDrawer();
-  initArchitectureCard();
-  renderBuildSpectrum();
-  renderServicePillars();
+  bindSharedSiteShell();
+  initHeroProductPreview();
+  renderCoreServices();
+  renderIndustrySolutions();
   initCaseStudies();
   renderProcessSteps();
+  renderWhyChooseSection();
+
+  const openPackageModal = initPackageEnquiryModal({
+    onPackageSynced: syncEnquiryFormWithPackage,
+    refreshIcons
+  });
+
+  const pricingMount = document.getElementById('pricingSectionMount');
+  if (pricingMount) {
+    renderHomepagePricingTabbed(pricingMount, openPackageModal);
+  }
+
   initFaqAccordion();
-  initEnquiryForm();
-  initScrollWidgets();
+  initConsultationForm();
 
-  document.querySelectorAll<HTMLElement>('[data-current-year]').forEach((el) => {
-    el.textContent = String(new Date().getFullYear());
-  });
-
-  document.querySelectorAll<HTMLElement>('[data-city-cta]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const city = btn.dataset.cityCta as City;
-      preselectSolutionAndScroll('Custom Software', city);
-    });
-  });
-
-  // Update footer contact details safely
   const phoneEl = document.getElementById('contactPhoneDisplay');
   if (phoneEl) phoneEl.textContent = STUDIO_CONTACT.phoneDisplay;
 
-  // Track WhatsApp CTA clicks in GTM dataLayer
   document.querySelectorAll<HTMLAnchorElement>('a[href*="wa.me/"]').forEach((link) => {
+    if (link.dataset.waBound === 'true') return;
+    link.dataset.waBound = 'true';
     link.addEventListener('click', () => {
       trackEvent('whatsapp_click', { location: link.closest('section')?.id || 'floating' });
     });
@@ -825,4 +852,3 @@ document.addEventListener('DOMContentLoaded', () => {
 
   refreshIcons();
 });
-

@@ -1,4 +1,4 @@
-import type { SolutionType } from '../shared/validation';
+import type { SolutionType } from '../shared/validation.js';
 
 export interface BuildSpectrumItem {
   id: string;
@@ -53,6 +53,14 @@ export interface ProcessStep {
   outputs: string[];
 }
 
+export interface WhyChooseItem {
+  id: string;
+  icon: string;
+  title: string;
+  description: string;
+  evidence: string;
+}
+
 export interface FaqItem {
   id: string;
   category: string;
@@ -84,7 +92,7 @@ export const BUILD_SPECTRUM: BuildSpectrumItem[] = [
     bestFor: ['Corporate & industrial profiles', 'High-converting landing pages', 'Business & service brochures'],
     stack: ['HTML5', 'Tailwind CSS', 'TypeScript', 'JSON-LD SEO'],
     deliveryWindow: '5–10 Days',
-    startingBudget: '₹7,999 – ₹24,999'
+    startingBudget: '₹4,999 – ₹14,999'
   },
   {
     id: 'dynamic-websites',
@@ -97,7 +105,7 @@ export const BUILD_SPECTRUM: BuildSpectrumItem[] = [
     bestFor: ['Real estate & dealer catalogs', 'Multi-branch service portals', 'Editorial & event platforms'],
     stack: ['Next.js / Vite', 'PostgreSQL', 'Headless CMS', 'REST APIs'],
     deliveryWindow: '2–4 Weeks',
-    startingBudget: '₹25,000 – ₹75,000'
+    startingBudget: '₹9,999 – ₹19,999'
   },
   {
     id: 'web-apps',
@@ -110,7 +118,7 @@ export const BUILD_SPECTRUM: BuildSpectrumItem[] = [
     bestFor: ['B2B SaaS products', 'Appointment & booking portals', 'Dealer & vendor portals'],
     stack: ['TypeScript', 'Node.js / Next.js', 'Supabase / SQL', 'Playwright QA'],
     deliveryWindow: '4–8 Weeks',
-    startingBudget: '₹75,000 – ₹2,00,000'
+    startingBudget: '₹14,999 – ₹49,999'
   },
   {
     id: 'custom-software',
@@ -123,7 +131,7 @@ export const BUILD_SPECTRUM: BuildSpectrumItem[] = [
     bestFor: ['Manufacturing & foundry ERP', 'GST billing & dispatch tools', 'Legacy API & WhatsApp pipelines'],
     stack: ['Node.js / Python', 'PostgreSQL', 'Docker / CI-CD', 'AI Workflows'],
     deliveryWindow: '6–12 Weeks',
-    startingBudget: '₹2,00,000 – ₹5,00,000+'
+    startingBudget: '₹99,999 – ₹1,99,999'
   }
 ];
 
@@ -385,80 +393,191 @@ export const CASE_STUDIES: CaseStudy[] = [
 export const DELIVERY_PROCESS: ProcessStep[] = [
   {
     step: '01',
-    title: 'Consult & Audit',
-    duration: 'Days 1–2',
+    title: 'Discovery',
+    duration: 'Stage 01',
     description:
-      'We evaluate your business workflow, bottleneck costs, and regional goals—telling you honestly whether a Static Website, Dynamic Site, Web App, or Custom Software gives the highest ROI.',
-    outputs: ['Scope & ROI Brief', 'Build vs. Buy Advisory', 'Transparent INR Estimate']
+      'We understand your business model, target customers, operational bottlenecks, and commercial goals—identifying whether a website, web app, custom software, or automation brings the best return.',
+    outputs: ['Business & Workflow Audit', 'Recommended Solution Tier', 'Clear Project Direction']
   },
   {
     step: '02',
-    title: 'Architect & Design',
-    duration: 'Days 3–6',
+    title: 'Requirement Analysis',
+    duration: 'Stage 02',
     description:
-      'Before writing production code, we map database schemas, API contracts, security boundaries, and mobile-first UI/UX wireframes for your sign-off.',
-    outputs: ['System & DB Blueprint', 'Clickable UI Wireframes', 'Milestone Schedule']
+      'We translate goals into exact functional requirements: pages or modules, user roles, integrations, security boundaries, and exclusions—so scope is crystal clear before building.',
+    outputs: ['Written Project Scope', 'Feature & Module List', 'Transparent INR Quotation']
   },
   {
     step: '03',
-    title: 'Engineer & Automate',
-    duration: 'Sprint Execution',
+    title: 'Planning and Architecture',
+    duration: 'Stage 03',
     description:
-      'Remote-first asynchronous sprints with weekly live staging previews, strict TypeScript/validation, automated tests, and zero-bloat performance tuning.',
-    outputs: ['Weekly Staging Builds', 'Unit & E2E Test Suite', 'OWASP Security Checks']
+      'We design database schemas, API contracts, permission models, SEO URL structure, and realistic milestone timelines aligned to your launch priorities.',
+    outputs: ['Database & API Blueprint', 'URL & SEO Architecture', 'Milestone Schedule']
   },
   {
     step: '04',
-    title: 'Deploy, SEO & Growth',
-    duration: 'Launch + AMC',
+    title: 'UI/UX Design',
+    duration: 'Stage 04',
     description:
-      'Production domain & SSL deployment, Core Web Vitals verification, Google Search Console & local Maharashtra SEO setup, and ongoing SLA maintenance.',
-    outputs: ['Custom Domain & HTTPS Launch', 'Google Search & Schema Indexing', 'Lead Tracking & AMC Support']
+      'We craft clean, mobile-first layouts, intuitive navigation, and conversion-focused user journeys—incorporating up to two design revision rounds within agreed scope.',
+    outputs: ['Responsive Layout Design', 'Accessible Component System', '2 Design Revision Rounds']
+  },
+  {
+    step: '05',
+    title: 'Development',
+    duration: 'Stage 05',
+    description:
+      'Our engineers build modular, maintainable frontend and backend code with strict input validation, clean semantic markup, and staging checkpoints.',
+    outputs: ['Modular Frontend & Backend', 'API & Payment Integrations', 'Staging Preview Access']
+  },
+  {
+    step: '06',
+    title: 'Testing and Quality Assurance',
+    duration: 'Stage 06',
+    description:
+      'Every feature, enquiry form, role permission, and responsive breakpoint (desktop, tablet, mobile) is tested proportionally to project scope before client sign-off.',
+    outputs: ['Cross-Device Responsiveness Check', 'Security & Validation Testing', 'Client UAT Sign-Off']
+  },
+  {
+    step: '07',
+    title: 'Deployment and Ongoing Support',
+    duration: 'Stage 07',
+    description:
+      'After client approval and final payment, we launch on production HTTPS, verify analytics/SEO indexing, hand over custom source code, and support post-launch warranty or maintenance.',
+    outputs: ['Production HTTPS Launch', 'Source-Code Handover', 'Bug-Fix Warranty & AMC Options']
+  }
+];
+
+export const WHY_CHOOSE_VEBZIO: WhyChooseItem[] = [
+  {
+    id: 'business-focused',
+    icon: 'target',
+    title: 'Business-Focused Development',
+    description: 'Every page, dashboard, and workflow is designed around measurable business outcomes—qualified leads, faster operations, and fewer manual errors.',
+    evidence: 'Structured lead capture + workflow mapping before coding'
+  },
+  {
+    id: 'custom-solutions',
+    icon: 'sliders',
+    title: 'Right-Sized Custom Solutions',
+    description: 'We never force a ₹1,00,000 stack when a ₹9,999 website solves the need—and we build custom software when ready-made tools break down.',
+    evidence: 'Clear progression from Static Websites to Custom ERP & AI'
+  },
+  {
+    id: 'transparent-communication',
+    icon: 'message-square',
+    title: 'Transparent Communication',
+    description: 'Direct access to engineering leads via scheduled calls, email, and WhatsApp with clear milestone progress—never hidden behind vague agency layers.',
+    evidence: 'Written project scope & milestone checkpoints'
+  },
+  {
+    id: 'scalable-architecture',
+    icon: 'layers',
+    title: 'Scalable Architecture',
+    description: 'Clean modular TypeScript, normalized relational databases, and REST APIs allow your website to evolve smoothly into portals and enterprise software.',
+    evidence: 'SQLite & PostgreSQL ready schema design'
+  },
+  {
+    id: 'modern-technology',
+    icon: 'cpu',
+    title: 'Modern, Maintainable Tech',
+    description: 'Zero bloated page-builder lock-in. We use modern web standards that load quickly on Indian 4G networks and remain maintainable long term.',
+    evidence: 'Clean HTML5, Tailwind CSS, TypeScript & Node.js'
+  },
+  {
+    id: 'security-conscious',
+    icon: 'shield-check',
+    title: 'Security-Conscious Implementation',
+    description: 'Input validation, parameterized queries, Argon2id credential hashing, CSRF protection, and RBAC permissions are built into applications by design.',
+    evidence: 'Verified against OWASP security boundaries'
+  },
+  {
+    id: 'clear-scope',
+    icon: 'file-check',
+    title: 'Clear Scope & INR Pricing',
+    description: 'Published package pricing, milestone percentages (50/30/20, 40/30/30, 30/40/30), defined revision rounds, and source-code handover after final payment.',
+    evidence: 'Zero hidden hourly surprises'
+  },
+  {
+    id: 'post-launch-support',
+    icon: 'life-buoy',
+    title: 'Post-Launch Support & Maintenance',
+    description: 'Defined bug-fix warranty after launch plus flexible monthly maintenance, SEO growth, and priority support packages as your business expands.',
+    evidence: 'Ongoing maintenance & add-on modules available'
   }
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    id: 'faq-static-vs-custom',
-    category: 'Solutions',
-    question: 'Do you build static websites, dynamic websites, web apps, and custom software?',
+    id: 'faq-website-dev',
+    category: 'Website Development',
+    question: 'What types of websites does Vebzio Studio build and what do they cost?',
     answer:
-      'Yes—that is our core strength. We build high-speed static websites (ideal for brand credibility and regional Google ranking), CMS-backed dynamic websites, full-stack interactive web applications (SaaS, booking, portals), and bespoke custom software (ERP, foundry/factory inventory, GST billing, and AI workflow automation).'
+      'We build business websites, corporate websites, landing pages, portfolio sites, and e-commerce stores. Approved Website Development packages start at ₹4,999 (Starter Website, up to 3 pages), ₹9,999 (Business Website, up to 6 pages), ₹14,999 (Premium Website, up to 10 pages), and ₹19,999 (E-Commerce Website).'
   },
   {
-    id: 'faq-pricing-inr',
-    category: 'Pricing & INR',
-    question: 'What is the typical project investment in Indian Rupees (₹ INR)?',
+    id: 'faq-web-apps',
+    category: 'Web Applications',
+    question: 'What is the difference between a website and a web application?',
     answer:
-      'All quotes are billed transparently in Indian Rupees (₹ INR): Static Websites range from ₹7,999 – ₹24,999, Dynamic CMS Websites from ₹25,000 – ₹75,000, Full-Stack Web Applications from ₹75,000 – ₹2,00,000, and Custom Business Software / ERP from ₹2,00,000 – ₹5,00,000+ depending on integrations and scope.'
+      'A website informs visitors and captures leads, while a web application provides interactive, authenticated functionality—such as CRM portals, booking engines, admin dashboards, customer portals, and SaaS workflows. Web application packages are ₹14,999 (Basic), ₹29,999 (Professional), and ₹49,999 (Advanced).'
   },
   {
-    id: 'faq-remote-mh',
-    category: 'Collaboration',
-    question: 'How does remote collaboration work for clients in Kolhapur, Pune, and Mumbai?',
+    id: 'faq-custom-software',
+    category: 'Custom Software',
+    question: 'When should our business choose custom software instead of ready-made tools?',
     answer:
-      'We operate remote-first in IST business hours (Mon–Sat, 10 AM–7 PM) with structured Google Meet/Zoom sprint reviews, direct WhatsApp architect access (+91-9322554318), shared staging preview links, and optional on-site discovery workshops across Kolhapur, Pune, and Mumbai for custom enterprise software.'
+      'Custom software is ideal when ready-made SaaS tools do not fit your exact billing, inventory, shift production, or multi-role approval workflows—or when per-user subscription fees grow rapidly. Custom Software packages are ₹99,999 (Business Software), ₹1,49,999 (Professional Enterprise), and ₹1,99,999 (Enterprise Custom Software).'
   },
   {
-    id: 'faq-billing',
-    category: 'Pricing & Billing',
-    question: 'How do milestone billing and project timelines work?',
+    id: 'faq-ai-automation',
+    category: 'AI Automation',
+    question: 'How can AI and automation help small and medium businesses in India?',
     answer:
-      'Every project is broken into clear INR milestones—typically 30% kickoff after architecture sign-off, 40% upon staging delivery & UAT approval, and 30% at production launch. You receive clear invoices and never pay for opaque hourly guesswork.'
+      'AI and workflow automation reduce repetitive manual work—such as instant WhatsApp and CRM lead capture, extracting GST invoice details from PDFs into accounting queues, automated booking reminders, and scheduled management reporting. AI integrations start from ₹5,000–₹20,000 and full workflows are custom-quoted.'
   },
   {
-    id: 'faq-deploy-seo',
-    category: 'Deployment & SEO',
-    question: 'How do you handle website deployment and SEO to bring more client enquiries?',
+    id: 'faq-pricing-billing',
+    category: 'Pricing & Payment',
+    question: 'How are payments and revisions structured across packages?',
     answer:
-      'Every launch includes complete domain DNS setup, SSL/HTTPS encryption, sitemap & robots configuration, Google Search Console submission, and structured JSON-LD local SEO targeting Kolhapur, Pune, Mumbai, and your target buyer keywords—paired with instant WhatsApp and enquiry form routing.'
+      'Payments follow transparent milestone stages: Websites (50% advance, 30% development milestone, 20% final delivery), Applications (40% / 30% / 30%), and Custom Software (30% / 40% / 30%). Every project includes a written scope, two design revision rounds within scope, and source-code handover after final payment.'
   },
   {
-    id: 'faq-support',
-    category: 'Support',
-    question: 'What happens after launch—do you provide AMC and upgrades?',
+    id: 'faq-timelines',
+    category: 'Timelines',
+    question: 'How long does website, web application, or custom software development take?',
     answer:
-      'We provide a 30-day post-launch warranty for bug fixes on all builds, plus affordable INR monthly/annual maintenance (AMC) plans covering uptime monitoring, security patching, database backups, and iterative feature sprints.'
+      'Exact delivery timelines depend on the confirmed project scope, number of pages or modules, integrations, and timely content/review feedback. We provide an estimated delivery schedule inside your written project scope before development begins.'
+  },
+  {
+    id: 'faq-maintenance',
+    category: 'Maintenance & Support',
+    question: 'Do you provide website maintenance, hosting setup, and post-launch support?',
+    answer:
+      'Yes. All projects include clearly defined bug-fix warranty terms, and we offer additional services including domain setup (₹499 onwards), hosting setup (₹999 onwards), monthly maintenance (₹999–₹4,999), and priority support (₹2,999/month onwards). Third-party renewals and API fees are billed separately.'
+  },
+  {
+    id: 'faq-seo',
+    category: 'SEO & Growth',
+    question: 'Are your websites built for Google Search, technical SEO, and AI search engines?',
+    answer:
+      'Yes. We use semantic HTML5, clean heading hierarchy, fast mobile layouts, canonical URLs, XML sitemaps, structured Schema.org data, and clear answer-first content structures. Standalone SEO services are also available starting from ₹2,999 onwards.'
+  },
+  {
+    id: 'faq-security',
+    category: 'Security & Ownership',
+    question: 'How do you handle application security and source-code ownership?',
+    answer:
+      'We implement scope-proportional security including input validation, parameterized database queries, hashed authentication, role-based access control, and HTTPS deployment. Custom source code is handed over to the client after final payment.'
+  },
+  {
+    id: 'faq-consultation',
+    category: 'Consultation',
+    question: 'How do we get started or request a custom quotation?',
+    answer:
+      'Click "Get a Free Consultation" on any page, choose a package on the Pricing page, or message us directly on WhatsApp (+91-9322554318) or email (vebziostudio@gmail.com). Tell us your goals and we will recommend the right solution scope.'
   }
 ];
 
@@ -475,10 +594,10 @@ export const ARCHITECTURE_TABS: Record<
   "currency": "INR (₹)",
   "regions": ["Kolhapur", "Pune", "Mumbai", "PAN India"],
   "weBuild": {
-    "staticWebsites": "HTML5 + Tailwind + Edge CDN (From ₹7,999)",
-    "dynamicWebsites": "Headless CMS + PostgreSQL (₹25,000 – ₹75,000)",
-    "webApps": "Full-Stack TypeScript SaaS & Portals (₹75,000 – ₹2,00,000)",
-    "customSoftware": "ERP, Inventory, GST Billing & AI (₹2,00,000+)"
+    "staticWebsites": "HTML5 + Tailwind + Edge CDN (₹4,999 – ₹14,999)",
+    "dynamicWebsites": "Business & E-Commerce Websites (₹9,999 – ₹19,999)",
+    "webApps": "Full-Stack Web & Business Apps (₹14,999 – ₹49,999)",
+    "customSoftware": "ERP, CRM & Custom Software (₹99,999 – ₹1,99,999)"
   },
   "corePillars": [
     "Software & Web Engineering",
