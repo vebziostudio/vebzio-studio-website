@@ -1302,17 +1302,24 @@ function buildAboutPage(): string {
 
   const mainHtml = `
     <section class="bg-blueprint-grid border-b border-slate-200 dark:border-slate-800 py-14 sm:py-20">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        ${breadcrumbHtml}
-        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 border border-brand-200/70 dark:border-brand-700/50 mb-4">
-          ABOUT VEBZIO STUDIO
-        </span>
-        <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-950 dark:text-white mb-4 max-w-4xl">
-          Helping Indian Businesses Build Scalable Websites, Web Apps &amp; Custom Software
-        </h1>
-        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl">
-          Our brand philosophy is simple: progress cleanly from Static Websites → Dynamic Websites → Web Applications → Custom Software → AI-Powered Business Automation—building only what drives real operational clarity and enquiries.
-        </p>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8">
+          ${breadcrumbHtml}
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 border border-brand-200/70 dark:border-brand-700/50 mb-4">
+            ABOUT VEBZIO STUDIO
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-950 dark:text-white mb-4 max-w-4xl">
+            Helping Indian Businesses Build Scalable Websites, Web Apps &amp; Custom Software
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl">
+            Our brand philosophy is simple: progress cleanly from Static Websites → Dynamic Websites → Web Applications → Custom Software → AI-Powered Business Automation—building only what drives real operational clarity and enquiries.
+          </p>
+        </div>
+        <div class="lg:col-span-4 flex justify-center lg:justify-end">
+          <div class="w-56 sm:w-64 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white p-6 shadow-card flex items-center justify-center">
+            <img src="/assets/logo-full.png" alt="Vebzio Studio — Building Your Online Presence" width="220" height="210" class="w-full h-auto object-contain" />
+          </div>
+        </div>
       </div>
     </section>
 
