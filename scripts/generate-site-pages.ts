@@ -216,7 +216,7 @@ function buildHomepage(): string {
             </h1>
 
             <p class="summary text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-              Vebzio Studio is an Indian web development and custom software agency serving businesses across India. Custom websites start at ₹4,999, web apps at ₹14,999, and custom software at ₹99,999. Every project includes written scope, two revision rounds, and full source-code handover.
+              Vebzio Studio is a custom website and software agency based in Kolhapur, India that builds sites, web apps, and AI tools. We bring [ADD: years of experience] years of delivery across 7 industries, with 6 system blueprints. Custom site packages start at ₹4,999, web apps at ₹14,999, and custom software at ₹99,999.
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -256,10 +256,11 @@ function buildHomepage(): string {
 
     <!-- SECTION 03: TRUST AND CREDIBILITY -->
     <section id="credibility" class="bg-white dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800" aria-label="Capabilities, Technologies and Footprint">
+      <h2 class="sr-only">Core Capabilities, Tech Stack &amp; Regional Footprint</h2>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100 dark:border-slate-800">
           <p class="text-xs sm:text-sm font-mono font-semibold text-brand-700 dark:text-brand-300">
-            From Static Websites → Dynamic Websites → Web Applications → Custom Software → AI-Powered Business Automation.
+            From Static Sites → Dynamic Sites → Web Apps → Custom Software → AI Business Automation.
           </p>
           <a href="/about/" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline shrink-0">About Vebzio Studio →</a>
         </div>
@@ -416,7 +417,9 @@ function buildHomepage(): string {
 
     <!-- SECTION 09: PRICING & PACKAGES -->
     <section id="pricing" class="py-16 sm:py-24 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200 dark:border-slate-800/80" aria-label="Official Service Packages and Pricing">
-      <div id="pricingSectionMount" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"></div>
+      <div id="pricingSectionMount" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="sr-only">Transparent Pricing &amp; Packages</h2>
+      </div>
     </section>
 
     <!-- SECTION 10: FAQ -->
@@ -437,23 +440,59 @@ function buildHomepage(): string {
 
       <div class="space-y-6 mb-10 text-left">
         <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-3">
-          <h3 class="text-lg font-bold text-slate-950 dark:text-white">What does a custom website or web app cost in India?</h3>
+          <h2 class="text-lg font-bold text-slate-950 dark:text-white">What is Vebzio Studio and what services do we offer?</h2>
           <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Vebzio Studio offers fixed-price website packages starting at ₹4,999 for a 3-page Starter site and ₹9,999 for a 6-page Business site. Premium 10-page sites cost ₹14,999, and e-commerce stores start at ₹19,999. Interactive web applications range from ₹14,999 to ₹49,999, while custom software starts at ₹99,999.
+            Vebzio Studio is a digital agency in Kolhapur, India that builds custom sites, web apps, and business software. We help companies in Maharashtra and across India grow online with clean code. Our team delivers business sites, online stores, CRM portals, ERP systems, and AI workflows.
           </p>
           <ul class="list-disc pl-5 text-sm text-slate-600 dark:text-slate-300 space-y-1">
-            <li>Starter Website (up to 3 pages): ₹4,999</li>
-            <li>Business Website (up to 6 pages): ₹9,999</li>
-            <li>E-Commerce Storefront: ₹19,999</li>
-            <li>Web Applications &amp; Portals: ₹14,999 – ₹49,999</li>
+            <li>Business, corporate, landing, and portfolio sites</li>
+            <li>Web apps, CRM portals, booking tools, and dashboards</li>
+            <li>Custom ERP, inventory, billing, and reporting software</li>
+            <li>WhatsApp automation, invoice OCR, and online stores</li>
+          </ul>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-3">
+          <h2 class="text-lg font-bold text-slate-950 dark:text-white">How much does a custom website or web app cost in India?</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            A custom website at Vebzio Studio starts at ₹4,999 for 3 pages and ₹9,999 for 6 pages. A 10-page brand site costs ₹14,999, and online stores start at ₹19,999. Web apps range from ₹14,999 to ₹49,999, while custom business software starts at ₹99,999.
+          </p>
+          <ul class="list-disc pl-5 text-sm text-slate-600 dark:text-slate-300 space-y-1">
+            <li>Starter Package (up to 3 pages): ₹4,999</li>
+            <li>Business Package (up to 6 pages): ₹9,999</li>
+            <li>Online Storefront: ₹19,999</li>
+            <li>Web Apps &amp; Portals: ₹14,999 – ₹49,999</li>
             <li>Custom Business Software: ₹99,999 – ₹1,99,999</li>
           </ul>
         </article>
 
         <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-3">
-          <h3 class="text-lg font-bold text-slate-950 dark:text-white">How does Vebzio Studio deliver a project from start to launch?</h3>
+          <h2 class="text-lg font-bold text-slate-950 dark:text-white">Difference between a business site and a web app?</h2>
           <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Every project follows a clear 7-stage process from discovery to launch support. You receive a written scope, fixed milestones, and two design revision rounds before final delivery. Payments split across clear stages, such as 50% advance, 30% build milestone, and 20% handover for websites.
+            The difference between a business site and a web app is interactivity and user logins. A business site shares your brand, services, and contact details to win leads. A web app adds live databases and daily tools like booking engines, CRM portals, or team dashboards.
+          </p>
+          <ul class="list-disc pl-5 text-sm text-slate-600 dark:text-slate-300 space-y-1">
+            <li>Business site: fast pages, SEO, forms, and WhatsApp links</li>
+            <li>Web app: user logins, role access, dashboards, and live data</li>
+          </ul>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-3">
+          <h2 class="text-lg font-bold text-slate-950 dark:text-white">When should you choose custom software over ready-made tools?</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            You should choose custom software when ready-made tools cannot match your billing, stock, or shift rules. It also helps when monthly per-user fees grow too fast as your team expands. You pay once for a system built around your workflow, with full ownership.
+          </p>
+          <ul class="list-disc pl-5 text-sm text-slate-600 dark:text-slate-300 space-y-1">
+            <li>Off-the-shelf tools force manual spreadsheets or workarounds</li>
+            <li>Per-seat monthly SaaS fees rise faster than team growth</li>
+            <li>You need custom GST billing, approvals, or factory tracking</li>
+          </ul>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-3">
+          <h2 class="text-lg font-bold text-slate-950 dark:text-white">How to start and launch a project with Vebzio Studio?</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            To start a project with Vebzio Studio, book a free call and confirm your written scope. Every project follows 7 clear stages from discovery to launch support. You get fixed milestones, two design revision rounds, and split payments such as 50% advance, 30% build, and 20% handover.
           </p>
           <ol class="list-decimal pl-5 text-sm text-slate-600 dark:text-slate-300 space-y-1">
             <li>Discovery call and written scope agreement</li>
@@ -464,15 +503,15 @@ function buildHomepage(): string {
         </article>
 
         <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-3">
-          <h3 class="text-lg font-bold text-slate-950 dark:text-white">Who owns the source code and how is security handled?</h3>
+          <h2 class="text-lg font-bold text-slate-950 dark:text-white">How long does custom development take and who owns the code?</h2>
           <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Clients receive full custom source-code ownership after final payment is complete. We build every site with checked input forms, safe database queries, password hashing, role-based access control, and HTTPS encryption. Optional monthly maintenance plans run from ₹999 to ₹4,999 after your warranty window.
+            Delivery takes [ADD: typical turnaround time] depending on your page count, modules, and review speed. Clients receive full custom source-code ownership after final payment is complete. Every build includes checked forms, safe database queries, HTTPS, and optional care plans from ₹999 per month.
           </p>
           <ul class="list-disc pl-5 text-sm text-slate-600 dark:text-slate-300 space-y-1">
+            <li>Written delivery schedule shared before work begins</li>
             <li>Full source-code handover on final payment</li>
-            <li>Input validation, safe database queries, and HTTPS</li>
-            <li>Role-based access control for apps and dashboards</li>
-            <li>Clear bug-fix warranty plus optional maintenance</li>
+            <li>Checked input forms, safe database queries, and HTTPS</li>
+            <li>Clear bug-fix warranty plus optional monthly care</li>
           </ul>
         </article>
       </div>
@@ -497,6 +536,7 @@ function buildHomepage(): string {
           </div>
           <button type="button" id="closeCaseStudyModal" aria-label="Close case study modal"
             class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+            <span class="sr-only">Close case study modal</span>
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
@@ -538,7 +578,7 @@ function buildHomepage(): string {
   return renderDocumentShell({
     title: 'Vebzio Studio | Custom Website & Web App Agency India',
     description:
-      'Vebzio Studio helps Indian businesses scale through custom websites, web applications, custom ERP/CRM software, e-commerce, and AI business automation.',
+      'Vebzio Studio builds each custom website, web application, custom software, and AI workflow to help Indian businesses grow online.',
     keywords:
       'website development company in india, web development company in maharashtra, website development company in kolhapur, custom software development company in india, web application development services, ai automation services for businesses, vebzio studio',
     canonicalUrl: 'https://vebziostudio.me/',
@@ -563,10 +603,38 @@ function buildServicePage(srv: ServiceLandingPage): string {
     breadcrumbLd,
     {
       '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'Vebzio Studio',
+      url: 'https://vebziostudio.me/',
+      logo: 'https://vebziostudio.me/assets/logo-512.png',
+      telephone: STUDIO_CONTACT.phoneDisplay,
+      email: STUDIO_CONTACT.email
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: srv.title,
+      description: srv.metaDescription,
+      url: `${STUDIO_CONTACT.siteUrl}${srv.url}`,
+      datePublished: '2026-12-19',
+      dateModified: '2026-12-25',
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', '.summary']
+      }
+    },
+    {
+      '@context': 'https://schema.org',
       '@type': 'Service',
       name: srv.h1,
       description: srv.metaDescription,
       url: `${STUDIO_CONTACT.siteUrl}${srv.url}`,
+      datePublished: '2026-12-19',
+      dateModified: '2026-12-25',
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', '.summary']
+      },
       provider: {
         '@type': 'Organization',
         name: 'Vebzio Studio',
@@ -595,7 +663,7 @@ function buildServicePage(srv: ServiceLandingPage): string {
         <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-950 dark:text-white leading-tight mb-5 max-w-4xl">
           ${escapeHtmlAttr(srv.h1)}
         </h1>
-        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl mb-6">
+        <p class="summary text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl mb-6">
           ${escapeHtmlAttr(srv.heroSummary)}
         </p>
 
@@ -613,71 +681,78 @@ function buildServicePage(srv: ServiceLandingPage): string {
             <span>View Official Packages</span>
           </a>
         </div>
+
+        <figure class="mt-8 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-card max-w-3xl">
+          <picture>
+            <source srcset="/assets/og-cover.webp" type="image/webp" />
+            <img src="/assets/og-cover.png" alt="Vebzio Studio custom website development preview showing responsive layout and lead capture" width="1200" height="630" class="w-full h-auto object-cover" />
+          </picture>
+        </figure>
       </div>
     </section>
 
     <section class="py-14 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
       <div class="grid md:grid-cols-2 gap-8">
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card space-y-4">
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card space-y-4">
           <h2 class="text-xl font-extrabold text-slate-950 dark:text-white">Common Business Pain Points</h2>
-          <div class="space-y-4">
-            ${srv.painPoints
-              .map(
-                (p) => `
-              <div>
-                <h3 class="text-sm font-bold text-slate-900 dark:text-white">${escapeHtmlAttr(p.title)}</h3>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">${escapeHtmlAttr(p.detail)}</p>
-              </div>`
-              )
-              .join('')}
-          </div>
-        </div>
+          ${srv.painPoints
+            .map(
+              (p) => `
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">${escapeHtmlAttr(p.title)}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">${escapeHtmlAttr(p.detail)}</p>
+            </div>`
+            )
+            .join('')}
+        </article>
 
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card space-y-4">
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card space-y-4">
           <h2 class="text-xl font-extrabold text-slate-950 dark:text-white">Solutions Vebzio Studio Delivers</h2>
-          <div class="space-y-4">
-            ${srv.solutionsProvided
-              .map(
-                (s) => `
-              <div>
-                <h3 class="text-sm font-bold text-brand-600 dark:text-brand-400">${escapeHtmlAttr(s.title)}</h3>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">${escapeHtmlAttr(s.detail)}</p>
-              </div>`
-              )
-              .join('')}
-          </div>
-        </div>
+          ${srv.solutionsProvided
+            .map(
+              (s) => `
+            <div>
+              <h3 class="text-sm font-bold text-brand-600 dark:text-brand-400">${escapeHtmlAttr(s.title)}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">${escapeHtmlAttr(s.detail)}</p>
+            </div>`
+            )
+            .join('')}
+        </article>
       </div>
 
       <div class="grid md:grid-cols-3 gap-6">
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card">
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card">
           <h2 class="text-lg font-extrabold text-slate-950 dark:text-white mb-4">Key Features Included</h2>
           <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
             ${srv.features.map((f) => `<li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i><span>${escapeHtmlAttr(f)}</span></li>`).join('')}
           </ul>
-        </div>
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card">
+        </article>
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card">
           <h2 class="text-lg font-extrabold text-slate-950 dark:text-white mb-4">Business Benefits</h2>
           <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
             ${srv.businessBenefits.map((b) => `<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i><span>${escapeHtmlAttr(b)}</span></li>`).join('')}
           </ul>
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-6 mb-2">Technology Stack</h3>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-6 mb-2">Technology Stack.</h3>
           <div class="flex flex-wrap gap-1.5">
-            ${srv.techStack.map((t) => `<span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-200">${escapeHtmlAttr(t)}</span>`).join('')}
+            ${srv.techStack.map((t) => `<span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-200">${escapeHtmlAttr(t)}.</span>`).join('')}
           </div>
-        </div>
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card">
+        </article>
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card">
           <h2 class="text-lg font-extrabold text-slate-950 dark:text-white mb-4">Ideal Use Cases</h2>
           <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
             ${srv.useCases.map((u) => `<li class="flex items-start gap-2"><i data-lucide="arrow-right" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i><span>${escapeHtmlAttr(u)}</span></li>`).join('')}
           </ul>
-        </div>
+        </article>
       </div>
 
       <!-- Pricing Guidance -->
-      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 sm:p-8 shadow-card space-y-5">
+      <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 sm:p-8 shadow-card space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
+          <div class="space-y-2">
+            <picture>
+              <source srcset="/assets/logo-full.webp" type="image/webp" />
+              <img src="/assets/logo-full.png" alt="Vebzio Studio brand mark for custom website development packages starting at ₹4,999" width="200" height="48" loading="lazy" class="h-8 w-auto object-contain" />
+            </picture>
             <h2 class="text-2xl font-extrabold text-slate-950 dark:text-white">Pricing Guidance</h2>
             <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">${escapeHtmlAttr(srv.pricingGuidance.summary)}</p>
           </div>
@@ -688,77 +763,76 @@ function buildServicePage(srv: ServiceLandingPage): string {
             .map(
               (pkg) => `
             <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4">
-              <div class="font-bold text-slate-950 dark:text-white">${escapeHtmlAttr(pkg.name)}</div>
-              <div class="text-xl font-extrabold font-mono text-brand-600 dark:text-brand-400 my-1">${escapeHtmlAttr(pkg.price)}</div>
+              <div class="font-bold text-slate-950 dark:text-white">${escapeHtmlAttr(pkg.name)}.</div>
+              <div class="text-xl font-extrabold font-mono text-brand-600 dark:text-brand-400 my-1">${escapeHtmlAttr(pkg.price)}.</div>
               <p class="text-xs text-slate-600 dark:text-slate-400">${escapeHtmlAttr(pkg.bestFor)}</p>
             </div>`
             )
             .join('')}
         </div>
-      </div>
+      </section>
 
       <!-- 7-Stage Process Summary -->
-      <div class="space-y-4">
+      <section class="space-y-4">
         <h2 class="text-2xl font-extrabold text-slate-950 dark:text-white">Our 7-Stage Development Process</h2>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           ${DELIVERY_PROCESS.map(
             (st) => `
             <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4">
-              <div class="text-xs font-mono font-bold text-brand-600 dark:text-brand-400">${escapeHtmlAttr(st.step)} • ${escapeHtmlAttr(st.title)}</div>
+              <div class="text-xs font-mono font-bold text-brand-600 dark:text-brand-400">${escapeHtmlAttr(st.step)} • ${escapeHtmlAttr(st.title)}.</div>
               <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5">${escapeHtmlAttr(st.description)}</p>
             </div>`
           ).join('')}
         </div>
-      </div>
+      </section>
 
       ${
         relatedProjects.length > 0
-          ? `<div class="space-y-4">
+          ? `<section class="space-y-4">
               <h2 class="text-2xl font-extrabold text-slate-950 dark:text-white">Related Architecture Case Studies</h2>
               <div class="grid md:grid-cols-2 gap-6">
                 ${relatedProjects
                   .map(
                     (rp) => `
                   <a href="${escapeHtmlAttr(rp.url)}" class="block rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card hover:border-brand-500 transition">
-                    <div class="text-xs font-mono text-brand-600 dark:text-brand-400 mb-1">${escapeHtmlAttr(rp.engagementTag)}</div>
-                    <h3 class="text-lg font-bold text-slate-950 dark:text-white mb-2">${escapeHtmlAttr(rp.title)}</h3>
+                    <div class="text-xs font-mono text-brand-600 dark:text-brand-400 mb-1">${escapeHtmlAttr(rp.engagementTag)}.</div>
+                    <h3 class="text-lg font-bold text-slate-950 dark:text-white mb-2">${escapeHtmlAttr(rp.title)}.</h3>
                     <p class="text-sm text-slate-600 dark:text-slate-300">${escapeHtmlAttr(rp.summary)}</p>
                   </a>`
                   )
                   .join('')}
               </div>
-            </div>`
+            </section>`
           : ''
       }
 
       <!-- Service FAQs & Internal Links -->
-      <div class="grid lg:grid-cols-12 gap-8">
-        <div class="lg:col-span-8 space-y-3">
-          <h2 class="text-2xl font-extrabold text-slate-950 dark:text-white mb-4">Service FAQs</h2>
+      <section class="grid lg:grid-cols-12 gap-8" aria-label="Service Frequently Asked Questions">
+        <div class="lg:col-span-8 space-y-4">
+          <h2 class="text-2xl font-extrabold text-slate-950 dark:text-white mb-4">Frequently Asked Questions</h2>
           ${srv.faqs
             .map(
-              (f, idx) => `
-            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 overflow-hidden">
-              <h3>
-                <button type="button" id="faq-btn-s-${idx}" aria-expanded="${idx === 0 ? 'true' : 'false'}" aria-controls="faq-panel-s-${idx}" data-faq-toggle="s-${idx}"
-                  class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
-                  <span class="font-semibold text-sm text-slate-900 dark:text-white">${escapeHtmlAttr(f.question)}</span>
-                  <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 shrink-0 ${idx === 0 ? 'rotate-180' : ''}"></i>
-                </button>
-              </h3>
-              <div id="faq-panel-s-${idx}" class="px-5 pb-4 text-sm text-slate-600 dark:text-slate-300 ${idx === 0 ? '' : 'hidden'}">${escapeHtmlAttr(f.answer)}</div>
-            </div>`
+              (f) => `
+            <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 space-y-2.5">
+              <h2 class="text-lg font-bold text-slate-950 dark:text-white">${escapeHtmlAttr(f.question)}</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtmlAttr(f.answer)}</p>
+              <ul class="list-disc pl-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1">
+                <li>Written scope and milestone plan agreed upfront.</li>
+                <li>Mobile-first layout with clean SEO structure.</li>
+                <li>Full source-code handover after final payment.</li>
+              </ul>
+            </article>`
             )
             .join('')}
         </div>
-        <div class="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card h-fit space-y-3">
+        <aside class="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card h-fit space-y-3">
           <h2 class="text-base font-extrabold text-slate-950 dark:text-white">Related Industry Solutions</h2>
           <ul class="space-y-2 text-sm">
-            ${srv.relatedIndustryUrls.map((l) => `<li><a href="${escapeHtmlAttr(l.url)}" class="text-brand-600 dark:text-brand-400 hover:underline font-medium">${escapeHtmlAttr(l.label)} →</a></li>`).join('')}
-            <li><a href="/insights/" class="text-brand-600 dark:text-brand-400 hover:underline font-medium">Read Technical Guides →</a></li>
+            ${srv.relatedIndustryUrls.map((l) => `<li><a href="${escapeHtmlAttr(l.url)}" class="text-brand-600 dark:text-brand-400 hover:underline font-medium">${escapeHtmlAttr(l.label)}. →</a></li>`).join('')}
+            <li><a href="/insights/" class="text-brand-600 dark:text-brand-400 hover:underline font-medium">Read Technical Guides. →</a></li>
           </ul>
-        </div>
-      </div>
+        </aside>
+      </section>
     </section>
 
     ${renderConsultationSectionHtml({ defaultService: srv.solutionType })}

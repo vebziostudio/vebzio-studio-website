@@ -178,105 +178,120 @@ export const SERVICE_LANDING_PAGES: readonly ServiceLandingPage[] = [
   {
     slug: 'website-development',
     url: '/services/website-development/',
-    title: 'Website Development Services in India — Vebzio Studio',
+    title: 'Custom Website Development Services India | Vebzio Studio',
     metaDescription:
-      'Professional static, dynamic, corporate, landing page, portfolio, and e-commerce website development services in India by Vebzio Studio. Transparent packages from ₹4,999.',
-    h1: 'Professional Website Development Services Built for Trust & Enquiries',
+      'Vebzio Studio offers custom website development in India starting at ₹4,999. Get fast, mobile-ready sites built for trust, SEO, and leads.',
+    h1: 'Custom Website Development Services Built for Trust & Enquiries',
     eyebrow: 'SERVICE • WEBSITE DEVELOPMENT',
     heroSummary:
-      'Whether you need a crisp 3-page business starter site, a high-converting corporate presence, or a full-featured redesign, Vebzio Studio builds clean, responsive websites engineered to load fast and capture leads.',
+      'Vebzio Studio is a custom website agency in Kolhapur, India that builds fast sites for small and medium businesses. Our starter package costs ₹4,999 for up to 3 pages. Every build includes mobile design, contact forms, and [ADD: typical turnaround time] delivery.',
     answerFirstSummary:
-      'Website development at Vebzio Studio ranges from ₹4,999 (Starter Website, up to 3 pages) to ₹19,999 (E-Commerce Website), covering responsive mobile design, WhatsApp and form lead capture, technical SEO setup, and security configuration.',
+      'Custom website development at Vebzio Studio starts at ₹4,999 for 3 pages and goes up to ₹19,999 for an online store. Every site includes mobile design, WhatsApp links, contact forms, basic SEO, and security setup.',
     painPoints: [
       {
-        title: 'Outdated design hurting first impressions',
+        title: 'Outdated design hurts first impressions.',
         detail:
-          'B2B buyers and local customers verify credibility online before calling. Cluttered templates make capable businesses look unreliable.'
+          'Buyers check your online presence before they call. Cluttered templates make capable firms look unreliable.'
       },
       {
-        title: 'Slow mobile loads and broken layouts',
+        title: 'Slow mobile pages lose visitors.',
         detail:
-          'Heavy unoptimized builders lag on mobile data networks, causing prospective customers to bounce before reading your offer.'
+          'Heavy builders lag on mobile networks. Visitors leave before they even read your offer.'
       },
       {
-        title: 'Zero measurable lead flow',
+        title: 'No clear path to enquiries.',
         detail:
-          'Websites without clear calls to action, WhatsApp routing, structured SEO, and analytics leave you guessing where enquiries come from.'
+          'Sites without clear buttons, WhatsApp links, and tracking leave you guessing where leads come from.'
       }
     ],
     solutionsProvided: [
       {
-        title: 'Business & Corporate Websites',
+        title: 'Business & Corporate Sites.',
         detail:
-          'Clear service positioning, structured buyer journeys, and fast semantic HTML/CSS tailored to your exact audience.'
+          'We write clear service pages and build clean HTML layouts. Each site guides buyers straight to an enquiry.'
       },
       {
-        title: 'High-Converting Landing Pages & Portfolios',
+        title: 'Fast Landing Pages & Portfolios.',
         detail:
-          'Focused campaign pages and showcase portfolios built around conversion clarity and mobile responsiveness.'
+          'We build focused campaign pages and project showcases. Every layout works smoothly on phones and desktops.'
       },
       {
-        title: 'Website Redesign & Ongoing Maintenance',
+        title: 'Site Redesign & Ongoing Care.',
         detail:
-          'Upgrade legacy sites without losing SEO equity, backed by optional monthly maintenance and security patching.'
+          'We upgrade slow legacy sites without losing search rankings. Optional monthly care plans keep everything patched.'
       }
     ],
     features: [
-      'Up to 3, 6, or 10 structured pages (or custom scope)',
-      'Mobile-first responsive layout across phone, tablet, and desktop',
-      'Validated contact and enquiry forms with spam protection',
-      'Direct WhatsApp click-to-chat and pre-filled enquiry routing',
-      'Clean heading hierarchy, canonical URLs, and Schema.org structured data',
-      'Google Analytics / Tag Manager conversion event wiring',
-      'HTTPS, security headers, and clean deployment configuration'
+      'Up to 3, 6, or 10 structured pages, or a custom scope.',
+      'Mobile-first layout tested across phones, tablets, and desktops.',
+      'Checked contact and enquiry forms with spam protection.',
+      'Direct WhatsApp chat buttons and pre-filled enquiry links.',
+      'Clean heading order, canonical URLs, and Schema.org data.',
+      'Google Analytics and Tag Manager event tracking setup.',
+      'HTTPS encryption, security headers, and clean hosting setup.'
     ],
     businessBenefits: [
-      'Builds immediate professional trust with prospective buyers across India',
-      'Captures leads directly via WhatsApp, email, or CRM backend',
-      'Establishes a scalable foundation that can expand into a web app later'
+      'Builds immediate trust with buyers across Maharashtra and India.',
+      'Captures leads directly through WhatsApp, email, or your CRM.',
+      'Creates a clean base that can grow into a web app later.'
     ],
     useCases: [
-      'Startups launching their first credible product or service site',
-      'SMEs, clinics, consultants, and service firms replacing outdated websites',
-      'Manufacturers and B2B suppliers needing clean product/capability catalogs',
-      'Agencies and specialists running targeted lead-generation campaigns'
+      'Startups launching their first credible service site.',
+      'Clinics, consultants, and firms replacing outdated pages.',
+      'Factories and B2B suppliers showing product catalogs online.',
+      'Agencies running focused ad and lead-generation pages.'
     ],
     techStack: ['HTML5', 'Tailwind CSS', 'TypeScript', 'Vite', 'JSON-LD Schema', 'CDN Hosting'],
     pricingGuidance: {
-      summary: 'Approved Website Development packages (maximum package budget up to ₹20,000):',
+      summary: 'Approved site packages range from ₹4,999 to ₹19,999.',
       packages: [
-        { name: 'Starter Website', price: '₹4,999', bestFor: 'Individuals & small businesses (up to 3 pages)' },
-        { name: 'Business Website (POPULAR)', price: '₹9,999', bestFor: 'Startups & growing businesses (up to 6 pages)' },
-        { name: 'Premium Website', price: '₹14,999', bestFor: 'Established brands (up to 10 pages, blog/portfolio)' },
-        { name: 'E-Commerce Website', price: '₹19,999', bestFor: 'Online stores with cart, checkout & admin panel' }
+        { name: 'Starter Site', price: '₹4,999', bestFor: 'Individuals and small firms with up to 3 pages.' },
+        { name: 'Business Site (POPULAR)', price: '₹9,999', bestFor: 'Startups and growing firms with up to 6 pages.' },
+        { name: 'Premium Site', price: '₹14,999', bestFor: 'Established brands needing up to 10 pages.' },
+        { name: 'Online Store', price: '₹19,999', bestFor: 'Stores needing cart, checkout, and order tools.' }
       ],
-      linkText: 'Compare all website packages, add-ons & payment terms'
+      linkText: 'Compare all packages, add-ons, and payment terms'
     },
     relatedProjectSlugs: ['hybrid-real-estate-portal', 'headless-ecommerce-razorpay'],
     relatedIndustryUrls: [
-      { label: 'Real Estate Websites', url: '/solutions/real-estate/' },
-      { label: 'Healthcare & Clinic Websites', url: '/solutions/healthcare/' },
-      { label: 'Marketing Agency Websites', url: '/solutions/agencies/' }
+      { label: 'Real Estate Sites', url: '/solutions/real-estate/' },
+      { label: 'Healthcare & Clinic Sites', url: '/solutions/healthcare/' },
+      { label: 'Marketing Agency Sites', url: '/solutions/agencies/' }
     ],
     faqs: [
       {
         question: 'What is included in a typical business website build?',
         answer:
-          'Every business website includes responsive mobile/desktop design, contact and enquiry forms, WhatsApp integration, SEO setup, analytics integration, and performance optimization.'
+          'A typical business site build includes custom design, mobile layout, contact forms, WhatsApp links, and basic SEO setup. Most projects also include analytics tracking, HTTPS security, and hosting setup. Packages start at ₹4,999 for up to 3 pages. Ask for a written scope before work starts.'
       },
       {
-        question: 'Can you redesign my existing slow website without losing Google rankings?',
+        question: 'How much does a custom site cost in India?',
         answer:
-          'Yes. We preserve existing URL paths or map clean redirects, retain valuable content, upgrade semantic HTML and Schema.org markup, and improve Core Web Vitals.'
+          'A custom site at Vebzio Studio costs between ₹4,999 and ₹19,999 depending on page count and features. Our Starter package is ₹4,999 for 3 pages. The Business package is ₹9,999 for 6 pages, Premium is ₹14,999 for 10 pages, and online stores start at ₹19,999.'
       },
       {
-        question: 'Who owns the website source code and domain?',
+        question: 'How long does it take to build and launch a site?',
         answer:
-          'You retain 100% ownership of your domain, hosting accounts, and custom source code upon final milestone settlement.'
+          'Delivery takes [ADD: typical turnaround time] depending on your page count, content readiness, and review speed. Every project follows our 7-stage process from discovery to launch. You receive a written delivery schedule inside your scope document before any coding begins.'
+      },
+      {
+        question: 'Difference between a static site and a web app?',
+        answer:
+          'The difference between a static site and a web app is user logins and live data workflows. A static site shares your brand, services, and contact forms to win leads. A web app adds accounts, dashboards, and booking tools starting at ₹14,999.'
+      },
+      {
+        question: 'When should you redesign a slow legacy site?',
+        answer:
+          'You should redesign a slow site when mobile pages lag, layouts break, or visitor enquiries drop. We preserve your existing URLs or map clean redirects so you keep your Google search rankings. We also upgrade your HTML structure, speed, and Schema.org data.'
+      },
+      {
+        question: 'How to start a project and keep source-code ownership?',
+        answer:
+          'To start a project, book a free call and confirm your written scope. Payments split into 50% advance, 30% build milestone, and 20% final delivery. You retain full ownership of your domain, hosting account, and custom source code after final payment.'
       }
     ],
     solutionType: 'Website Development',
-    ctaLabel: 'Request Website Consultation'
+    ctaLabel: 'Request Free Consultation'
   },
   {
     slug: 'web-app-development',

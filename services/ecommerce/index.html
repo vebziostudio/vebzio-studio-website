@@ -55,10 +55,44 @@
   },
   {
     "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Vebzio Studio",
+    "url": "https://vebziostudio.me/",
+    "logo": "https://vebziostudio.me/assets/logo-512.png",
+    "telephone": "+91-9322554318",
+    "email": "vebziostudio@gmail.com"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "E-Commerce Website Development Services in India — Vebzio Studio",
+    "description": "Conversion-focused e-commerce website development in India with product catalogues, shopping carts, Razorpay/UPI checkout, order management, and admin dashboards from ₹19,999.",
+    "url": "https://vebziostudio.me/services/ecommerce/",
+    "datePublished": "2026-12-19",
+    "dateModified": "2026-12-25",
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": [
+        "h1",
+        ".summary"
+      ]
+    }
+  },
+  {
+    "@context": "https://schema.org",
     "@type": "Service",
     "name": "High-Speed E-Commerce Storefronts Built for Mobile Buyers & Verified Checkout",
     "description": "Conversion-focused e-commerce website development in India with product catalogues, shopping carts, Razorpay/UPI checkout, order management, and admin dashboards from ₹19,999.",
     "url": "https://vebziostudio.me/services/ecommerce/",
+    "datePublished": "2026-12-19",
+    "dateModified": "2026-12-25",
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": [
+        "h1",
+        ".summary"
+      ]
+    },
     "provider": {
       "@type": "Organization",
       "name": "Vebzio Studio",
@@ -199,6 +233,7 @@
       <div class="flex items-center gap-2.5 shrink-0">
         <button type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme"
           class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <span class="sr-only">Switch color theme</span>
           <svg data-icon="sun" class="w-4 h-4 hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg data-icon="moon" class="w-4 h-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
@@ -211,6 +246,7 @@
 
         <button type="button" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer"
           class="xl:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200">
+          <span class="sr-only">Open navigation menu</span>
           <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
         </button>
       </div>
@@ -232,6 +268,7 @@
         </div>
         <button type="button" id="drawerCloseBtn" aria-label="Close navigation menu"
           class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <span class="sr-only">Close navigation menu</span>
           <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
@@ -278,7 +315,7 @@
         <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-950 dark:text-white leading-tight mb-5 max-w-4xl">
           High-Speed E-Commerce Storefronts Built for Mobile Buyers &amp; Verified Checkout
         </h1>
-        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl mb-6">
+        <p class="summary text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl mb-6">
           Launch a fast, reliable online store where customers browse products effortlessly on mobile, pay securely via Indian payment gateways, and receive clear order updates—managed from your own admin dashboard.
         </p>
 
@@ -296,79 +333,86 @@
             <span>View Official Packages</span>
           </a>
         </div>
+
+        <figure class="mt-8 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-card max-w-3xl">
+          <picture>
+            <source srcset="/assets/og-cover.webp" type="image/webp" />
+            <img src="/assets/og-cover.png" alt="Vebzio Studio custom website development preview showing responsive layout and lead capture" width="1200" height="630" class="w-full h-auto object-cover" />
+          </picture>
+        </figure>
       </div>
     </section>
 
     <section class="py-14 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
       <div class="grid md:grid-cols-2 gap-8">
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card space-y-4">
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card space-y-4">
           <h2 class="text-xl font-extrabold text-slate-950 dark:text-white">Common Business Pain Points</h2>
-          <div class="space-y-4">
-            
-              <div>
-                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Cart abandonment on sluggish mobile store templates</h3>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Bloated scripts and heavy unoptimized product images frustrate 4G mobile shoppers right at checkout.</p>
-              </div>
-              <div>
-                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Unverified payment timeouts causing duplicate or lost orders</h3>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Poorly wired payment callbacks leave store owners guessing whether UPI/card payments succeeded.</p>
-              </div>
-              <div>
-                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Manual inventory &amp; order status updates</h3>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Updating stock counts, customer order tracking, and invoices manually slows down fulfillment as orders grow.</p>
-              </div>
-          </div>
-        </div>
+          
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Cart abandonment on sluggish mobile store templates</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Bloated scripts and heavy unoptimized product images frustrate 4G mobile shoppers right at checkout.</p>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Unverified payment timeouts causing duplicate or lost orders</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Poorly wired payment callbacks leave store owners guessing whether UPI/card payments succeeded.</p>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Manual inventory &amp; order status updates</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Updating stock counts, customer order tracking, and invoices manually slows down fulfillment as orders grow.</p>
+            </div>
+        </article>
 
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card space-y-4">
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card space-y-4">
           <h2 class="text-xl font-extrabold text-slate-950 dark:text-white">Solutions Vebzio Studio Delivers</h2>
-          <div class="space-y-4">
-            
-              <div>
-                <h3 class="text-sm font-bold text-brand-600 dark:text-brand-400">Structured Product Catalogue &amp; Filtering</h3>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Clean category browsing, variants, pricing, and responsive product views designed for quick purchase decisions.</p>
-              </div>
-              <div>
-                <h3 class="text-sm font-bold text-brand-600 dark:text-brand-400">Verified Payment Gateway &amp; Checkout Flows</h3>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Responsive checkout integrated with payment gateways (such as Razorpay/Stripe/UPI) and server-side verification.</p>
-              </div>
-              <div>
-                <h3 class="text-sm font-bold text-brand-600 dark:text-brand-400">Order Management &amp; Admin Store Dashboard</h3>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Manage products, customer accounts, order statuses, and stock updates from one secure admin dashboard.</p>
-              </div>
-          </div>
-        </div>
+          
+            <div>
+              <h3 class="text-sm font-bold text-brand-600 dark:text-brand-400">Structured Product Catalogue &amp; Filtering</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Clean category browsing, variants, pricing, and responsive product views designed for quick purchase decisions.</p>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-brand-600 dark:text-brand-400">Verified Payment Gateway &amp; Checkout Flows</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Responsive checkout integrated with payment gateways (such as Razorpay/Stripe/UPI) and server-side verification.</p>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-brand-600 dark:text-brand-400">Order Management &amp; Admin Store Dashboard</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Manage products, customer accounts, order statuses, and stock updates from one secure admin dashboard.</p>
+            </div>
+        </article>
       </div>
 
       <div class="grid md:grid-cols-3 gap-6">
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card">
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card">
           <h2 class="text-lg font-extrabold text-slate-950 dark:text-white mb-4">Key Features Included</h2>
           <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
             <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i><span>Product catalogue management with categories and clean product details</span></li><li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i><span>Persistent shopping cart and responsive mobile-first checkout</span></li><li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i><span>Customer registration and order history views</span></li><li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i><span>Order management lifecycle inside an admin dashboard</span></li><li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i><span>Payment gateway integration with signature verification</span></li><li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i><span>SEO-friendly product/store markup and basic security &amp; testing</span></li>
           </ul>
-        </div>
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card">
+        </article>
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card">
           <h2 class="text-lg font-extrabold text-slate-950 dark:text-white mb-4">Business Benefits</h2>
           <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
             <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i><span>Improves mobile checkout completion with fast page loads</span></li><li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i><span>Gives you direct store ownership without losing margin to marketplace commissions</span></li><li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i><span>Simplifies daily order fulfillment and stock tracking</span></li>
           </ul>
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-6 mb-2">Technology Stack</h3>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-6 mb-2">Technology Stack.</h3>
           <div class="flex flex-wrap gap-1.5">
-            <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-200">HTML5 / TypeScript</span><span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-200">Tailwind CSS</span><span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-200">Payment Gateway APIs</span><span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-200">HMAC Verification</span><span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-200">Database Backend</span>
+            <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-200">HTML5 / TypeScript.</span><span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-200">Tailwind CSS.</span><span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-200">Payment Gateway APIs.</span><span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-200">HMAC Verification.</span><span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-200">Database Backend.</span>
           </div>
-        </div>
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card">
+        </article>
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card">
           <h2 class="text-lg font-extrabold text-slate-950 dark:text-white mb-4">Ideal Use Cases</h2>
           <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
             <li class="flex items-start gap-2"><i data-lucide="arrow-right" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i><span>D2C retail brands launching direct online sales channels</span></li><li class="flex items-start gap-2"><i data-lucide="arrow-right" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i><span>Local shops and wholesalers expanding to PAN-India online orders</span></li><li class="flex items-start gap-2"><i data-lucide="arrow-right" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i><span>Restaurants or specialty food brands offering direct online ordering</span></li><li class="flex items-start gap-2"><i data-lucide="arrow-right" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i><span>Manufacturers selling standardized B2B/B2C spare parts and kits</span></li>
           </ul>
-        </div>
+        </article>
       </div>
 
       <!-- Pricing Guidance -->
-      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 sm:p-8 shadow-card space-y-5">
+      <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 sm:p-8 shadow-card space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
+          <div class="space-y-2">
+            <picture>
+              <source srcset="/assets/logo-full.webp" type="image/webp" />
+              <img src="/assets/logo-full.png" alt="Vebzio Studio brand mark for custom website development packages starting at ₹4,999" width="200" height="48" loading="lazy" class="h-8 w-auto object-contain" />
+            </picture>
             <h2 class="text-2xl font-extrabold text-slate-950 dark:text-white">Pricing Guidance</h2>
             <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Approved E-Commerce Website package &amp; payment integration add-on:</p>
           </div>
@@ -377,110 +421,107 @@
         <div class="grid sm:grid-cols-2 lg:grid-cols-2 gap-4">
           
             <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4">
-              <div class="font-bold text-slate-950 dark:text-white">E-Commerce Website</div>
-              <div class="text-xl font-extrabold font-mono text-brand-600 dark:text-brand-400 my-1">₹19,999</div>
+              <div class="font-bold text-slate-950 dark:text-white">E-Commerce Website.</div>
+              <div class="text-xl font-extrabold font-mono text-brand-600 dark:text-brand-400 my-1">₹19,999.</div>
               <p class="text-xs text-slate-600 dark:text-slate-400">Complete online store with cart, payments &amp; admin panel</p>
             </div>
             <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4">
-              <div class="font-bold text-slate-950 dark:text-white">Payment Gateway Integration Add-On</div>
-              <div class="text-xl font-extrabold font-mono text-brand-600 dark:text-brand-400 my-1">₹3,000–₹7,000</div>
+              <div class="font-bold text-slate-950 dark:text-white">Payment Gateway Integration Add-On.</div>
+              <div class="text-xl font-extrabold font-mono text-brand-600 dark:text-brand-400 my-1">₹3,000–₹7,000.</div>
               <p class="text-xs text-slate-600 dark:text-slate-400">Adding verified payments to an existing site or app</p>
             </div>
         </div>
-      </div>
+      </section>
 
       <!-- 7-Stage Process Summary -->
-      <div class="space-y-4">
+      <section class="space-y-4">
         <h2 class="text-2xl font-extrabold text-slate-950 dark:text-white">Our 7-Stage Development Process</h2>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           
             <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4">
-              <div class="text-xs font-mono font-bold text-brand-600 dark:text-brand-400">01 • Discovery</div>
+              <div class="text-xs font-mono font-bold text-brand-600 dark:text-brand-400">01 • Discovery.</div>
               <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5">We understand your business model, target customers, operational bottlenecks, and commercial goals—identifying whether a website, web app, custom software, or automation brings the best return.</p>
             </div>
             <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4">
-              <div class="text-xs font-mono font-bold text-brand-600 dark:text-brand-400">02 • Requirement Analysis</div>
+              <div class="text-xs font-mono font-bold text-brand-600 dark:text-brand-400">02 • Requirement Analysis.</div>
               <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5">We translate goals into exact functional requirements: pages or modules, user roles, integrations, security boundaries, and exclusions—so scope is crystal clear before building.</p>
             </div>
             <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4">
-              <div class="text-xs font-mono font-bold text-brand-600 dark:text-brand-400">03 • Planning and Architecture</div>
+              <div class="text-xs font-mono font-bold text-brand-600 dark:text-brand-400">03 • Planning and Architecture.</div>
               <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5">We design database schemas, API contracts, permission models, SEO URL structure, and realistic milestone timelines aligned to your launch priorities.</p>
             </div>
             <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4">
-              <div class="text-xs font-mono font-bold text-brand-600 dark:text-brand-400">04 • UI/UX Design</div>
+              <div class="text-xs font-mono font-bold text-brand-600 dark:text-brand-400">04 • UI/UX Design.</div>
               <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5">We craft clean, mobile-first layouts, intuitive navigation, and conversion-focused user journeys—incorporating up to two design revision rounds within agreed scope.</p>
             </div>
             <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4">
-              <div class="text-xs font-mono font-bold text-brand-600 dark:text-brand-400">05 • Development</div>
+              <div class="text-xs font-mono font-bold text-brand-600 dark:text-brand-400">05 • Development.</div>
               <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5">Our engineers build modular, maintainable frontend and backend code with strict input validation, clean semantic markup, and staging checkpoints.</p>
             </div>
             <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4">
-              <div class="text-xs font-mono font-bold text-brand-600 dark:text-brand-400">06 • Testing and Quality Assurance</div>
+              <div class="text-xs font-mono font-bold text-brand-600 dark:text-brand-400">06 • Testing and Quality Assurance.</div>
               <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5">Every feature, enquiry form, role permission, and responsive breakpoint (desktop, tablet, mobile) is tested proportionally to project scope before client sign-off.</p>
             </div>
             <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4">
-              <div class="text-xs font-mono font-bold text-brand-600 dark:text-brand-400">07 • Deployment and Ongoing Support</div>
+              <div class="text-xs font-mono font-bold text-brand-600 dark:text-brand-400">07 • Deployment and Ongoing Support.</div>
               <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5">After client approval and final payment, we launch on production HTTPS, verify analytics/SEO indexing, hand over custom source code, and support post-launch warranty or maintenance.</p>
             </div>
         </div>
-      </div>
+      </section>
 
-      <div class="space-y-4">
+      <section class="space-y-4">
               <h2 class="text-2xl font-extrabold text-slate-950 dark:text-white">Related Architecture Case Studies</h2>
               <div class="grid md:grid-cols-2 gap-6">
                 
                   <a href="/projects/headless-ecommerce-razorpay/" class="block rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card hover:border-brand-500 transition">
-                    <div class="text-xs font-mono text-brand-600 dark:text-brand-400 mb-1">Solution Blueprint • Retail D2C</div>
-                    <h3 class="text-lg font-bold text-slate-950 dark:text-white mb-2">High-Speed Headless E-Commerce &amp; Razorpay Flow</h3>
+                    <div class="text-xs font-mono text-brand-600 dark:text-brand-400 mb-1">Solution Blueprint • Retail D2C.</div>
+                    <h3 class="text-lg font-bold text-slate-950 dark:text-white mb-2">High-Speed Headless E-Commerce &amp; Razorpay Flow.</h3>
                     <p class="text-sm text-slate-600 dark:text-slate-300">Rebuilt a sluggish template store into a mobile-first storefront with UPI/card checkout, server-side HMAC payment verification, and automated WhatsApp tracking.</p>
                   </a>
               </div>
-            </div>
+            </section>
 
       <!-- Service FAQs & Internal Links -->
-      <div class="grid lg:grid-cols-12 gap-8">
-        <div class="lg:col-span-8 space-y-3">
-          <h2 class="text-2xl font-extrabold text-slate-950 dark:text-white mb-4">Service FAQs</h2>
+      <section class="grid lg:grid-cols-12 gap-8" aria-label="Service Frequently Asked Questions">
+        <div class="lg:col-span-8 space-y-4">
+          <h2 class="text-2xl font-extrabold text-slate-950 dark:text-white mb-4">Frequently Asked Questions</h2>
           
-            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 overflow-hidden">
-              <h3>
-                <button type="button" id="faq-btn-s-0" aria-expanded="true" aria-controls="faq-panel-s-0" data-faq-toggle="s-0"
-                  class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
-                  <span class="font-semibold text-sm text-slate-900 dark:text-white">Which Indian payment methods can be integrated?</span>
-                  <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 shrink-0 rotate-180"></i>
-                </button>
-              </h3>
-              <div id="faq-panel-s-0" class="px-5 pb-4 text-sm text-slate-600 dark:text-slate-300 ">We integrate payment gateways supporting UPI, debit/credit cards, net banking, and wallets (subject to your merchant account approval with the gateway provider).</div>
-            </div>
-            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 overflow-hidden">
-              <h3>
-                <button type="button" id="faq-btn-s-1" aria-expanded="false" aria-controls="faq-panel-s-1" data-faq-toggle="s-1"
-                  class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
-                  <span class="font-semibold text-sm text-slate-900 dark:text-white">Does the ₹19,999 E-Commerce package include an admin dashboard?</span>
-                  <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 shrink-0 "></i>
-                </button>
-              </h3>
-              <div id="faq-panel-s-1" class="px-5 pb-4 text-sm text-slate-600 dark:text-slate-300 hidden">Yes. It includes an admin dashboard alongside product catalogue, shopping cart, customer registration, order management, payment gateway integration, and responsive checkout.</div>
-            </div>
-            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 overflow-hidden">
-              <h3>
-                <button type="button" id="faq-btn-s-2" aria-expanded="false" aria-controls="faq-panel-s-2" data-faq-toggle="s-2"
-                  class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
-                  <span class="font-semibold text-sm text-slate-900 dark:text-white">Are payment gateway transaction fees included?</span>
-                  <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 shrink-0 "></i>
-                </button>
-              </h3>
-              <div id="faq-panel-s-2" class="px-5 pb-4 text-sm text-slate-600 dark:text-slate-300 hidden">No. Gateway processing fees, domain renewals, and hosting subscriptions are settled directly with the respective providers.</div>
-            </div>
+            <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 space-y-2.5">
+              <h2 class="text-lg font-bold text-slate-950 dark:text-white">Which Indian payment methods can be integrated?</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">We integrate payment gateways supporting UPI, debit/credit cards, net banking, and wallets (subject to your merchant account approval with the gateway provider).</p>
+              <ul class="list-disc pl-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1">
+                <li>Written scope and milestone plan agreed upfront.</li>
+                <li>Mobile-first layout with clean SEO structure.</li>
+                <li>Full source-code handover after final payment.</li>
+              </ul>
+            </article>
+            <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 space-y-2.5">
+              <h2 class="text-lg font-bold text-slate-950 dark:text-white">Does the ₹19,999 E-Commerce package include an admin dashboard?</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Yes. It includes an admin dashboard alongside product catalogue, shopping cart, customer registration, order management, payment gateway integration, and responsive checkout.</p>
+              <ul class="list-disc pl-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1">
+                <li>Written scope and milestone plan agreed upfront.</li>
+                <li>Mobile-first layout with clean SEO structure.</li>
+                <li>Full source-code handover after final payment.</li>
+              </ul>
+            </article>
+            <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 space-y-2.5">
+              <h2 class="text-lg font-bold text-slate-950 dark:text-white">Are payment gateway transaction fees included?</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">No. Gateway processing fees, domain renewals, and hosting subscriptions are settled directly with the respective providers.</p>
+              <ul class="list-disc pl-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1">
+                <li>Written scope and milestone plan agreed upfront.</li>
+                <li>Mobile-first layout with clean SEO structure.</li>
+                <li>Full source-code handover after final payment.</li>
+              </ul>
+            </article>
         </div>
-        <div class="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card h-fit space-y-3">
+        <aside class="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card h-fit space-y-3">
           <h2 class="text-base font-extrabold text-slate-950 dark:text-white">Related Industry Solutions</h2>
           <ul class="space-y-2 text-sm">
-            <li><a href="/solutions/restaurants/" class="text-brand-600 dark:text-brand-400 hover:underline font-medium">Restaurant Ordering Solutions →</a></li><li><a href="/solutions/manufacturing/" class="text-brand-600 dark:text-brand-400 hover:underline font-medium">Manufacturing B2B Portals →</a></li>
-            <li><a href="/insights/" class="text-brand-600 dark:text-brand-400 hover:underline font-medium">Read Technical Guides →</a></li>
+            <li><a href="/solutions/restaurants/" class="text-brand-600 dark:text-brand-400 hover:underline font-medium">Restaurant Ordering Solutions. →</a></li><li><a href="/solutions/manufacturing/" class="text-brand-600 dark:text-brand-400 hover:underline font-medium">Manufacturing B2B Portals. →</a></li>
+            <li><a href="/insights/" class="text-brand-600 dark:text-brand-400 hover:underline font-medium">Read Technical Guides. →</a></li>
           </ul>
-        </div>
-      </div>
+        </aside>
+      </section>
     </section>
 
     
@@ -708,12 +749,12 @@
         <div class="flex items-center gap-2.5">
           <picture>
             <source srcset="/assets/vs-mark.webp" type="image/webp" />
-            <img src="/assets/vs-mark.png" alt="" width="32" height="32" loading="lazy" class="w-8 h-8 object-contain shrink-0" aria-hidden="true" />
+            <img src="/assets/vs-mark.png" alt="Vebzio Studio custom website and software agency logo" width="32" height="32" loading="lazy" class="w-8 h-8 object-contain shrink-0" />
           </picture>
           <div class="font-display font-extrabold text-lg text-slate-950 dark:text-white">Vebzio<span class="text-brand-600 dark:text-brand-400">Studio</span></div>
         </div>
         <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-md">
-          Vebzio Studio builds websites, web apps, custom software, and AI automation for Indian businesses. Start with a static site and scale as your operations grow.
+          Vebzio Studio builds sites, web apps, custom software, and AI automation for Indian businesses. Start with a static site and scale as your operations grow.
         </p>
         <div class="text-xs text-slate-500 dark:text-slate-400">
           Serving Kolhapur, Pune, Mumbai, Maharashtra &amp; PAN India.
@@ -775,6 +816,7 @@
 
   <button type="button" id="backToTopBtn" aria-label="Scroll back to top"
     class="fixed bottom-20 right-5 z-30 w-11 h-11 rounded-full bg-slate-900 dark:bg-slate-800 border border-slate-700 text-white shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition">
+    <span class="sr-only">Scroll back to top</span>
     <svg class="w-4 h-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
   </button>
 
