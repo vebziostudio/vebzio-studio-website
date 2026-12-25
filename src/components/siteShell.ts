@@ -249,7 +249,9 @@ export function initConsultationForm(): void {
       companyName: (document.getElementById('enquiryCompany') as HTMLInputElement | null)?.value || '',
       industry: industrySelect?.value || '',
       city: (citySelect?.value || 'PAN India / Global') as City,
-      solutionType: (document.getElementById('enquirySolution') as HTMLSelectElement).value as SolutionType,
+      solutionType: ((document.getElementById('enquirySolution') as HTMLSelectElement | null)?.value ||
+        form.dataset.defaultService ||
+        'Website Development') as SolutionType,
       budgetRange: (budgetSelect?.value || 'To be discussed') as BudgetRange,
       expectedTimeline: timelineSelect?.value || '',
       packageCategory: document.getElementById('enquirySelectedPackageBar')?.dataset.pkgCategory || '',
@@ -257,7 +259,7 @@ export function initConsultationForm(): void {
       packagePrice: document.getElementById('enquirySelectedPackageBar')?.dataset.pkgPrice || '',
       projectBrief: (document.getElementById('enquiryBrief') as HTMLTextAreaElement).value,
       consentAccepted: (document.getElementById('enquiryConsent') as HTMLInputElement).checked,
-      websiteUrl: (document.getElementById('enquiryWebsiteTrap') as HTMLInputElement).value
+      websiteUrl: (document.getElementById('enquiryWebsiteTrap') as HTMLInputElement | null)?.value || ''
     };
 
     const parsed = enquiryInputSchema.safeParse(raw);

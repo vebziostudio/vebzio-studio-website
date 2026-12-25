@@ -238,6 +238,7 @@ function renderIndustrySolutions(): void {
   const container = document.getElementById('industriesGrid');
   if (!container) return;
 
+  const dot = (s: string) => (/[.!?]$/.test(s.trim()) ? s : `${s.trim()}.`);
   container.innerHTML = HOMEPAGE_INDUSTRIES.map(
     (ind) => `
       <article class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-5 shadow-card hover:border-brand-500/60 transition flex flex-col justify-between">
@@ -246,7 +247,7 @@ function renderIndustrySolutions(): void {
             <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center border border-brand-200/70 dark:border-brand-700/40 shrink-0">
               <i data-lucide="${escapeHtml(ind.icon)}" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-base font-extrabold text-slate-950 dark:text-white leading-snug">${escapeHtml(ind.name)}</h3>
+            <h3 class="text-base font-extrabold text-slate-950 dark:text-white leading-snug">${escapeHtml(dot(ind.name))}</h3>
           </div>
 
           <div class="space-y-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
@@ -259,7 +260,7 @@ function renderIndustrySolutions(): void {
             ${ind.softwareFeatures
               .map(
                 (f) =>
-                  `<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-700 dark:text-slate-300">${escapeHtml(f)}</span>`
+                  `<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-700 dark:text-slate-300">${escapeHtml(dot(f))}</span>`
               )
               .join('')}
           </div>
@@ -267,8 +268,7 @@ function renderIndustrySolutions(): void {
 
         <a href="${escapeHtml(ind.url)}"
           class="pt-3 border-t border-slate-100 dark:border-slate-800 inline-flex items-center justify-between text-xs font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
-          <span>View ${escapeHtml(ind.name)} Solution</span>
-          <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1"></i>
+          View ${escapeHtml(ind.name)} Solution →
         </a>
       </article>
     `
@@ -402,24 +402,21 @@ function initCaseStudies(): void {
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                ${escapeHtml(cs.category)}
+                ${escapeHtml(cs.category)}.
               </span>
-              <span class="inline-flex items-center gap-1 text-xs font-mono text-emerald-600 dark:text-emerald-400">
-                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ${escapeHtml(cs.city)}
+              <span class="text-xs font-mono text-emerald-600 dark:text-emerald-400">
+                • ${escapeHtml(cs.city)}.
               </span>
             </div>
-            <p class="text-[11px] font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-1">${escapeHtml(cs.engagementTag)}</p>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">${escapeHtml(cs.title)}</h3>
+            <p class="text-[11px] font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-1">${escapeHtml(cs.engagementTag)}.</p>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">${escapeHtml(cs.title)}.</h3>
             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">${escapeHtml(cs.summary)}</p>
             <ul class="space-y-1 mb-4">
               ${cs.keyFeatures
                 .slice(0, 3)
                 .map(
-                  (feat) => `
-                <li class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
-                  <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
-                  <span>${escapeHtml(feat)}</span>
-                </li>`
+                  (feat) =>
+                    `<li class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300"><span class="text-emerald-500 font-bold">✓</span> ${escapeHtml(/[.!?]$/.test(feat.trim()) ? feat : `${feat.trim()}.`)}</li>`
                 )
                 .join('')}
             </ul>
@@ -430,15 +427,14 @@ function initCaseStudies(): void {
                 .slice(0, 4)
                 .map(
                   (tech) =>
-                    `<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-700 dark:text-slate-300">${escapeHtml(tech)}</span>`
+                    `<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-700 dark:text-slate-300">${escapeHtml(tech)}.</span>`
                 )
                 .join('')}
             </div>
             <div class="flex items-center justify-between gap-3">
               <a href="${escapeHtml(cs.url)}"
                 class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
-                <span>View Case Study</span>
-                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                View Case Study →
               </a>
               <button type="button" data-open-case="${escapeHtml(cs.id)}"
                 class="text-xs font-mono font-semibold text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">

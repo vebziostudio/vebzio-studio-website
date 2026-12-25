@@ -562,12 +562,7 @@
             <h3 class="text-xl font-bold text-slate-950 dark:text-white mb-1">Project Enquiry Form</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400 mb-6">Only key contact fields are needed. Extra details help us prepare a clear scope.</p>
 
-            <form id="enquiryForm" action="https://vebziostudio.me/contact/" method="post" novalidate class="space-y-4">
-              <div class="hidden" aria-hidden="true">
-                <label for="enquiryWebsiteTrap">Leave this field empty</label>
-                <input type="text" id="enquiryWebsiteTrap" name="websiteUrl" tabindex="-1" autocomplete="off" />
-                <input type="hidden" id="enquirySolution" value="Website Development" />
-              </div>
+            <form id="enquiryForm" action="https://vebziostudio.me/contact/" method="post" data-default-service="Website Development" novalidate class="space-y-4">
 
               <div class="grid sm:grid-cols-2 gap-4">
                 <div>

@@ -453,58 +453,58 @@ export const WHY_CHOOSE_VEBZIO: WhyChooseItem[] = [
   {
     id: 'business-focused',
     icon: 'target',
-    title: 'Business-Focused Development',
-    description: 'Every page, dashboard, and workflow is designed around measurable business outcomes—qualified leads, faster operations, and fewer manual errors.',
-    evidence: 'Structured lead capture + workflow mapping before coding'
+    title: 'Built for Real Leads',
+    description: 'Every page and tool is built to win calls, save time, and cut manual work.',
+    evidence: 'Lead forms and clear flow set up first.'
   },
   {
     id: 'custom-solutions',
     icon: 'sliders',
-    title: 'Right-Sized Custom Solutions',
-    description: 'We never force a ₹1,00,000 stack when a ₹9,999 website solves the need—and we build custom software when ready-made tools break down.',
-    evidence: 'Clear progression from Static Websites to Custom ERP & AI'
+    title: 'Right-Sized Plans',
+    description: 'We never sell a ₹1,00,000 build when a ₹9,999 site fits your goal.',
+    evidence: 'Grow from static sites to custom apps.'
   },
   {
     id: 'transparent-communication',
     icon: 'message-square',
-    title: 'Transparent Communication',
-    description: 'Direct access to engineering leads via scheduled calls, email, and WhatsApp with clear milestone progress—never hidden behind vague agency layers.',
-    evidence: 'Written project scope & milestone checkpoints'
+    title: 'Direct Team Access',
+    description: 'Talk straight to the lead team by call, email, or WhatsApp at every step.',
+    evidence: 'Written scope and clear step checks.'
   },
   {
     id: 'scalable-architecture',
     icon: 'layers',
-    title: 'Scalable Architecture',
-    description: 'Clean modular TypeScript, normalized relational databases, and REST APIs allow your website to evolve smoothly into portals and enterprise software.',
-    evidence: 'SQLite & PostgreSQL ready schema design'
+    title: 'Ready to Scale',
+    description: 'Clean TypeScript and SQL code let your site grow into portals and apps.',
+    evidence: 'SQLite and PostgreSQL ready setup.'
   },
   {
     id: 'modern-technology',
     icon: 'cpu',
-    title: 'Modern, Maintainable Tech',
-    description: 'Zero bloated page-builder lock-in. We use modern web standards that load quickly on Indian 4G networks and remain maintainable long term.',
-    evidence: 'Clean HTML5, Tailwind CSS, TypeScript & Node.js'
+    title: 'Fast Clean Code',
+    description: 'No slow page builders. We write clean HTML5 and CSS that load fast on 4G.',
+    evidence: 'HTML5, Tailwind CSS, and TypeScript.'
   },
   {
     id: 'security-conscious',
     icon: 'shield-check',
-    title: 'Security-Conscious Implementation',
-    description: 'Input validation, parameterized queries, Argon2id credential hashing, CSRF protection, and RBAC permissions are built into applications by design.',
-    evidence: 'Verified against OWASP security boundaries'
+    title: 'Safe by Design',
+    description: 'Safe forms, clean SQL queries, password locks, and role rules are built in.',
+    evidence: 'Checked against OWASP safety rules.'
   },
   {
     id: 'clear-scope',
     icon: 'file-check',
-    title: 'Clear Scope & INR Pricing',
-    description: 'Published package pricing, milestone percentages (50/30/20, 40/30/30, 30/40/30), defined revision rounds, and source-code handover after final payment.',
-    evidence: 'Zero hidden hourly surprises'
+    title: 'Clear INR Pricing',
+    description: 'Fixed prices, 3-step billing, 2 design edits, and full code handover at launch.',
+    evidence: 'Zero hidden hourly fees.'
   },
   {
     id: 'post-launch-support',
     icon: 'life-buoy',
-    title: 'Post-Launch Support & Maintenance',
-    description: 'Defined bug-fix warranty after launch plus flexible monthly maintenance, SEO growth, and priority support packages as your business expands.',
-    evidence: 'Ongoing maintenance & add-on modules available'
+    title: 'Launch Care Plans',
+    description: 'Every build has a bug-fix window plus low-cost monthly care as you grow.',
+    evidence: 'Monthly care and SEO add-ons ready.'
   }
 ];
 
