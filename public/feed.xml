@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Vebzio Studio Insights &amp; Guides</title>
+    <link>https://vebziostudio.me/insights/</link>
+    <description>Practical guides on website development, web applications, custom software, pricing, and AI automation for Indian businesses.</description>
+    <language>en-in</language>
+    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 +0530</lastBuildDate>
+    <atom:link href="https://vebziostudio.me/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Website Development Cost in India: Complete Practical Guide</title>
+      <link>https://vebziostudio.me/insights/website-development-cost-india/</link>
+      <guid>https://vebziostudio.me/insights/website-development-cost-india/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0530</pubDate>
+      <description>Transparent breakdown of website development costs in India across starter sites, business websites, e-commerce storefronts, web applications, and ongoing maintenance.</description>
+    </item>
+    <item>
+      <title>Website vs Web Application: Which Does Your Business Actually Need?</title>
+      <link>https://vebziostudio.me/insights/website-vs-web-application/</link>
+      <guid>https://vebziostudio.me/insights/website-vs-web-application/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0530</pubDate>
+      <description>Learn the practical difference between a business website and a web application, including cost, authentication, database requirements, and business use cases.</description>
+    </item>
+    <item>
+      <title>Custom Software vs Ready-Made Software: How Indian SMEs Should Decide</title>
+      <link>https://vebziostudio.me/insights/custom-software-vs-ready-made-software/</link>
+      <guid>https://vebziostudio.me/insights/custom-software-vs-ready-made-software/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0530</pubDate>
+      <description>Compare custom-built software against off-the-shelf SaaS tools for Indian SMEs evaluating cost, workflow fit, and ownership.</description>
+    </item>
+    <item>
+      <title>How Small Businesses Can Benefit from a CRM System</title>
+      <link>https://vebziostudio.me/insights/how-small-businesses-benefit-from-crm/</link>
+      <guid>https://vebziostudio.me/insights/how-small-businesses-benefit-from-crm/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0530</pubDate>
+      <description>Practical ways small businesses use CRM portals to track enquiries, automate follow-ups, and improve lead conversion.</description>
+    </item>
+    <item>
+      <title>AI Automation for Small Businesses: Practical Workflows That Actually Work</title>
+      <link>https://vebziostudio.me/insights/ai-automation-for-small-businesses/</link>
+      <guid>https://vebziostudio.me/insights/ai-automation-for-small-businesses/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0530</pubDate>
+      <description>Real-world AI and workflow automation examples for Indian SMBs, including WhatsApp lead capture, invoice OCR, and automated reporting.</description>
+    </item>
+    <item>
+      <title>How to Choose a Web Development Company in India (Checklist)</title>
+      <link>https://vebziostudio.me/insights/how-to-choose-a-web-development-company/</link>
+      <guid>https://vebziostudio.me/insights/how-to-choose-a-web-development-company/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0530</pubDate>
+      <description>A practical checklist for evaluating web development agencies in India on scope clarity, pricing, security, and source-code handover.</description>
+    </item>
+  </channel>
+</rss>
+

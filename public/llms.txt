@@ -1,0 +1,29 @@
+# Vebzio Studio
+
+> Vebzio Studio is an Indian web development, custom software, and AI business automation agency serving SMBs, startups, and enterprises across Kolhapur, Pune, Mumbai, Maharashtra, and PAN India.
+
+## Services
+- [Website Development](https://vebziostudio.me/services/website-development/): Business, corporate, landing, and portfolio websites.
+- [Web Application Development](https://vebziostudio.me/services/web-app-development/): CRM portals, booking apps, SaaS platforms, and dashboards.
+- [Custom Software Development](https://vebziostudio.me/services/custom-software/): Tailored ERP, inventory, billing, and reporting systems.
+- [AI & Business Automation](https://vebziostudio.me/services/ai-automation/): WhatsApp automation, document OCR, and workflow integrations.
+- [E-Commerce Development](https://vebziostudio.me/services/ecommerce/): Online storefronts, cart flows, and payment gateway integration.
+
+## Pricing & Packages
+- [Official Pricing & Packages](https://vebziostudio.me/pricing/): Transparent INR packages — Websites (₹4,999–₹19,999), Web Applications (₹14,999–₹49,999), Custom Software (₹99,999–₹1,99,999), and AI & Automation (custom quote).
+
+## Portfolio & Case Studies
+- [Projects & System Blueprints](https://vebziostudio.me/projects/): 6 documented architecture blueprints across manufacturing ERP, SaaS BI, e-commerce, real estate, healthcare, and AI automation.
+- [Industry Solutions](https://vebziostudio.me/solutions/real-estate/): Tailored systems for Real Estate, Healthcare, Restaurants, Manufacturing, Education, Fitness, and Agencies.
+
+## FAQ & Insights
+- [Homepage FAQ](https://vebziostudio.me/#faq): Answers on pricing, timelines, milestone payments, security, and source-code handover.
+- [Insights & Guides](https://vebziostudio.me/insights/): Practical guides on website costs, CRM systems, custom software, and AI automation in India.
+- [RSS Feed](https://vebziostudio.me/feed.xml): Updates from Vebzio Studio Insights.
+
+## Contact
+- [Contact & Free Consultation](https://vebziostudio.me/contact/): Request a written project scope and consultation.
+- [About Vebzio Studio](https://vebziostudio.me/about/): Engineering standards, delivery process, and regional footprint.
+- Phone / WhatsApp: +91-9322554318
+- Email: vebziostudio@gmail.com
+

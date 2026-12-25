@@ -75,6 +75,7 @@ function renderDocumentShell(opts: {
   <link rel="canonical" href="${escapeHtmlAttr(opts.canonicalUrl)}" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Vebzio Studio Insights RSS Feed" href="/feed.xml" />
   <link rel="stylesheet" href="/src/styles/main.css" />
 
   <!-- Open Graph & Twitter -->
@@ -87,6 +88,7 @@ function renderDocumentShell(opts: {
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escapeHtmlAttr(opts.title)}" />
   <meta name="twitter:description" content="${escapeHtmlAttr(opts.description)}" />
+  <meta name="twitter:image" content="https://vebziostudio.me/assets/og-cover.png" />
 
   <script type="application/ld+json">
   ${schemaJson}
@@ -129,6 +131,34 @@ function buildHomepage(): string {
         url: 'https://vebziostudio.me/',
         name: 'Vebzio Studio',
         publisher: { '@id': 'https://vebziostudio.me/#organization' }
+      },
+      {
+        '@type': 'WebPage',
+        '@id': 'https://vebziostudio.me/#webpage',
+        url: 'https://vebziostudio.me/',
+        name: 'Vebzio Studio | Custom Website & Web App Agency India',
+        description:
+          'Vebzio Studio helps Indian businesses scale through custom websites, web applications, custom ERP/CRM software, e-commerce, and AI business automation.',
+        isPartOf: { '@id': 'https://vebziostudio.me/#website' },
+        about: { '@id': 'https://vebziostudio.me/#organization' },
+        datePublished: '2026-12-19',
+        dateModified: '2026-12-25',
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['h1', '.summary']
+        }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': 'https://vebziostudio.me/#breadcrumb',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://vebziostudio.me/'
+          }
+        ]
       },
       {
         '@type': ['ProfessionalService', 'LocalBusiness'],
@@ -185,8 +215,8 @@ function buildHomepage(): string {
               Smart Websites, Web Apps &amp; Custom Software <span class="text-brand-600 dark:text-brand-400">Built to Scale.</span>
             </h1>
 
-            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-              We design and develop professional websites, scalable web applications and custom business software that simplify operations, automate workflows and support sustainable business growth.
+            <p class="summary text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+              Vebzio Studio is an Indian web development and custom software agency serving businesses across India. Custom websites start at ₹4,999, web apps at ₹14,999, and custom software at ₹99,999. Every project includes written scope, two revision rounds, and full source-code handover.
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -245,15 +275,15 @@ function buildHomepage(): string {
           <div class="flex items-start gap-3">
             <i data-lucide="shield-check" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
             <div>
-              <div class="font-bold text-slate-900 dark:text-white">Scope-Proportional Security</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400">Validated forms, RBAC access controls, parameterized SQL &amp; HTTPS</div>
+              <div class="font-bold text-slate-900 dark:text-white">Built-In Security</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Checked forms, role-based access, safe database queries &amp; HTTPS</div>
             </div>
           </div>
           <div class="flex items-start gap-3">
             <i data-lucide="layers" class="w-5 h-5 text-brand-600 dark:text-brand-400 shrink-0 mt-0.5"></i>
             <div>
               <div class="font-bold text-slate-900 dark:text-white">6 Architecture Blueprints</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400">Documented designs across ERP, SaaS BI, E-Commerce, Healthcare &amp; AI</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Ready designs for ERP, dashboards, online stores, clinics &amp; AI</div>
             </div>
           </div>
           <div class="flex items-start gap-3">
@@ -277,7 +307,7 @@ function buildHomepage(): string {
           Four Core Capabilities Built Around Business Outcomes
         </h2>
         <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg">
-          Whether you are establishing credibility online or replacing manual operations with custom software and AI workflows, start at the exact tier your business needs.
+          Start at the exact tier your business needs. Build trust online or replace manual work with custom software and AI.
         </p>
       </div>
 
@@ -295,7 +325,7 @@ function buildHomepage(): string {
             Tailored Digital Systems for Indian Industries
           </h2>
           <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg">
-            Every sector runs on distinct workflows. Explore how we solve real operational bottlenecks across the industries we serve.
+            Every sector runs on distinct workflows. See how we solve real daily bottlenecks across Indian industries.
           </p>
         </div>
 
@@ -314,7 +344,7 @@ function buildHomepage(): string {
             System Architectures &amp; Solution Case Studies
           </h2>
           <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base">
-            Filter representative system blueprints across manufacturing, SaaS BI, e-commerce, real estate, healthcare, and AI automation. Open any case study for full implementation specs.
+            Filter 6 system blueprints across manufacturing, dashboards, e-commerce, real estate, clinics, and AI. Open any card for full specs.
           </p>
         </div>
 
@@ -359,7 +389,7 @@ function buildHomepage(): string {
             Structured From Discovery to Production Support
           </h2>
           <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg">
-            Every engagement moves through clear checkpoints so you always know what is being built, what you receive at each stage, and what happens next.
+            Every project moves through 7 clear checkpoints. You always know what is built, what you receive, and what comes next.
           </p>
         </div>
 
@@ -377,7 +407,7 @@ function buildHomepage(): string {
           Engineering Discipline Focused on Business Value
         </h2>
         <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg">
-          Practical architecture, honest scope recommendations, and security-conscious code—without inflated agency jargon.
+          Practical architecture, honest scope advice, and secure code—without agency jargon.
         </p>
       </div>
 
@@ -403,6 +433,48 @@ function buildHomepage(): string {
           <input type="search" id="faqSearchInput" aria-label="Search frequently asked questions" placeholder="Filter FAQs (pricing, AI, CRM, timelines...)"
             class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white placeholder:text-slate-400" />
         </div>
+      </div>
+
+      <div class="space-y-6 mb-10 text-left">
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-3">
+          <h3 class="text-lg font-bold text-slate-950 dark:text-white">What does a custom website or web app cost in India?</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Vebzio Studio offers fixed-price website packages starting at ₹4,999 for a 3-page Starter site and ₹9,999 for a 6-page Business site. Premium 10-page sites cost ₹14,999, and e-commerce stores start at ₹19,999. Interactive web applications range from ₹14,999 to ₹49,999, while custom software starts at ₹99,999.
+          </p>
+          <ul class="list-disc pl-5 text-sm text-slate-600 dark:text-slate-300 space-y-1">
+            <li>Starter Website (up to 3 pages): ₹4,999</li>
+            <li>Business Website (up to 6 pages): ₹9,999</li>
+            <li>E-Commerce Storefront: ₹19,999</li>
+            <li>Web Applications &amp; Portals: ₹14,999 – ₹49,999</li>
+            <li>Custom Business Software: ₹99,999 – ₹1,99,999</li>
+          </ul>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-3">
+          <h3 class="text-lg font-bold text-slate-950 dark:text-white">How does Vebzio Studio deliver a project from start to launch?</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Every project follows a clear 7-stage process from discovery to launch support. You receive a written scope, fixed milestones, and two design revision rounds before final delivery. Payments split across clear stages, such as 50% advance, 30% build milestone, and 20% handover for websites.
+          </p>
+          <ol class="list-decimal pl-5 text-sm text-slate-600 dark:text-slate-300 space-y-1">
+            <li>Discovery call and written scope agreement</li>
+            <li>UI/UX layout and two design revision rounds</li>
+            <li>Development, testing, and security checks</li>
+            <li>Launch, training, and full source-code handover</li>
+          </ol>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-3">
+          <h3 class="text-lg font-bold text-slate-950 dark:text-white">Who owns the source code and how is security handled?</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Clients receive full custom source-code ownership after final payment is complete. We build every site with checked input forms, safe database queries, password hashing, role-based access control, and HTTPS encryption. Optional monthly maintenance plans run from ₹999 to ₹4,999 after your warranty window.
+          </p>
+          <ul class="list-disc pl-5 text-sm text-slate-600 dark:text-slate-300 space-y-1">
+            <li>Full source-code handover on final payment</li>
+            <li>Input validation, safe database queries, and HTTPS</li>
+            <li>Role-based access control for apps and dashboards</li>
+            <li>Clear bug-fix warranty plus optional maintenance</li>
+          </ul>
+        </article>
       </div>
 
       <div id="faqList" class="space-y-3"></div>
@@ -464,9 +536,9 @@ function buildHomepage(): string {
   `;
 
   return renderDocumentShell({
-    title: 'Vebzio Studio — Websites, Web Apps, Custom Software & AI Automation Agency in India',
+    title: 'Vebzio Studio | Custom Website & Web App Agency India',
     description:
-      'Vebzio Studio helps Indian businesses scale through professional websites, web applications, custom ERP/CRM software, e-commerce, and AI business automation.',
+      'Vebzio Studio helps Indian businesses scale through custom websites, web applications, custom ERP/CRM software, e-commerce, and AI business automation.',
     keywords:
       'website development company in india, web development company in maharashtra, website development company in kolhapur, custom software development company in india, web application development services, ai automation services for businesses, vebzio studio',
     canonicalUrl: 'https://vebziostudio.me/',

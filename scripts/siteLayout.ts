@@ -51,7 +51,10 @@ export function renderHeaderHtml(currentPath: string, isHomepage = false): strin
   <header class="sticky top-0 z-40 glass-header">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <a href="/" class="flex items-center gap-2.5 group shrink-0" aria-label="Vebzio Studio Home">
-        <img src="/assets/vs-mark.png" alt="" width="36" height="36" class="w-9 h-9 object-contain shrink-0" aria-hidden="true" />
+        <picture>
+          <source srcset="/assets/vs-mark.webp" type="image/webp" />
+          <img src="/assets/vs-mark.png" alt="" width="36" height="36" class="w-9 h-9 object-contain shrink-0" aria-hidden="true" />
+        </picture>
         <span class="font-display font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">
           Vebzio<span class="text-brand-600 dark:text-brand-400">Studio</span>
         </span>
@@ -132,7 +135,10 @@ export function renderHeaderHtml(currentPath: string, isHomepage = false): strin
     <div>
       <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
         <div class="flex items-center gap-2">
-          <img src="/assets/vs-mark.png" alt="" width="28" height="28" class="w-7 h-7 object-contain shrink-0" aria-hidden="true" />
+          <picture>
+            <source srcset="/assets/vs-mark.webp" type="image/webp" />
+            <img src="/assets/vs-mark.png" alt="" width="28" height="28" class="w-7 h-7 object-contain shrink-0" aria-hidden="true" />
+          </picture>
           <span class="font-display font-bold text-slate-900 dark:text-white">Vebzio<span class="text-brand-600 dark:text-brand-400">Studio</span></span>
         </div>
         <button type="button" id="drawerCloseBtn" aria-label="Close navigation menu"
@@ -181,11 +187,14 @@ export function renderFooterHtml(): string {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid sm:grid-cols-2 lg:grid-cols-5 gap-8 text-sm">
       <div class="lg:col-span-2 space-y-3">
         <div class="flex items-center gap-2.5">
-          <img src="/assets/vs-mark.png" alt="" width="32" height="32" class="w-8 h-8 object-contain shrink-0" aria-hidden="true" />
+          <picture>
+            <source srcset="/assets/vs-mark.webp" type="image/webp" />
+            <img src="/assets/vs-mark.png" alt="" width="32" height="32" loading="lazy" class="w-8 h-8 object-contain shrink-0" aria-hidden="true" />
+          </picture>
           <div class="font-display font-extrabold text-lg text-slate-950 dark:text-white">Vebzio<span class="text-brand-600 dark:text-brand-400">Studio</span></div>
         </div>
         <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-md">
-          Vebzio Studio helps Indian businesses transform their ideas and operations into scalable digital solutions—progressing cleanly from Static Websites and Dynamic Websites to Web Applications, Custom Software, and AI-Powered Business Automation.
+          Vebzio Studio builds websites, web apps, custom software, and AI automation for Indian businesses. Start with a static site and scale as your operations grow.
         </p>
         <div class="text-xs text-slate-500 dark:text-slate-400">
           Serving Kolhapur, Pune, Mumbai, Maharashtra &amp; PAN India.
@@ -235,7 +244,7 @@ export function renderFooterHtml(): string {
       </div>
     </div>
     <div class="border-t border-slate-200 dark:border-slate-900 py-5 text-center text-xs text-slate-500">
-      © <span data-current-year>2026</span> Vebzio Studio (<span class="font-mono">vebziostudio.me</span>). All rights reserved.
+      © <span data-current-year>2026</span> Vebzio Studio (<span class="font-mono">vebziostudio.me</span>). All rights reserved. • Updated <time datetime="2026-12-25">December 25, 2026</time>
     </div>
   </footer>
 
