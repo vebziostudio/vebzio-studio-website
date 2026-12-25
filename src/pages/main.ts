@@ -172,9 +172,9 @@ function renderCoreServices(): void {
       <article class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 shadow-card hover:border-brand-500/60 hover:shadow-glow transition flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-3 mb-4">
-            <div class="w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center border border-brand-200/70 dark:border-brand-700/40">
-              <i data-lucide="${escapeHtml(srv.icon)}" class="w-5 h-5"></i>
-            </div>
+            <span class="w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center border border-brand-200/70 dark:border-brand-700/40 font-mono font-bold text-sm">
+              ${escapeHtml(srv.number)}
+            </span>
             <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
               ${escapeHtml(dot(srv.startingPriceNote))}
             </span>
@@ -220,7 +220,7 @@ function renderCoreServices(): void {
           </a>
           <button type="button" data-service-consult="${escapeHtml(srv.solutionType)}"
             class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-brand-600 dark:bg-slate-800 dark:hover:bg-brand-600 text-white transition">
-            Get a Free Consultation
+            Book a Free Call
           </button>
         </div>
       </article>
@@ -240,20 +240,20 @@ function renderIndustrySolutions(): void {
 
   const dot = (s: string) => (/[.!?]$/.test(s.trim()) ? s : `${s.trim()}.`);
   container.innerHTML = HOMEPAGE_INDUSTRIES.map(
-    (ind) => `
+    (ind, idx) => `
       <article class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-5 shadow-card hover:border-brand-500/60 transition flex flex-col justify-between">
         <div>
           <div class="flex items-center gap-3 mb-3">
-            <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center border border-brand-200/70 dark:border-brand-700/40 shrink-0">
-              <i data-lucide="${escapeHtml(ind.icon)}" class="w-5 h-5"></i>
-            </div>
+            <span class="w-9 h-9 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center border border-brand-200/70 dark:border-brand-700/40 shrink-0 font-mono font-bold text-xs">
+              0${idx + 1}
+            </span>
             <h3 class="text-base font-extrabold text-slate-950 dark:text-white leading-snug">${escapeHtml(dot(ind.name))}</h3>
           </div>
 
           <div class="space-y-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-            <p><strong class="text-slate-900 dark:text-white">Challenge:</strong> ${escapeHtml(ind.commonChallenges)}</p>
-            <p><strong class="text-slate-900 dark:text-white">Solution:</strong> ${escapeHtml(ind.proposedSolution)}</p>
-            <p><strong class="text-emerald-700 dark:text-emerald-400">Benefit:</strong> ${escapeHtml(ind.operationalBenefits)}</p>
+            <p><strong class="text-slate-900 dark:text-white">Issue:</strong> ${escapeHtml(ind.commonChallenges)}</p>
+            <p><strong class="text-slate-900 dark:text-white">Fix:</strong> ${escapeHtml(ind.proposedSolution)}</p>
+            <p><strong class="text-emerald-700 dark:text-emerald-400">Gain:</strong> ${escapeHtml(ind.operationalBenefits)}</p>
           </div>
 
           <div class="flex flex-wrap gap-1.5 mb-4">
@@ -268,7 +268,7 @@ function renderIndustrySolutions(): void {
 
         <a href="${escapeHtml(ind.url)}"
           class="pt-3 border-t border-slate-100 dark:border-slate-800 inline-flex items-center justify-between text-xs font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
-          View ${escapeHtml(ind.name)} Solution →
+          View ${escapeHtml(ind.name)} Plan →
         </a>
       </article>
     `
@@ -283,17 +283,66 @@ function initCaseStudies(): void {
   const resetBtn = document.getElementById('resetCaseFiltersBtn');
   const countBadge = document.getElementById('caseStudyCount');
 
-  const modal = document.getElementById('caseStudyModal');
-  const modalCard = document.getElementById('caseStudyModalCard');
-  const modalCloseBtn = document.getElementById('closeCaseStudyModal');
-  const modalTitle = document.getElementById('modalCaseTitle');
-  const modalMeta = document.getElementById('modalCaseMeta');
-  const modalProblem = document.getElementById('modalCaseProblem');
-  const modalArchList = document.getElementById('modalCaseArchitecture');
-  const modalMetrics = document.getElementById('modalCaseMetrics');
-  const modalStack = document.getElementById('modalCaseStack');
-  const modalConsultBtn = document.getElementById('modalCaseConsultBtn');
-  const modalFullLink = document.getElementById('modalCaseFullLink') as HTMLAnchorElement | null;
+  const ensureCaseStudyModal = (): HTMLElement => {
+    let existing = document.getElementById('caseStudyModal');
+    if (existing) return existing;
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = `
+      <div id="caseStudyModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalCaseTitle"
+        class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm p-4 flex items-center justify-center overflow-y-auto">
+        <div id="caseStudyModalCard" class="w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-6 sm:p-8 shadow-2xl my-8">
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div>
+              <p id="modalCaseMeta" class="text-xs font-mono text-brand-600 dark:text-brand-400 mb-1"></p>
+              <h3 id="modalCaseTitle" class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white"></h3>
+            </div>
+            <button type="button" id="closeCaseStudyModal" aria-label="Close case study modal"
+              class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+              <span class="sr-only">Close case study modal</span>
+              <span aria-hidden="true">✕</span>
+            </button>
+          </div>
+          <div class="space-y-5">
+            <div>
+              <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Business Challenge</h4>
+              <p id="modalCaseProblem" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+            </div>
+            <div>
+              <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">System Architecture Delivered</h4>
+              <ul id="modalCaseArchitecture" class="space-y-2"></ul>
+            </div>
+            <div id="modalCaseMetrics" class="grid grid-cols-3 gap-3"></div>
+            <div>
+              <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Technology Stack</h4>
+              <div id="modalCaseStack" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap justify-between gap-3">
+              <a id="modalCaseFullLink" href="/projects/" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+                <span>Read Full Case Study Page</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <button type="button" id="modalCaseConsultBtn"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">
+                <span>Consult on Similar Build</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    existing = wrapper.firstElementChild as HTMLElement;
+    document.body.appendChild(existing);
+    existing.querySelector('#closeCaseStudyModal')?.addEventListener('click', closeModal);
+    existing.addEventListener('click', (e) => {
+      if (e.target === existing) closeModal();
+    });
+    existing.querySelector('#modalCaseConsultBtn')?.addEventListener('click', () => {
+      const target = activeModalCase;
+      closeModal();
+      if (target) preselectSolutionAndScroll(target.solutionType, target.city);
+    });
+    return existing;
+  };
 
   if (!grid || !emptyState) return;
 
@@ -304,6 +353,7 @@ function initCaseStudies(): void {
   let activeModalCase: ProjectCaseStudy | null = null;
 
   const closeModal = () => {
+    const modal = document.getElementById('caseStudyModal');
     if (!modal) return;
     modal.classList.add('hidden');
     modal.setAttribute('aria-hidden', 'true');
@@ -314,7 +364,16 @@ function initCaseStudies(): void {
   };
 
   const openModal = (cs: ProjectCaseStudy, trigger: HTMLElement) => {
-    if (!modal || !modalCard || !modalTitle || !modalMeta || !modalProblem || !modalArchList || !modalMetrics || !modalStack) {
+    const modal = ensureCaseStudyModal();
+    const modalCard = document.getElementById('caseStudyModalCard');
+    const modalTitle = document.getElementById('modalCaseTitle');
+    const modalMeta = document.getElementById('modalCaseMeta');
+    const modalProblem = document.getElementById('modalCaseProblem');
+    const modalArchList = document.getElementById('modalCaseArchitecture');
+    const modalMetrics = document.getElementById('modalCaseMetrics');
+    const modalStack = document.getElementById('modalCaseStack');
+    const modalFullLink = document.getElementById('modalCaseFullLink') as HTMLAnchorElement | null;
+    if (!modalCard || !modalTitle || !modalMeta || !modalProblem || !modalArchList || !modalMetrics || !modalStack) {
       return;
     }
     activeModalCase = cs;
@@ -328,7 +387,7 @@ function initCaseStudies(): void {
       .map(
         (line) => `
         <li class="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300">
-          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 mt-0.5 shrink-0"></i>
+          <span class="text-emerald-500 mt-0.5 shrink-0" aria-hidden="true">✓</span>
           <span>${escapeHtml(line)}</span>
         </li>`
       )
@@ -354,19 +413,8 @@ function initCaseStudies(): void {
     modal.classList.remove('hidden');
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('overflow-hidden');
-    refreshIcons();
     releaseModalTrap = trapFocus(modalCard, closeModal);
   };
-
-  modalCloseBtn?.addEventListener('click', closeModal);
-  modal?.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-  });
-  modalConsultBtn?.addEventListener('click', () => {
-    const target = activeModalCase;
-    closeModal();
-    if (target) preselectSolutionAndScroll(target.solutionType, target.city);
-  });
 
   const render = () => {
     const q = searchQuery.toLowerCase().trim();
@@ -528,12 +576,12 @@ function renderWhyChooseSection(): void {
   const dot = (s: string) => (/[.!?]$/.test(s.trim()) ? s : `${s.trim()}.`);
 
   container.innerHTML = WHY_CHOOSE_VEBZIO.map(
-    (item) => `
+    (item, idx) => `
       <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-5 shadow-card flex flex-col justify-between">
         <div>
-          <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center border border-brand-200/70 dark:border-brand-700/40 mb-3">
-            <i data-lucide="${escapeHtml(item.icon)}" class="w-5 h-5"></i>
-          </div>
+          <span class="w-9 h-9 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center border border-brand-200/70 dark:border-brand-700/40 mb-3 font-mono font-bold text-xs">
+            0${idx + 1}
+          </span>
           <h3 class="text-base font-bold text-slate-950 dark:text-white mb-1.5">${escapeHtml(dot(item.title))}</h3>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">${escapeHtml(item.description)}</p>
         </div>
@@ -774,7 +822,7 @@ function initFaqAccordion(): void {
               data-faq-toggle="${escapeHtml(item.id)}"
               class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
               <span class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">${escapeHtml(item.question)}</span>
-              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 shrink-0 transition-transform ${idx === 0 ? 'rotate-180' : ''}"></i>
+              <span class="text-slate-500 shrink-0 text-xs transition-transform ${idx === 0 ? 'rotate-180' : ''}">▾</span>
             </button>
           </h3>
           <div id="faq-panel-${escapeHtml(item.id)}"

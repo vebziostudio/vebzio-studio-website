@@ -52,25 +52,25 @@ export const CORE_SERVICES: readonly CoreServiceOverview[] = [
     number: '01',
     title: 'Website Development',
     shortDescription:
-      'High-speed, search-ready websites engineered to establish credibility and convert Indian business visitors into qualified enquiries.',
+      'Fast, search-ready sites built to earn trust and turn visitors into real business leads.',
     problemsSolved: [
-      'Slow template sites losing mobile visitors on 4G connections',
-      'Unclear messaging that fails to turn website traffic into enquiries',
-      'Weak search visibility and missing local/business Schema.org markup'
+      'Slow sites that lose phone users on 4G data.',
+      'Weak copy that fails to turn visits into calls.',
+      'Poor search rank with missing local Schema data.'
     ],
     keyFeatures: [
       'Business websites',
-      'Corporate websites',
+      'Corporate sites',
       'Landing pages',
-      'Portfolio websites',
-      'E-commerce websites',
-      'Website redesign',
-      'Website maintenance'
+      'Work sites',
+      'Online stores',
+      'Site redesign',
+      'Site care'
     ],
     businessBenefits: [
-      'Clean mobile-first browsing and fast load speeds',
-      'Structured SEO and direct WhatsApp & form lead capture',
-      'Easy scalability from static sites to CMS and stores'
+      'Clean mobile layout with fast page loads.',
+      'Built-in SEO with direct WhatsApp and form leads.',
+      'Easy path to grow into a CMS or store.'
     ],
     startingPriceNote: 'Packages from ₹4,999 – ₹19,999',
     solutionType: 'Website Development',
@@ -84,25 +84,25 @@ export const CORE_SERVICES: readonly CoreServiceOverview[] = [
     number: '02',
     title: 'Web Application Development',
     shortDescription:
-      'Interactive browser-based portals, SaaS platforms, and operational web apps built with secure authentication and clean workflows.',
+      'Browser portals, SaaS tools, and work apps built with safe login and clean user flows.',
     problemsSolved: [
-      'Disconnected spreadsheets causing staff delays and duplicate data entry',
-      'Off-the-shelf tools that force awkward workarounds for your process',
-      'Lack of role-scoped dashboards for managers, staff, and clients'
+      'Messy sheets that slow staff down and cause errors.',
+      'Ready-made tools that do not fit your work.',
+      'No role-based views for staff, bosses, and clients.'
     ],
     keyFeatures: [
-      'CRM systems',
-      'ERP applications',
-      'Admin dashboards',
-      'Booking applications',
-      'SaaS applications',
-      'Customer portals',
-      'Business management systems'
+      'CRM tools',
+      'ERP web apps',
+      'Admin views',
+      'Booking apps',
+      'SaaS apps',
+      'Client hubs',
+      'Firm work tools'
     ],
     businessBenefits: [
-      'Centralized real-time data accessible from any desktop or phone browser',
-      'Role-based access controls protecting sensitive client and revenue records',
-      'Automated notifications, search filters, and exportable reporting'
+      'Live shared data on any desktop or phone browser.',
+      'Safe role rules that guard client and sales data.',
+      'Auto alerts, quick search, and clean CSV exports.'
     ],
     startingPriceNote: 'Packages from ₹14,999 – ₹49,999',
     solutionType: 'Web Application',
@@ -116,25 +116,25 @@ export const CORE_SERVICES: readonly CoreServiceOverview[] = [
     number: '03',
     title: 'Custom Software Development',
     shortDescription:
-      'Bespoke business management software, inventory engines, billing tools, and enterprise systems tailored around your exact operations.',
+      'Custom work software, stock tools, billing apps, and firm systems built for your exact team.',
     problemsSolved: [
-      'Manual paper registers and fragmented Excel sheets across departments',
-      'Billing, dispatch, and stock discrepancies across branches or warehouses',
-      'Rigid subscription software charging per-seat fees without fitting your rules'
+      'Paper logs and split Excel files across your teams.',
+      'Stock and bill gaps across shops or godowns.',
+      'Paid seat fees that grow fast without fitting rules.'
     ],
     keyFeatures: [
-      'Business management software',
-      'Inventory management',
-      'Employee management',
-      'Billing systems',
-      'Reporting systems',
-      'Workflow management',
-      'Custom enterprise applications'
+      'Firm work software',
+      'Stock tracking',
+      'Staff tracking',
+      'Billing tools',
+      'Report tools',
+      'Task flows',
+      'Custom firm apps'
     ],
     businessBenefits: [
-      'Full source-code ownership after final payment with zero per-user lock-in',
-      'Audit trails, automated backups, and multi-department permissions',
-      'Seamless API bridges to accounting, payment, and logistics partners'
+      'Full code rights after final pay with no seat fees.',
+      'Clear change logs, safe backups, and team role rules.',
+      'Clean links to GST, bank, and shipping APIs.'
     ],
     startingPriceNote: 'Packages from ₹99,999 – ₹1,99,999',
     solutionType: 'Custom Software',
@@ -148,25 +148,25 @@ export const CORE_SERVICES: readonly CoreServiceOverview[] = [
     number: '04',
     title: 'AI & Business Automation',
     shortDescription:
-      'Practical AI-assisted workflows, automated WhatsApp lead qualification, document extraction, and API orchestration that eliminate repetitive work.',
+      'Smart AI workflows, WhatsApp lead sorting, PDF data read, and API links that cut manual work.',
     problemsSolved: [
-      'Slow manual responses to incoming WhatsApp and website leads',
-      'Hours lost manually keying invoices, purchase orders, and forms',
-      'Disconnected CRM, email, and spreadsheet tools requiring manual copy-paste'
+      'Slow manual replies to new WhatsApp and web leads.',
+      'Hours lost typing bills, orders, and paper forms.',
+      'Split tools that force staff to copy and paste data.'
     ],
     keyFeatures: [
-      'AI-powered workflows',
-      'Lead generation automation',
-      'WhatsApp automation',
-      'Business process automation',
-      'Intelligent reporting',
-      'AI integrations',
-      'Document processing'
+      'AI task flows',
+      'Auto lead sorting',
+      'WhatsApp bots',
+      'Work flow auto',
+      'Smart reports',
+      'AI tool links',
+      'PDF data read'
     ],
     businessBenefits: [
-      'Faster response times to customer enquiries without extra admin headcount',
-      'Schema-validated document extraction with human review checkpoints',
-      'Measurable reduction in repetitive manual data-entry errors'
+      'Fast replies to new leads with no extra staff.',
+      'Clean PDF data read with human sign-off checks.',
+      'Fewer typing errors in daily office work.'
     ],
     startingPriceNote: 'Custom quote based on workflow scope',
     solutionType: 'AI Automation & BI',

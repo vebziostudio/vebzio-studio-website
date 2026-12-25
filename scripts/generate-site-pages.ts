@@ -245,7 +245,7 @@ function buildHomepage(): string {
             </h1>
 
             <p class="summary text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-              Vebzio Studio is a custom website and software agency in Kolhapur, India. We build sites, web apps, and AI tools for firms across India. Our starter plan costs ₹4,999 for up to 3 pages with 0 hidden fees. Every build includes a written scope, 7-step plan, 2 design edits, and 100% code ownership. We bring [ADD: years of experience] years of work across 7 industries and 6 system blueprints.
+              Vebzio Studio is a custom website and software agency in Kolhapur, India. We build sites, web apps, and AI tools for firms across India, including Kolhapur, Pune, and Mumbai. For example, our starter plan costs ₹4,999 for up to 3 pages with 0 hidden fees. Each build includes a written scope, 7-step plan, 2 design edits, and 100% code ownership. We bring [ADD: years of experience] years of work across 7 industries and 6 system plans.
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -334,10 +334,10 @@ function buildHomepage(): string {
           CORE SERVICES
         </span>
         <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-950 dark:text-white">
-          Four Core Capabilities Built Around Business Outcomes
+          Four Core Ways We Help Firms Grow
         </h2>
         <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg">
-          Start at the exact tier your business needs. Build trust online or replace manual work with custom software and AI.
+          Start at the tier your team needs. Build trust online or swap slow sheet work for clean tools.
         </p>
       </div>
 
@@ -352,10 +352,10 @@ function buildHomepage(): string {
             INDUSTRY SOLUTIONS
           </span>
           <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-950 dark:text-white">
-            Tailored Digital Systems for Indian Industries
+            Smart Web Tools for Indian Sectors
           </h2>
           <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg">
-            Every sector runs on distinct workflows. See how we solve real daily bottlenecks across Indian industries.
+            Each trade runs on its own rules. See how we fix daily bottlenecks across Indian teams.
           </p>
         </div>
 
@@ -371,10 +371,10 @@ function buildHomepage(): string {
             FEATURED PROJECTS &amp; BLUEPRINTS
           </span>
           <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-950 dark:text-white">
-            System Architectures &amp; Solution Case Studies
+            System Plans &amp; Case Studies
           </h2>
           <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base">
-            Filter 6 system blueprints across manufacturing, dashboards, e-commerce, real estate, clinics, and AI. Open any card for full specs.
+            Filter 6 system plans across plants, portals, stores, clinics, and AI. Click any card for full specs.
           </p>
         </div>
 
@@ -416,10 +416,10 @@ function buildHomepage(): string {
             7-STAGE DELIVERY PROCESS
           </span>
           <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-950 dark:text-white">
-            Structured From Discovery to Production Support
+            Clear Steps From Start to Launch
           </h2>
           <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg">
-            Every project moves through 7 clear checkpoints. You always know what is built, what you receive, and what comes next.
+            Each build moves through 7 clear steps. You always know what we build and what comes next.
           </p>
         </div>
 
@@ -434,10 +434,10 @@ function buildHomepage(): string {
           WHY VEBZIO STUDIO
         </span>
         <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-950 dark:text-white">
-          Engineering Discipline Focused on Business Value
+          Clean Code Built for Real Value
         </h2>
         <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg">
-          Practical architecture, honest scope advice, and secure code—without agency jargon.
+          Clear plans, honest scope advice, and safe code with no tech jargon.
         </p>
       </div>
 
@@ -553,55 +553,6 @@ function buildHomepage(): string {
 
     <!-- SECTION 11: FINAL CTA & CONSULTATION FORM -->
     ${renderConsultationSectionHtml()}
-
-    <!-- Case Study Quick-Inspect Modal -->
-    <div id="caseStudyModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalCaseTitle"
-      class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm p-4 flex items-center justify-center overflow-y-auto">
-      <div id="caseStudyModalCard" class="w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-6 sm:p-8 shadow-2xl my-8">
-        <div class="flex items-start justify-between gap-4 mb-4">
-          <div>
-            <p id="modalCaseMeta" class="text-xs font-mono text-brand-600 dark:text-brand-400 mb-1"></p>
-            <h3 id="modalCaseTitle" class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white"></h3>
-          </div>
-          <button type="button" id="closeCaseStudyModal" aria-label="Close case study modal"
-            class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white">
-            <span class="sr-only">Close case study modal</span>
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
-        </div>
-
-        <div class="space-y-5">
-          <div>
-            <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Business Challenge</h4>
-            <p id="modalCaseProblem" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
-          </div>
-
-          <div>
-            <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">System Architecture Delivered</h4>
-            <ul id="modalCaseArchitecture" class="space-y-2"></ul>
-          </div>
-
-          <div id="modalCaseMetrics" class="grid grid-cols-3 gap-3"></div>
-
-          <div>
-            <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Technology Stack</h4>
-            <div id="modalCaseStack" class="flex flex-wrap gap-2"></div>
-          </div>
-
-          <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap justify-between gap-3">
-            <a id="modalCaseFullLink" href="/projects/" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline">
-              <span>Read Full Case Study Page</span>
-              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </a>
-            <button type="button" id="modalCaseConsultBtn"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">
-              <span>Consult on Similar Build</span>
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
   `;
 
   return renderDocumentShell({

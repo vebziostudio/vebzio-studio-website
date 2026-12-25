@@ -514,70 +514,70 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'Website Development',
     question: 'What types of websites does Vebzio Studio build and what do they cost?',
     answer:
-      'We build business websites, corporate websites, landing pages, portfolio sites, and e-commerce stores. Approved Website Development packages start at ₹4,999 (Starter Website, up to 3 pages), ₹9,999 (Business Website, up to 6 pages), ₹14,999 (Premium Website, up to 10 pages), and ₹19,999 (E-Commerce Website).'
+      'We build business sites, corporate sites, landing pages, portfolios, and online stores. Starter sites (up to 3 pages) cost ₹4,999, and Business sites (up to 6 pages) cost ₹9,999. Premium sites (up to 10 pages) are ₹14,999, and E-Commerce stores are ₹19,999.'
   },
   {
     id: 'faq-web-apps',
     category: 'Web Applications',
     question: 'What is the difference between a website and a web application?',
     answer:
-      'A website informs visitors and captures leads, while a web application provides interactive, authenticated functionality—such as CRM portals, booking engines, admin dashboards, customer portals, and SaaS workflows. Web application packages are ₹14,999 (Basic), ₹29,999 (Professional), and ₹49,999 (Advanced).'
+      'A site shares info and collects leads, while a web app lets users log in and run tasks. Examples include CRM tools, booking portals, and admin dashboards. Packages cost ₹14,999 (Basic), ₹29,999 (Pro), and ₹49,999 (Advanced).'
   },
   {
     id: 'faq-custom-software',
     category: 'Custom Software',
     question: 'When should our business choose custom software instead of ready-made tools?',
     answer:
-      'Custom software is ideal when ready-made SaaS tools do not fit your exact billing, inventory, shift production, or multi-role approval workflows—or when per-user subscription fees grow rapidly. Custom Software packages are ₹99,999 (Business Software), ₹1,49,999 (Professional Enterprise), and ₹1,99,999 (Enterprise Custom Software).'
+      'Pick custom software when off-the-shelf tools do not fit your billing, stock, or team rules. It also saves money when per-user fees grow too high. Packages cost ₹99,999 (Business), ₹1,49,999 (Pro), and ₹1,99,999 (Enterprise).'
   },
   {
     id: 'faq-ai-automation',
     category: 'AI Automation',
     question: 'How can AI and automation help small and medium businesses in India?',
     answer:
-      'AI and workflow automation reduce repetitive manual work—such as instant WhatsApp and CRM lead capture, extracting GST invoice details from PDFs into accounting queues, automated booking reminders, and scheduled management reporting. AI integrations start from ₹5,000–₹20,000 and full workflows are custom-quoted.'
+      'AI tools cut manual office work like sorting WhatsApp leads and reading GST bills from PDFs. They also send booking alerts and daily sales reports. Basic AI add-ons start from ₹5,000–₹20,000, and full flows get a custom quote.'
   },
   {
     id: 'faq-pricing-billing',
     category: 'Pricing & Payment',
     question: 'How are payments and revisions structured across packages?',
     answer:
-      'Payments follow transparent milestone stages: Websites (50% advance, 30% development milestone, 20% final delivery), Applications (40% / 30% / 30%), and Custom Software (30% / 40% / 30%). Every project includes a written scope, two design revision rounds within scope, and source-code handover after final payment.'
+      'Payments run in three clear steps: Websites use 50% / 30% / 20%, Web Apps use 40% / 30% / 30%, and Software uses 30% / 40% / 30%. Each project includes a written scope and two design review rounds. You get the full source code after final pay.'
   },
   {
     id: 'faq-timelines',
     category: 'Timelines',
     question: 'How long does website, web application, or custom software development take?',
     answer:
-      'Exact delivery timelines depend on the confirmed project scope, number of pages or modules, integrations, and timely content/review feedback. We provide an estimated delivery schedule inside your written project scope before development begins.'
+      'Delivery time depends on your project scope, page count, API links, and how fast you share feedback. We give you a clear delivery schedule in your written scope before work starts.'
   },
   {
     id: 'faq-maintenance',
     category: 'Maintenance & Support',
     question: 'Do you provide website maintenance, hosting setup, and post-launch support?',
     answer:
-      'Yes. All projects include clearly defined bug-fix warranty terms, and we offer additional services including domain setup (₹499 onwards), hosting setup (₹999 onwards), monthly maintenance (₹999–₹4,999), and priority support (₹2,999/month onwards). Third-party renewals and API fees are billed separately.'
+      'Yes, all builds include clear bug-fix terms after launch. We also offer domain setup (₹499+), hosting setup (₹999+), monthly care (₹999–₹4,999), and priority help (₹2,999/month+). Third-party renewals and API fees are billed at cost.'
   },
   {
     id: 'faq-seo',
     category: 'SEO & Growth',
     question: 'Are your websites built for Google Search, technical SEO, and AI search engines?',
     answer:
-      'Yes. We use semantic HTML5, clean heading hierarchy, fast mobile layouts, canonical URLs, XML sitemaps, structured Schema.org data, and clear answer-first content structures. Standalone SEO services are also available starting from ₹2,999 onwards.'
+      'Yes. We use clean HTML5 tags, clear headings, fast mobile layouts, XML sitemaps, and Schema.org data. We also write clear answers so Google and AI tools can read your pages. Standalone SEO plans start from ₹2,999.'
   },
   {
     id: 'faq-security',
     category: 'Security & Ownership',
     question: 'How do you handle application security and source-code ownership?',
     answer:
-      'We implement scope-proportional security including input validation, parameterized database queries, hashed authentication, role-based access control, and HTTPS deployment. Custom source code is handed over to the client after final payment.'
+      'We build safe apps with input checks, safe database queries, hashed logins, role rules, and HTTPS. Once you complete the final payment, we hand over the full custom source code to you.'
   },
   {
     id: 'faq-consultation',
     category: 'Consultation',
     question: 'How do we get started or request a custom quotation?',
     answer:
-      'Click "Get a Free Consultation" on any page, choose a package on the Pricing page, or message us directly on WhatsApp (+91-9322554318) or email (vebziostudio@gmail.com). Tell us your goals and we will recommend the right solution scope.'
+      'Click "Get a Free Consultation" on any page or pick a plan on the Pricing page. You can also message us on WhatsApp (+91-9322554318) or email vebziostudio@gmail.com. Share your goals and we will suggest the best plan.'
   }
 ];
 

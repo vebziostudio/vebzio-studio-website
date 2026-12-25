@@ -40,7 +40,7 @@ export const PROJECT_CASE_STUDIES: readonly ProjectCaseStudy[] = [
     engagementTag: 'Solution Blueprint • Manufacturing',
     previewKind: 'software',
     summary:
-      'Replaced disconnected Excel registers with a custom role-based web software suite tracking raw material melts, rejection rates, and GST dispatch challans.',
+      'Replaced old Excel logs with a custom web app that tracks raw melts, scrap rates, and GST dispatch bills.',
     overview:
       'A modular web-based manufacturing ERP blueprint designed for multi-shift casting and machining units needing unified visibility from raw material inward to GST dispatch.',
     businessChallenge:
@@ -95,7 +95,7 @@ export const PROJECT_CASE_STUDIES: readonly ProjectCaseStudy[] = [
     engagementTag: 'Architecture Case Study • SaaS',
     previewKind: 'webapp',
     summary:
-      'Engineered an interactive analytics web application consolidating shipment telemetry, SLA breaches, and cohort retention into sub-second indexed views.',
+      'Built a fast web portal that tracks ship times, SLA misses, and user retention in clean live views.',
     overview:
       'An analytics-driven multi-tenant B2B web portal architecture built to give SaaS clients and internal operations leads instant drill-down reporting without straining transactional tables.',
     businessChallenge:
@@ -149,7 +149,7 @@ export const PROJECT_CASE_STUDIES: readonly ProjectCaseStudy[] = [
     engagementTag: 'Solution Blueprint • Retail D2C',
     previewKind: 'website',
     summary:
-      'Rebuilt a sluggish template store into a mobile-first storefront with UPI/card checkout, server-side HMAC payment verification, and automated WhatsApp tracking.',
+      'Rebuilt a slow shop into a fast mobile store with UPI pay, safe webhook checks, and WhatsApp order alerts.',
     overview:
       'A conversion-engineered direct-to-consumer e-commerce blueprint focused on fast 4G product browsing, reliable payment verification, and clean order administration.',
     businessChallenge:
@@ -203,7 +203,7 @@ export const PROJECT_CASE_STUDIES: readonly ProjectCaseStudy[] = [
     engagementTag: 'Solution Blueprint • Dynamic Web',
     previewKind: 'website',
     summary:
-      'Combined static SEO-indexed landing pages for fast local ranking with a dynamic admin portal for instant floor-plan, pricing, and RERA document updates.',
+      'Paired fast SEO project pages with a live admin tool for quick floor-plan, price, and RERA PDF edits.',
     overview:
       'A hybrid real estate web architecture delivering fast search-indexable project pages alongside a dynamic admin panel and city-routed lead capture.',
     businessChallenge:
@@ -257,7 +257,7 @@ export const PROJECT_CASE_STUDIES: readonly ProjectCaseStudy[] = [
     engagementTag: 'Architecture Case Study • AI Pipeline',
     previewKind: 'ai',
     summary:
-      'Built an automated document-processing pipeline extracting supplier GSTIN, HSN codes, and line totals from PDFs/WhatsApp photos into accounting queues.',
+      'Built an auto bill-read flow that pulls GSTIN, HSN codes, and totals from PDFs into your ledger queue.',
     overview:
       'A reliable AI document-processing blueprint designed for distribution and accounting teams processing hundreds of supplier bills weekly.',
     businessChallenge:
@@ -311,7 +311,7 @@ export const PROJECT_CASE_STUDIES: readonly ProjectCaseStudy[] = [
     engagementTag: 'Solution Blueprint • Web App',
     previewKind: 'webapp',
     summary:
-      'Delivered a mobile-first appointment web application allowing patients to pick slots, receive WhatsApp reminders, and download digital visit summaries.',
+      'Built a mobile slot-booking web app so patients pick times, get WhatsApp alerts, and view visit notes.',
     overview:
       'A clean healthcare scheduling web application blueprint serving multi-doctor clinics needing reliable slot booking without front-desk bottlenecks.',
     businessChallenge:

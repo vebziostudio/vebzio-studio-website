@@ -91,8 +91,8 @@ function renderPackageCard(
         <ul class="space-y-2.5 mb-6 flex-1" aria-label="${escapeHtml(pkg.name)} features">
           ${pkg.features
             .map(
-              (feature, idx) => `
-            <li class="flex items-start gap-2.5 text-xs sm:text-[13px] text-slate-700 dark:text-slate-200 pricing-feature-item" style="--stagger-idx: ${idx}">
+              (feature) => `
+            <li class="flex items-start gap-2.5 text-xs sm:text-[13px] text-slate-700 dark:text-slate-200 pricing-feature-item">
               <i data-lucide="check-circle-2" class="w-4 h-4 ${isPopular ? 'text-brand-600 dark:text-brand-400' : 'text-emerald-500'} shrink-0 mt-0.5"></i>
               <span>${escapeHtml(feature)}</span>
             </li>`
@@ -440,9 +440,9 @@ export function renderPricingExperience(
                     <span>${escapeHtml(row.advance)} / ${escapeHtml(row.developmentMilestone)} / ${escapeHtml(row.finalDelivery)}</span>
                   </div>
                   <div class="h-2.5 w-full rounded-full overflow-hidden flex bg-slate-200 dark:bg-slate-800" aria-hidden="true">
-                    <div class="bg-brand-600 h-full" style="width: ${row.advancePct}%"></div>
-                    <div class="bg-brand-400 h-full" style="width: ${row.milestonePct}%"></div>
-                    <div class="bg-emerald-500 h-full" style="width: ${row.finalPct}%"></div>
+                    <div class="bg-brand-600 h-full ${row.advancePct === 50 ? 'w-1/2' : row.advancePct === 40 ? 'w-[40%]' : 'w-[30%]'}"></div>
+                    <div class="bg-brand-400 h-full ${row.milestonePct === 40 ? 'w-[40%]' : 'w-[30%]'}"></div>
+                    <div class="bg-emerald-500 h-full ${row.finalPct === 30 ? 'w-[30%]' : 'w-1/5'}"></div>
                   </div>
                 </div>`
                 )
