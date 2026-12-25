@@ -282,10 +282,6 @@ test.describe('Vebzio Studio End-to-End Journeys', () => {
     await page.locator('#enquiryName').fill('Vikram Patwardhan');
     await page.locator('#enquiryEmail').fill('vikram@kolhapurmachines.in');
     await page.locator('#enquiryPhone').fill('+91 98220 77889');
-    await page.locator('#enquiryCompany').fill('Patwardhan CNC Works');
-    await page.locator('#enquiryIndustry').selectOption('Manufacturing');
-    await page.locator('#enquirySolution').selectOption('Custom Software');
-    await page.locator('#enquiryTimeline').selectOption('1–2 months');
     await page
       .locator('#enquiryBrief')
       .fill('Need custom CNC job-work scheduling and GST dispatch software across two plants.');
@@ -302,7 +298,6 @@ test.describe('Vebzio Studio End-to-End Journeys', () => {
 
     await expect(page.locator('#portalDashboardSection')).toBeVisible();
     await expect(page.locator('#enquiriesTableBody')).toContainText('Vikram Patwardhan');
-    await expect(page.locator('#enquiriesTableBody')).toContainText('Manufacturing • 1–2 months');
 
     const statusSelect = page.getByLabel('Status for Vikram Patwardhan');
     await statusSelect.selectOption('CONTACTED');

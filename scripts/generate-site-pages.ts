@@ -60,13 +60,42 @@ function renderDocumentShell(opts: {
   structuredData: object | object[];
   mainHtml: string;
 }): string {
-  const schemaJson = JSON.stringify(opts.structuredData, null, 2);
+  const webPageNode = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: opts.title,
+    description: opts.description,
+    url: opts.canonicalUrl,
+    datePublished: '2026-12-19',
+    dateModified: '2026-12-25',
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['h1', '.summary']
+    }
+  };
+  let finalSchema: object | object[] = opts.structuredData;
+  if (Array.isArray(opts.structuredData)) {
+    const hasWebPage = opts.structuredData.some((n: Record<string, unknown>) => n['@type'] === 'WebPage');
+    finalSchema = hasWebPage ? opts.structuredData : [...opts.structuredData, webPageNode];
+  } else {
+    const sd = opts.structuredData as Record<string, unknown>;
+    if (Array.isArray(sd['@graph'])) {
+      const hasWebPage = (sd['@graph'] as Array<Record<string, unknown>>).some((n) => n['@type'] === 'WebPage');
+      if (!hasWebPage) {
+        finalSchema = { ...sd, '@graph': [...(sd['@graph'] as object[]), webPageNode] };
+      }
+    } else if (sd['@type'] !== 'WebPage') {
+      finalSchema = [opts.structuredData, webPageNode];
+    }
+  }
+  const schemaJson = JSON.stringify(finalSchema, null, 2);
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="${VALID_CSP}" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>${escapeHtmlAttr(opts.title)}</title>
   <meta name="description" content="${escapeHtmlAttr(opts.description)}" />
   ${opts.keywords ? `<meta name="keywords" content="${escapeHtmlAttr(opts.keywords)}" />` : ''}
@@ -1592,8 +1621,14 @@ function buildPricingPage(canonicalPath: string): string {
 
   const mainHtml = `
     <div class="bg-blueprint-grid py-10 sm:py-16">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         ${breadcrumbHtml}
+        <section class="max-w-3xl space-y-3" aria-label="Pricing Summary">
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-950 dark:text-white">Transparent INR Packages for Sites, Web Apps &amp; Software</h1>
+          <p class="summary text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            Vebzio Studio is a custom website and software agency in Kolhapur, India. Site plans start at ₹4,999, web apps at ₹14,999, and custom software at ₹99,999. Every project includes written scope, 2 design edits, and 100% code ownership.
+          </p>
+        </section>
       </div>
       <section id="pricing" aria-label="Vebzio Studio Service Packages and Pricing">
         <div id="pricingSectionMount"></div>
@@ -1602,9 +1637,9 @@ function buildPricingPage(canonicalPath: string): string {
   `;
 
   return renderDocumentShell({
-    title: 'Service Packages & Pricing — Vebzio Studio | Websites, Applications & Custom Software',
+    title: 'Website, Web App & Software Pricing India | Vebzio Studio',
     description:
-      'Official INR pricing packages from Vebzio Studio: Website Development (₹4,999–₹19,999), Application Development (₹14,999–₹49,999), Custom Software Development (₹99,999–₹1,99,999), additional services, delivery standards, and milestone billing.',
+      'Vebzio Studio INR pricing: custom sites from ₹4,999, web apps from ₹14,999, and custom software from ₹99,999 with milestone billing.',
     canonicalUrl: `${STUDIO_CONTACT.siteUrl}${canonicalPath}`,
     currentPath: '/pricing/',
     entryScript: '/src/pages/pricing.ts',

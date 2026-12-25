@@ -2,7 +2,7 @@ import { EXPECTED_TIMELINES, INDUSTRIES, SOLUTION_TYPES, CITIES, BUDGET_RANGES }
 import { STUDIO_CONTACT } from '../src/data/studioData.js';
 
 export const VALID_CSP =
-  "default-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://www.google.com https://www.google.co.in; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.googletagmanager.com https://tagmanager.google.com; font-src 'self' data:; connect-src 'self' http://localhost:3001 http://127.0.0.1:3001 https://api.web3forms.com https://*.supabase.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net https://www.google.com; frame-src https://www.googletagmanager.com; base-uri 'self'; form-action 'self';";
+  "default-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://www.google.com https://www.google.co.in; style-src 'self'; script-src 'self' https://www.googletagmanager.com https://tagmanager.google.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://*.supabase.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net https://www.google.com; frame-src https://www.googletagmanager.com; base-uri 'self'; form-action 'self' https://vebziostudio.me;";
 
 export function escapeHtmlAttr(input: string): string {
   return input
@@ -347,122 +347,34 @@ export function renderConsultationSectionHtml(options?: {
             <h3 class="text-xl font-bold text-slate-950 dark:text-white mb-1">Project Enquiry Form</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400 mb-6">Only key contact fields are needed. Extra details help us prepare a clear scope.</p>
 
-            <form id="enquiryForm" novalidate class="space-y-4">
+            <form id="enquiryForm" action="https://vebziostudio.me/contact/" method="post" novalidate class="space-y-4">
               <div class="hidden" aria-hidden="true">
                 <label for="enquiryWebsiteTrap">Leave this field empty</label>
                 <input type="text" id="enquiryWebsiteTrap" name="websiteUrl" tabindex="-1" autocomplete="off" />
+                <input type="hidden" id="enquirySolution" value="${escapeHtmlAttr(defaultService)}" />
               </div>
 
               <div class="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label for="enquiryName" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Full Name *</label>
-                  <input type="text" id="enquiryName" required placeholder="e.g. Rohan Kulkarni"
+                  <input type="text" id="enquiryName" name="fullName" required placeholder="e.g. Rohan Kulkarni"
                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm text-slate-900 dark:text-white" />
                   <p data-field-error="fullName" class="hidden mt-1 text-xs text-rose-500"></p>
                 </div>
 
                 <div>
-                  <label for="enquiryCompany" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Business Name (Optional)</label>
-                  <input type="text" id="enquiryCompany" placeholder="e.g. Sahyadri Enterprises"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm text-slate-900 dark:text-white" />
-                  <p data-field-error="companyName" class="hidden mt-1 text-xs text-rose-500"></p>
-                </div>
-
-                <div>
                   <label for="enquiryEmail" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Email Address *</label>
-                  <input type="email" id="enquiryEmail" required placeholder="name@business.in"
+                  <input type="email" id="enquiryEmail" name="email" required placeholder="name@business.in"
                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm text-slate-900 dark:text-white" />
                   <p data-field-error="email" class="hidden mt-1 text-xs text-rose-500"></p>
                 </div>
-
-                <div>
-                  <label for="enquiryPhone" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Phone / WhatsApp *</label>
-                  <input type="tel" id="enquiryPhone" required placeholder="+91 98220 12345"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm text-slate-900 dark:text-white" />
-                  <p data-field-error="phone" class="hidden mt-1 text-xs text-rose-500"></p>
-                </div>
-
-                <div>
-                  <label for="enquiryIndustry" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Industry (Optional)</label>
-                  <select id="enquiryIndustry" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm text-slate-900 dark:text-white">
-                    <option value="">Select industry (optional)</option>
-                    ${INDUSTRIES.map(
-                      (ind) =>
-                        `<option value="${escapeHtmlAttr(ind)}" ${ind === defaultIndustry ? 'selected' : ''}>${escapeHtmlAttr(ind)}</option>`
-                    ).join('')}
-                  </select>
-                </div>
-
-                <div>
-                  <label for="enquirySolution" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Required Service *</label>
-                  <select id="enquirySolution" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm text-slate-900 dark:text-white">
-                    ${SOLUTION_TYPES.map(
-                      (sol) =>
-                        `<option value="${escapeHtmlAttr(sol)}" ${sol === defaultService ? 'selected' : ''}>${escapeHtmlAttr(sol)}</option>`
-                    ).join('')}
-                  </select>
-                  <p data-field-error="solutionType" class="hidden mt-1 text-xs text-rose-500"></p>
-                </div>
-
-                <div>
-                  <label for="enquiryBudget" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Estimated Budget (Optional)</label>
-                  <select id="enquiryBudget" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm text-slate-900 dark:text-white">
-                    ${BUDGET_RANGES.map(
-                      (b) =>
-                        `<option value="${escapeHtmlAttr(b)}" ${b === 'To be discussed' ? 'selected' : ''}>${escapeHtmlAttr(b)}</option>`
-                    ).join('')}
-                  </select>
-                  <p data-field-error="budgetRange" class="hidden mt-1 text-xs text-rose-500"></p>
-                </div>
-
-                <div>
-                  <label for="enquiryTimeline" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Expected Timeline (Optional)</label>
-                  <select id="enquiryTimeline" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm text-slate-900 dark:text-white">
-                    <option value="">Flexible / Not decided yet</option>
-                    ${EXPECTED_TIMELINES.map(
-                      (t) => `<option value="${escapeHtmlAttr(t)}">${escapeHtmlAttr(t)}</option>`
-                    ).join('')}
-                  </select>
-                </div>
               </div>
 
-              <div class="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="enquiryCity" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Location (Optional)</label>
-                  <select id="enquiryCity" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm text-slate-900 dark:text-white">
-                    ${CITIES.map(
-                      (c) =>
-                        `<option value="${escapeHtmlAttr(c)}" ${c === 'PAN India / Global' ? 'selected' : ''}>${escapeHtmlAttr(c)}</option>`
-                    ).join('')}
-                  </select>
-                  <p data-field-error="city" class="hidden mt-1 text-xs text-rose-500"></p>
-                </div>
-
-                <div>
-                  <label for="enquiryPackageSelect" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Service Package (Optional)</label>
-                  <select id="enquiryPackageSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm text-slate-900 dark:text-white">
-                    <option value="">Custom consultation / Not decided</option>
-                    <optgroup label="Website Development">
-                      <option value="Starter Website">Starter Website — ₹4,999</option>
-                      <option value="Business Website">Business Website — ₹9,999 (POPULAR)</option>
-                      <option value="Premium Website">Premium Website — ₹14,999</option>
-                      <option value="E-Commerce Website">E-Commerce Website — ₹19,999</option>
-                    </optgroup>
-                    <optgroup label="Application Development">
-                      <option value="Basic Application">Basic Application — ₹14,999</option>
-                      <option value="Professional Application">Professional Application — ₹29,999 (POPULAR)</option>
-                      <option value="Advanced Application">Advanced Application — ₹49,999</option>
-                    </optgroup>
-                    <optgroup label="Custom Software Development">
-                      <option value="Business Software">Business Software — ₹99,999</option>
-                      <option value="Professional Enterprise Software">Professional Enterprise Software — ₹1,49,999 (POPULAR)</option>
-                      <option value="Enterprise Custom Software">Enterprise Custom Software — ₹1,99,999</option>
-                    </optgroup>
-                    <optgroup label="AI &amp; Automation">
-                      <option value="AI & Automation">AI &amp; Automation — Custom quote</option>
-                    </optgroup>
-                  </select>
-                </div>
+              <div>
+                <label for="enquiryPhone" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Phone / WhatsApp *</label>
+                <input type="tel" id="enquiryPhone" name="phone" required placeholder="+91 98220 12345"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm text-slate-900 dark:text-white" />
+                <p data-field-error="phone" class="hidden mt-1 text-xs text-rose-500"></p>
               </div>
 
               <div id="enquirySelectedPackageBar" data-pkg-category="" data-pkg-name="" data-pkg-price="" class="hidden flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-brand-50 dark:bg-brand-900/30 border border-brand-200/70 dark:border-brand-700/40 text-xs">
@@ -472,14 +384,14 @@ export function renderConsultationSectionHtml(options?: {
 
               <div>
                 <label for="enquiryBrief" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Project Description *</label>
-                <textarea id="enquiryBrief" rows="4" required placeholder="Describe what your business needs (website, web application, custom software, or automation) and your main goals..."
+                <textarea id="enquiryBrief" name="projectBrief" rows="4" required placeholder="Describe what your business needs (site, web app, custom software, or AI) and your main goals..."
                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm text-slate-900 dark:text-white"></textarea>
                 <p data-field-error="projectBrief" class="hidden mt-1 text-xs text-rose-500"></p>
               </div>
 
               <div>
                 <label for="enquiryConsent" class="flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
-                  <input type="checkbox" id="enquiryConsent" class="mt-0.5 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
+                  <input type="checkbox" id="enquiryConsent" name="consentAccepted" class="mt-0.5 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
                   <span>I agree to Vebzio Studio's <a href="/privacy.html" class="text-brand-600 dark:text-brand-400 underline">Privacy Policy</a> and consent to being contacted regarding this enquiry.</span>
                 </label>
                 <p data-field-error="consentAccepted" class="hidden mt-1 text-xs text-rose-500"></p>
