@@ -1,4 +1,4 @@
-import{e as t,c as k,S as y,M as w}from"./dom-C_FtZ4Q1.js";import{b as $,i as S,X as E,S as I,M as T,c as C,d as A,L as P,E as L,C as j,e as N,A as M}from"./siteShell-Bj0oVnWi.js";import{B as p,P as v,A as g,D as m,a as x}from"./pricingData-BdjzIr2h.js";import{S as D}from"./gtm-BScZuogJ.js";import{L as R,C as B}from"./validation-9o0mVeHP.js";function f(s){const a=s.toLowerCase();return a==="included"||a==="advanced"||a==="comprehensive"||a.includes("planned and verified")||a.includes("recovery plan and testing")?"bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25":a.includes("unit + integration")||a.includes("configured")||a.includes("basic recovery")?"bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-200 border-brand-200/70 dark:border-brand-700/40":"bg-slate-100 text-slate-700 dark:bg-slate-800/80 dark:text-slate-300 border-slate-200 dark:border-slate-700"}function O(s,a,b){const l=a.badge==="POPULAR",n=l?"relative rounded-2xl border-2 border-brand-500/80 dark:border-brand-400/80 bg-white dark:bg-slate-900 shadow-glow overflow-hidden flex flex-col justify-between pricing-card pricing-reveal":"relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 shadow-card hover:border-brand-500/60 overflow-hidden flex flex-col justify-between pricing-card pricing-reveal",o=l?"w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-glow transition cursor-pointer":"w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-slate-900 hover:bg-brand-600 dark:bg-slate-800 dark:hover:bg-brand-600 text-white transition cursor-pointer";return`
+import{e as t,c as k,S as y,M as w}from"./dom-Bo5dSXPN.js";import{b as $,i as S,X as E,S as I,M as T,c as C,d as A,L as P,E as L,C as j,e as N,A as M}from"./siteShell-Du9jnZ87.js";import{B as p,P as v,A as g,D as m,a as x}from"./pricingData-CyE3Becf.js";import{S as D}from"./gtm-BScZuogJ.js";import{L as R,C as B}from"./validation-AHSSxvGn.js";function f(s){const a=s.toLowerCase();return a==="included"||a==="advanced"||a==="comprehensive"||a.includes("planned and verified")||a.includes("recovery plan and testing")?"bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25":a.includes("unit + integration")||a.includes("configured")||a.includes("basic recovery")?"bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-200 border-brand-200/70 dark:border-brand-700/40":"bg-slate-100 text-slate-700 dark:bg-slate-800/80 dark:text-slate-300 border-slate-200 dark:border-slate-700"}function O(s,a,b){const l=a.badge==="POPULAR",n=l?"relative rounded-2xl border-2 border-brand-500/80 dark:border-brand-400/80 bg-white dark:bg-slate-900 shadow-glow overflow-hidden flex flex-col justify-between pricing-card pricing-reveal":"relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 shadow-card hover:border-brand-500/60 overflow-hidden flex flex-col justify-between pricing-card pricing-reveal",o=l?"w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-glow transition cursor-pointer":"w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-slate-900 hover:bg-brand-600 dark:bg-slate-800 dark:hover:bg-brand-600 text-white transition cursor-pointer";return`
     <article class="${n}" data-package-card="${t(a.id)}">
       ${l?'<div class="h-1.5 w-full pricing-popular-accent" aria-hidden="true"></div>':""}
       <div class="p-6 flex-1 flex flex-col">
@@ -28,8 +28,8 @@ import{e as t,c as k,S as y,M as w}from"./dom-C_FtZ4Q1.js";import{b as $,i as S,
         </div>
 
         <ul class="space-y-2.5 mb-6 flex-1" aria-label="${t(a.name)} features">
-          ${a.features.map((e,r)=>`
-            <li class="flex items-start gap-2.5 text-xs sm:text-[13px] text-slate-700 dark:text-slate-200 pricing-feature-item" style="--stagger-idx: ${r}">
+          ${a.features.map(e=>`
+            <li class="flex items-start gap-2.5 text-xs sm:text-[13px] text-slate-700 dark:text-slate-200 pricing-feature-item">
               <i data-lucide="check-circle-2" class="w-4 h-4 ${l?"text-brand-600 dark:text-brand-400":"text-emerald-500"} shrink-0 mt-0.5"></i>
               <span>${t(e)}</span>
             </li>`).join("")}
@@ -317,9 +317,9 @@ import{e as t,c as k,S as y,M as w}from"./dom-C_FtZ4Q1.js";import{b as $,i as S,
                     <span>${t(e.advance)} / ${t(e.developmentMilestone)} / ${t(e.finalDelivery)}</span>
                   </div>
                   <div class="h-2.5 w-full rounded-full overflow-hidden flex bg-slate-200 dark:bg-slate-800" aria-hidden="true">
-                    <div class="bg-brand-600 h-full" style="width: ${e.advancePct}%"></div>
-                    <div class="bg-brand-400 h-full" style="width: ${e.milestonePct}%"></div>
-                    <div class="bg-emerald-500 h-full" style="width: ${e.finalPct}%"></div>
+                    <div class="bg-brand-600 h-full ${e.advancePct===50?"w-1/2":e.advancePct===40?"w-[40%]":"w-[30%]"}"></div>
+                    <div class="bg-brand-400 h-full ${e.milestonePct===40?"w-[40%]":"w-[30%]"}"></div>
+                    <div class="bg-emerald-500 h-full ${e.finalPct===30?"w-[30%]":"w-1/5"}"></div>
                   </div>
                 </div>`).join("")}
             </div>
