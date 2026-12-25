@@ -1,0 +1,106 @@
+# Vebzio Studio — Full Site Reference
+
+> Vebzio Studio is a custom website, web application, custom software, and AI business automation agency based in Kolhapur, India serving Kolhapur, Pune, Mumbai, Maharashtra, and PAN India.
+
+## Home (https://vebziostudio.me/)
+Vebzio Studio is a custom website and software agency based in Kolhapur, India that builds sites, web apps, and AI tools. Custom site packages start at ₹4,999, web apps at ₹14,999, and custom software at ₹99,999. Every project includes a written scope, two revision rounds, and full source-code handover.
+
+## About Vebzio Studio (https://vebziostudio.me/about/)
+Vebzio Studio designs and builds sites, interactive web apps, custom ERP/CRM software, online stores, and AI workflow automation. Every project starts with a written scope, fixed milestone payments, two design revision rounds, and full source-code handover after final payment.
+- Phone / WhatsApp: +91-9322554318
+- Email: vebziostudio@gmail.com
+- Hours: Mon – Sat • 10:00 AM – 7:00 PM IST
+- Service Footprint: Kolhapur, Pune, Mumbai, Maharashtra, and PAN India
+- Tech Stack: TypeScript, Node.js, PostgreSQL, SQLite, Tailwind CSS, REST APIs
+- Security Practices: Checked input forms, safe database queries, hashed authentication, role-based access control, and HTTPS
+
+## Website Development (https://vebziostudio.me/services/website-development/)
+Vebzio Studio is a custom website agency in Kolhapur, India that builds fast sites for small and medium businesses. Our starter package costs ₹4,999 for up to 3 pages. Every build includes mobile design, contact forms, WhatsApp links, basic SEO, and HTTPS security.
+- Starter Site (up to 3 pages): ₹4,999
+- Business Site (up to 6 pages): ₹9,999
+- Premium Site (up to 10 pages): ₹14,999
+- Online Store: ₹19,999
+- Key Features: Mobile-first layout, checked contact forms, direct WhatsApp links, clean heading order, canonical URLs, Schema.org data, Google Analytics wiring, and HTTPS encryption.
+- Website Development FAQs:
+  - What is included in a typical business website build? Custom design, mobile layout, contact forms, WhatsApp links, basic SEO setup, analytics tracking, HTTPS security, and hosting setup.
+  - How much does a custom site cost in India? Between ₹4,999 and ₹19,999 depending on page count and features.
+  - Difference between a static site and a web app? A static site shares your brand and services to win leads; a web app adds user logins, dashboards, and booking tools starting at ₹14,999.
+  - When should you redesign a slow legacy site? When mobile pages lag, layouts break, or enquiries drop.
+  - How to start a project and keep source-code ownership? Book a free call, confirm your written scope, and pay across 50% / 30% / 20% milestones. You retain full source-code ownership after final payment.
+
+## Web Application Development (https://vebziostudio.me/services/web-app-development/)
+Authenticated portals, CRM systems, booking engines, SaaS tools, and admin dashboards with role-based access control.
+- Basic Application: ₹14,999
+- Professional Application: ₹29,999
+- Advanced Application: ₹49,999
+
+## Custom Software Development (https://vebziostudio.me/services/custom-software/)
+Tailored ERP, inventory, billing, shift production, and multi-role approval software built around exact business workflows.
+- Business Software: ₹99,999
+- Professional Enterprise Software: ₹1,49,999
+- Enterprise Custom Software: ₹1,99,999
+
+## AI & Business Automation (https://vebziostudio.me/services/ai-automation/)
+WhatsApp and CRM lead capture, PDF/GST invoice extraction, automated booking reminders, and scheduled reporting.
+- AI integrations start from ₹5,000–₹20,000; full workflows are custom-quoted.
+
+## E-Commerce Development (https://vebziostudio.me/services/ecommerce/)
+Online storefronts with product catalogs, cart flows, customer registration, order management, payment gateway integration, and admin dashboards (starting at ₹19,999).
+
+## Official Pricing & Packages (https://vebziostudio.me/pricing/)
+- Domain setup: ₹499 onwards
+- Hosting setup: ₹999 onwards
+- Monthly maintenance: ₹999 – ₹4,999
+- Priority support: ₹2,999/month onwards
+- Standalone technical SEO: ₹2,999 onwards
+
+## Portfolio & Case Studies (https://vebziostudio.me/projects/)
+6 documented system blueprints across manufacturing ERP, SaaS BI dashboards, headless e-commerce, real estate portals, healthcare clinic apps, and AI GST invoice pipelines.
+
+## Industry Solutions (https://vebziostudio.me/solutions/real-estate/)
+- Real Estate: https://vebziostudio.me/solutions/real-estate/
+- Healthcare & Clinics: https://vebziostudio.me/solutions/healthcare/
+- Restaurants & Hospitality: https://vebziostudio.me/solutions/restaurants/
+- Manufacturing: https://vebziostudio.me/solutions/manufacturing/
+- Educational Institutes: https://vebziostudio.me/solutions/education/
+- Gyms & Fitness: https://vebziostudio.me/solutions/fitness/
+- Marketing Agencies: https://vebziostudio.me/solutions/agencies/
+
+## Frequently Asked Questions (https://vebziostudio.me/#faq)
+
+### What types of websites does Vebzio Studio build and what do they cost?
+We build business sites, corporate sites, landing pages, portfolio sites, and e-commerce stores. Approved Website Development packages start at ₹4,999 (Starter Website, up to 3 pages), ₹9,999 (Business Website, up to 6 pages), ₹14,999 (Premium Website, up to 10 pages), and ₹19,999 (E-Commerce Website).
+
+### What is the difference between a website and a web application?
+A site informs visitors and captures leads, while a web application provides interactive, authenticated functionality—such as CRM portals, booking engines, admin dashboards, customer portals, and SaaS workflows. Web application packages are ₹14,999 (Basic), ₹29,999 (Professional), and ₹49,999 (Advanced).
+
+### When should our business choose custom software instead of ready-made tools?
+Custom software is ideal when ready-made SaaS tools do not fit your exact billing, inventory, shift production, or multi-role approval workflows—or when per-user subscription fees grow rapidly. Custom Software packages are ₹99,999 (Business Software), ₹1,49,999 (Professional Enterprise), and ₹1,99,999 (Enterprise Custom Software).
+
+### How can AI and automation help small and medium businesses in India?
+AI and workflow automation reduce repetitive manual work—such as instant WhatsApp and CRM lead capture, extracting GST invoice details from PDFs into accounting queues, automated booking reminders, and scheduled management reporting. AI integrations start from ₹5,000–₹20,000 and full workflows are custom-quoted.
+
+### How are payments and revisions structured across packages?
+Payments follow transparent milestone stages: Websites (50% advance, 30% development milestone, 20% final delivery), Applications (40% / 30% / 30%), and Custom Software (30% / 40% / 30%). Every project includes a written scope, two design revision rounds within scope, and source-code handover after final payment.
+
+### How long does website, web application, or custom software development take?
+Exact delivery timelines depend on the confirmed project scope, number of pages or modules, integrations, and timely content/review feedback. We provide an estimated delivery schedule inside your written project scope before development begins.
+
+### Do you provide website maintenance, hosting setup, and post-launch support?
+Yes. All projects include clearly defined bug-fix warranty terms, and we offer additional services including domain setup (₹499 onwards), hosting setup (₹999 onwards), monthly maintenance (₹999–₹4,999), and priority support (₹2,999/month onwards). Third-party renewals and API fees are billed separately.
+
+### Are your websites built for Google Search, technical SEO, and AI search engines?
+Yes. We use semantic HTML5, clean heading hierarchy, fast mobile layouts, canonical URLs, XML sitemaps, structured Schema.org data, and clear answer-first content structures. Standalone SEO services are also available starting from ₹2,999 onwards.
+
+### How do you handle application security and source-code ownership?
+We use scope-proportional security including input validation, safe database queries, hashed authentication, role-based access control, and HTTPS deployment. Custom source code is handed over to the client after final payment.
+
+### How do we get started or request a custom quotation?
+Click "Get a Free Consultation" on any page, choose a package on the Pricing page, or message us directly on WhatsApp (+91-9322554318) or email (vebziostudio@gmail.com). Tell us your goals and we will recommend the right solution scope.
+
+## Contact & Consultation (https://vebziostudio.me/contact/)
+- Phone / WhatsApp: +91-9322554318
+- Email: vebziostudio@gmail.com
+- Insights & Guides: https://vebziostudio.me/insights/
+- RSS Feed: https://vebziostudio.me/feed.xml
+- Short Index: https://vebziostudio.me/llms.txt
