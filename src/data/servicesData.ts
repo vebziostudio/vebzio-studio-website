@@ -184,9 +184,9 @@ export const SERVICE_LANDING_PAGES: readonly ServiceLandingPage[] = [
     h1: 'Custom Website Development Services Built for Trust & Enquiries',
     eyebrow: 'SERVICE • WEBSITE DEVELOPMENT',
     heroSummary:
-      'Vebzio Studio is a custom website agency in Kolhapur, India. We build fast sites for small firms and growing brands. Our starter plan costs ₹4,999 for up to 3 pages. Every build uses a 7-step plan, 2 design edits, and 100% code ownership. Delivery takes [ADD: typical turnaround time].',
+      'Vebzio Studio is a custom website agency in Kolhapur, India. We build fast sites for small firms and growing brands. Our starter plan costs ₹4,999 for up to 3 pages with 0 hidden fees. Every build includes a written scope, 7-step plan, 2 design edits, and 100% code ownership. Delivery takes [ADD: typical turnaround time].',
     answerFirstSummary:
-      'Custom website development at Vebzio Studio starts at ₹4,999 for 3 pages and goes up to ₹19,999 for a store. Each site has mobile pages, WhatsApp chat, lead forms, basic SEO, and HTTPS.',
+      'Custom website development at Vebzio Studio starts at ₹4,999 for 3 pages and goes up to ₹19,999 for a store. Each site includes phone pages, WhatsApp chat, lead forms, basic SEO, and HTTPS lock.',
     painPoints: [
       {
         title: 'Old design hurts first trust.',
@@ -287,7 +287,7 @@ export const SERVICE_LANDING_PAGES: readonly ServiceLandingPage[] = [
       {
         question: 'How to start a project and keep source-code ownership?',
         answer:
-          'To start a project, book a free call and sign off on your scope. Pay in 3 steps: 50% start, 30% build, and 20% launch. You keep 100% ownership of your domain, host, and custom code after final payment.'
+          'To start a project, book a free call and sign off on your written scope. Pay in 3 clear steps: 50% at start, 30% at build, and 20% at launch. You keep 100% ownership of your domain, host, and custom code after final payment.'
       }
     ],
     solutionType: 'Website Development',

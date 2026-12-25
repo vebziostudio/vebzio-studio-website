@@ -396,23 +396,23 @@ export const DELIVERY_PROCESS: ProcessStep[] = [
     title: 'Discovery',
     duration: 'Stage 01',
     description:
-      'We understand your business model, target customers, operational bottlenecks, and commercial goals—identifying whether a website, web app, custom software, or automation brings the best return.',
+      'We learn your business goals and buyer needs. We then pick the right site, web app, or tool for your budget.',
     outputs: ['Business & Workflow Audit', 'Recommended Solution Tier', 'Clear Project Direction']
   },
   {
     step: '02',
-    title: 'Requirement Analysis',
+    title: 'Scope & Plan',
     duration: 'Stage 02',
     description:
-      'We translate goals into exact functional requirements: pages or modules, user roles, integrations, security boundaries, and exclusions—so scope is crystal clear before building.',
+      'We list every page, form, user role, and rule in writing. You see the full scope and price before we start.',
     outputs: ['Written Project Scope', 'Feature & Module List', 'Transparent INR Quotation']
   },
   {
     step: '03',
-    title: 'Planning and Architecture',
+    title: 'Site Map & Data',
     duration: 'Stage 03',
     description:
-      'We design database schemas, API contracts, permission models, SEO URL structure, and realistic milestone timelines aligned to your launch priorities.',
+      'We plan clean page links, data tables, and user access. You also get a clear launch date and step list.',
     outputs: ['Database & API Blueprint', 'URL & SEO Architecture', 'Milestone Schedule']
   },
   {
@@ -420,31 +420,31 @@ export const DELIVERY_PROCESS: ProcessStep[] = [
     title: 'UI/UX Design',
     duration: 'Stage 04',
     description:
-      'We craft clean, mobile-first layouts, intuitive navigation, and conversion-focused user journeys—incorporating up to two design revision rounds within agreed scope.',
+      'We design clean phone and desktop pages that guide buyers to call. Each build includes up to 2 design edits.',
     outputs: ['Responsive Layout Design', 'Accessible Component System', '2 Design Revision Rounds']
   },
   {
     step: '05',
-    title: 'Development',
+    title: 'Code Build',
     duration: 'Stage 05',
     description:
-      'Our engineers build modular, maintainable frontend and backend code with strict input validation, clean semantic markup, and staging checkpoints.',
+      'Our team writes clean, safe code for pages and forms. You can check progress on a live test link.',
     outputs: ['Modular Frontend & Backend', 'API & Payment Integrations', 'Staging Preview Access']
   },
   {
     step: '06',
-    title: 'Testing and Quality Assurance',
+    title: 'Speed & QA Tests',
     duration: 'Stage 06',
     description:
-      'Every feature, enquiry form, role permission, and responsive breakpoint (desktop, tablet, mobile) is tested proportionally to project scope before client sign-off.',
+      'We test every form, button, and page on phones and PCs. Nothing goes live until you sign off.',
     outputs: ['Cross-Device Responsiveness Check', 'Security & Validation Testing', 'Client UAT Sign-Off']
   },
   {
     step: '07',
-    title: 'Deployment and Ongoing Support',
+    title: 'Launch & Care',
     duration: 'Stage 07',
     description:
-      'After client approval and final payment, we launch on production HTTPS, verify analytics/SEO indexing, hand over custom source code, and support post-launch warranty or maintenance.',
+      'After final sign-off and payment, we launch on HTTPS. We hand over your code and offer optional monthly care.',
     outputs: ['Production HTTPS Launch', 'Source-Code Handover', 'Bug-Fix Warranty & AMC Options']
   }
 ];
