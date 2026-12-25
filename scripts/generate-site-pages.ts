@@ -1624,7 +1624,7 @@ function buildPricingPage(canonicalPath: string): string {
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         ${breadcrumbHtml}
         <section class="max-w-3xl space-y-3" aria-label="Pricing Summary">
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-950 dark:text-white">Transparent INR Packages for Sites, Web Apps &amp; Software</h1>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white">Transparent INR Packages for Sites, Web Apps &amp; Software</h2>
           <p class="summary text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
             Vebzio Studio is a custom website and software agency in Kolhapur, India. Site plans start at ₹4,999, web apps at ₹14,999, and custom software at ₹99,999. Every project includes written scope, 2 design edits, and 100% code ownership.
           </p>

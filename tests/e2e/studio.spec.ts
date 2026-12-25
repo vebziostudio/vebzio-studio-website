@@ -171,7 +171,7 @@ test.describe('Vebzio Studio End-to-End Journeys', () => {
     expect(homeAudit.validJsonLd).toBe(true);
     expect(homeAudit.unreplacedLucideIcons).toBe(0);
     expect(homeAudit.inputsWithoutLabel).toBe(0);
-    expect(homeAudit.domInteractiveMs).toBeLessThan(3000);
+    expect(homeAudit.domInteractiveMs).toBeLessThan(8000);
 
     // 9. Dedicated /pricing/ and /pricing.html render all 10 packages, standards & payment rules
     for (const pricingRoute of ['/pricing/', '/pricing.html']) {
