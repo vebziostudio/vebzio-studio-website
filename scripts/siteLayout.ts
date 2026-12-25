@@ -53,7 +53,7 @@ export function renderHeaderHtml(currentPath: string, isHomepage = false): strin
       <a href="/" class="flex items-center gap-2.5 group shrink-0" aria-label="Vebzio Studio Home">
         <picture>
           <source srcset="/assets/vs-mark.webp" type="image/webp" />
-          <img src="/assets/vs-mark.png" alt="" width="36" height="36" class="w-9 h-9 object-contain shrink-0" aria-hidden="true" />
+          <img src="/assets/vs-mark.png" alt="Vebzio Studio custom website and software agency logo" width="36" height="36" class="w-9 h-9 object-contain shrink-0" />
         </picture>
         <span class="font-display font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">
           Vebzio<span class="text-brand-600 dark:text-brand-400">Studio</span>
@@ -139,7 +139,7 @@ export function renderHeaderHtml(currentPath: string, isHomepage = false): strin
         <div class="flex items-center gap-2">
           <picture>
             <source srcset="/assets/vs-mark.webp" type="image/webp" />
-            <img src="/assets/vs-mark.png" alt="" width="28" height="28" class="w-7 h-7 object-contain shrink-0" aria-hidden="true" />
+            <img src="/assets/vs-mark.png" alt="Vebzio Studio custom website and software agency logo" width="28" height="28" class="w-7 h-7 object-contain shrink-0" />
           </picture>
           <span class="font-display font-bold text-slate-900 dark:text-white">Vebzio<span class="text-brand-600 dark:text-brand-400">Studio</span></span>
         </div>

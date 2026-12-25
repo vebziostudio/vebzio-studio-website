@@ -184,114 +184,114 @@ export const SERVICE_LANDING_PAGES: readonly ServiceLandingPage[] = [
     h1: 'Custom Website Development Services Built for Trust & Enquiries',
     eyebrow: 'SERVICE • WEBSITE DEVELOPMENT',
     heroSummary:
-      'Vebzio Studio is a custom website agency in Kolhapur, India that builds fast sites for small and medium businesses. Our starter package costs ₹4,999 for up to 3 pages. Every build includes mobile design, contact forms, and [ADD: typical turnaround time] delivery.',
+      'Vebzio Studio is a custom website agency in Kolhapur, India. We build fast sites for small firms and growing brands. Our starter plan costs ₹4,999 for up to 3 pages. Every build uses a 7-step plan, 2 design edits, and 100% code ownership. Delivery takes [ADD: typical turnaround time].',
     answerFirstSummary:
-      'Custom website development at Vebzio Studio starts at ₹4,999 for 3 pages and goes up to ₹19,999 for an online store. Every site includes mobile design, WhatsApp links, contact forms, basic SEO, and security setup.',
+      'Custom website development at Vebzio Studio starts at ₹4,999 for 3 pages and goes up to ₹19,999 for a store. Each site has mobile pages, WhatsApp chat, lead forms, basic SEO, and HTTPS.',
     painPoints: [
       {
-        title: 'Outdated design hurts first impressions.',
+        title: 'Old design hurts first trust.',
         detail:
-          'Buyers check your online presence before they call. Cluttered templates make capable firms look unreliable.'
+          'Buyers check your site before they call. Messy pages make good firms look weak.'
       },
       {
-        title: 'Slow mobile pages lose visitors.',
+        title: 'Slow phone pages lose leads.',
         detail:
-          'Heavy builders lag on mobile networks. Visitors leave before they even read your offer.'
+          'Heavy tools lag on phone data. Visitors leave before they read your offer.'
       },
       {
-        title: 'No clear path to enquiries.',
+        title: 'No clear path to sales.',
         detail:
-          'Sites without clear buttons, WhatsApp links, and tracking leave you guessing where leads come from.'
+          'Sites without clear buttons, chat links, and tracking hide where leads come from.'
       }
     ],
     solutionsProvided: [
       {
-        title: 'Business & Corporate Sites.',
+        title: 'Small Business & Brand Sites.',
         detail:
-          'We write clear service pages and build clean HTML layouts. Each site guides buyers straight to an enquiry.'
+          'We write clear pages and build clean HTML code. Each site guides buyers straight to a call.'
       },
       {
-        title: 'Fast Landing Pages & Portfolios.',
+        title: 'Fast Landing Pages & Showcases.',
         detail:
-          'We build focused campaign pages and project showcases. Every layout works smoothly on phones and desktops.'
+          'We build sharp ad pages and work lists. Every page works well on phones and laptops.'
       },
       {
-        title: 'Site Redesign & Ongoing Care.',
+        title: 'Site Upgrades & Monthly Care.',
         detail:
-          'We upgrade slow legacy sites without losing search rankings. Optional monthly care plans keep everything patched.'
+          'We fix slow old sites while keeping search rank. Monthly care plans keep your site safe.'
       }
     ],
     features: [
-      'Up to 3, 6, or 10 structured pages, or a custom scope.',
-      'Mobile-first layout tested across phones, tablets, and desktops.',
-      'Checked contact and enquiry forms with spam protection.',
-      'Direct WhatsApp chat buttons and pre-filled enquiry links.',
-      'Clean heading order, canonical URLs, and Schema.org data.',
-      'Google Analytics and Tag Manager event tracking setup.',
-      'HTTPS encryption, security headers, and clean hosting setup.'
+      'Up to 3, 6, or 10 clean pages, or a custom plan.',
+      'Phone-first layout tested on phones, tablets, and PCs.',
+      'Safe contact and lead forms with spam checks.',
+      'Direct WhatsApp chat buttons and fast quote links.',
+      'Clean page headings, short URLs, and Schema tags.',
+      'Google tag and visit tracking set up from day one.',
+      'HTTPS lock, safe headers, and clean host setup.'
     ],
     businessBenefits: [
-      'Builds immediate trust with buyers across Maharashtra and India.',
-      'Captures leads directly through WhatsApp, email, or your CRM.',
-      'Creates a clean base that can grow into a web app later.'
+      'Builds fast trust with buyers across Pune, Mumbai, and India.',
+      'Sends leads straight to WhatsApp, email, or your CRM.',
+      'Gives you a clean base to add web app tools later.'
     ],
     useCases: [
-      'Startups launching their first credible service site.',
-      'Clinics, consultants, and firms replacing outdated pages.',
-      'Factories and B2B suppliers showing product catalogs online.',
-      'Agencies running focused ad and lead-generation pages.'
+      'New firms launching their first strong service site.',
+      'Clinics, coaches, and local teams updating old pages.',
+      'Plants and B2B sellers showing product lists online.',
+      'Ad teams running sharp pages to win more leads.'
     ],
     techStack: ['HTML5', 'Tailwind CSS', 'TypeScript', 'Vite', 'JSON-LD Schema', 'CDN Hosting'],
     pricingGuidance: {
-      summary: 'Approved site packages range from ₹4,999 to ₹19,999.',
+      summary: 'Approved site plans range from ₹4,999 to ₹19,999.',
       packages: [
-        { name: 'Starter Site', price: '₹4,999', bestFor: 'Individuals and small firms with up to 3 pages.' },
-        { name: 'Business Site (POPULAR)', price: '₹9,999', bestFor: 'Startups and growing firms with up to 6 pages.' },
-        { name: 'Premium Site', price: '₹14,999', bestFor: 'Established brands needing up to 10 pages.' },
-        { name: 'Online Store', price: '₹19,999', bestFor: 'Stores needing cart, checkout, and order tools.' }
+        { name: 'Starter Site', price: '₹4,999', bestFor: 'Solo teams and small firms with up to 3 pages.' },
+        { name: 'Business Site (POPULAR)', price: '₹9,999', bestFor: 'New firms and growing teams with up to 6 pages.' },
+        { name: 'Premium Site', price: '₹14,999', bestFor: 'Growing brands needing up to 10 pages.' },
+        { name: 'Online Store', price: '₹19,999', bestFor: 'Shops needing a cart, checkout, and order tools.' }
       ],
-      linkText: 'Compare all packages, add-ons, and payment terms'
+      linkText: 'See all plans, add-ons, and payment steps'
     },
     relatedProjectSlugs: ['hybrid-real-estate-portal', 'headless-ecommerce-razorpay'],
     relatedIndustryUrls: [
       { label: 'Real Estate Sites', url: '/solutions/real-estate/' },
-      { label: 'Healthcare & Clinic Sites', url: '/solutions/healthcare/' },
-      { label: 'Marketing Agency Sites', url: '/solutions/agencies/' }
+      { label: 'Clinic & Health Sites', url: '/solutions/healthcare/' },
+      { label: 'Ad Agency Sites', url: '/solutions/agencies/' }
     ],
     faqs: [
       {
         question: 'What is included in a typical business website build?',
         answer:
-          'A typical business site build includes custom design, mobile layout, contact forms, WhatsApp links, and basic SEO setup. Most projects also include analytics tracking, HTTPS security, and hosting setup. Packages start at ₹4,999 for up to 3 pages. Ask for a written scope before work starts.'
+          'A typical business site build has custom design, phone layout, lead forms, WhatsApp chat, and basic SEO. Most builds also include visit tracking, HTTPS lock, and host setup. Plans start at ₹4,999 for up to 3 pages. Ask for a clear scope before work starts.'
       },
       {
         question: 'How much does a custom site cost in India?',
         answer:
-          'A custom site at Vebzio Studio costs between ₹4,999 and ₹19,999 depending on page count and features. Our Starter package is ₹4,999 for 3 pages. The Business package is ₹9,999 for 6 pages, Premium is ₹14,999 for 10 pages, and online stores start at ₹19,999.'
+          'A custom site at Vebzio Studio costs ₹4,999 to ₹19,999 based on page count and tools. Our Starter plan is ₹4,999 for 3 pages. The Business plan is ₹9,999 for 6 pages, Premium is ₹14,999 for 10 pages, and shops start at ₹19,999.'
       },
       {
         question: 'How long does it take to build and launch a site?',
         answer:
-          'Delivery takes [ADD: typical turnaround time] depending on your page count, content readiness, and review speed. Every project follows our 7-stage process from discovery to launch. You receive a written delivery schedule inside your scope document before any coding begins.'
+          'Launch takes [ADD: typical turnaround time] based on your page count, text, and review speed. Every build uses our 7-step plan from kickoff to launch. You get a clear schedule in writing inside your scope before we write any code.'
       },
       {
         question: 'Difference between a static site and a web app?',
         answer:
-          'The difference between a static site and a web app is user logins and live data workflows. A static site shares your brand, services, and contact forms to win leads. A web app adds accounts, dashboards, and booking tools starting at ₹14,999.'
+          'The difference between a static site and a web app is user logins and live data tools. A static site shows your brand, work, and lead forms to win calls. A web app adds logins, dashboards, and booking tools starting at ₹14,999.'
       },
       {
         question: 'When should you redesign a slow legacy site?',
         answer:
-          'You should redesign a slow site when mobile pages lag, layouts break, or visitor enquiries drop. We preserve your existing URLs or map clean redirects so you keep your Google search rankings. We also upgrade your HTML structure, speed, and Schema.org data.'
+          'You should redesign a slow site when phone pages lag, layouts break, or leads drop. We keep your old links or set clean redirects so you hold your Google rank. We also boost your HTML order, load speed, and Schema tags.'
       },
       {
         question: 'How to start a project and keep source-code ownership?',
         answer:
-          'To start a project, book a free call and confirm your written scope. Payments split into 50% advance, 30% build milestone, and 20% final delivery. You retain full ownership of your domain, hosting account, and custom source code after final payment.'
+          'To start a project, book a free call and sign off on your scope. Pay in 3 steps: 50% start, 30% build, and 20% launch. You keep 100% ownership of your domain, host, and custom code after final payment.'
       }
     ],
     solutionType: 'Website Development',
-    ctaLabel: 'Request Free Consultation'
+    ctaLabel: 'Book Free Call'
   },
   {
     slug: 'web-app-development',
