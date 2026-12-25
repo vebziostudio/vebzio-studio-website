@@ -259,14 +259,12 @@ test.describe('Vebzio Studio End-to-End Journeys', () => {
     await page.locator('#catalogResetBtn').click();
     await expect(page.locator('#catalogEmptyState')).toBeHidden();
 
-    // Verify static FAQ accordion works on service page (first FAQ starts expanded; second toggles false -> true)
+    // Verify static FAQ answers are visible on service page for SEO/AEO crawlers
     await page.goto('/services/website-development/');
-    const firstSrvFaq = page.locator('[data-faq-toggle]').first();
-    await expect(firstSrvFaq).toHaveAttribute('aria-expanded', 'true');
-    const secondSrvFaq = page.locator('[data-faq-toggle]').nth(1);
-    await expect(secondSrvFaq).toHaveAttribute('aria-expanded', 'false');
-    await secondSrvFaq.click();
-    await expect(secondSrvFaq).toHaveAttribute('aria-expanded', 'true');
+    const srvFaqs = page.locator('[aria-label="Service Frequently Asked Questions"] article');
+    await expect(srvFaqs).toHaveCount(6);
+    await expect(srvFaqs.first().locator('p')).toBeVisible();
+    await expect(srvFaqs.nth(1).locator('p')).toBeVisible();
 
     expect(consoleErrors).toEqual([]);
   });
