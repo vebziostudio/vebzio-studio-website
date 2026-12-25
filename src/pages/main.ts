@@ -165,6 +165,7 @@ function initHeroProductPreview(): void {
 function renderCoreServices(): void {
   const container = document.getElementById('coreServicesGrid');
   if (!container) return;
+  const dot = (s: string) => (/[.!?]$/.test(s.trim()) ? s : `${s.trim()}.`);
 
   container.innerHTML = CORE_SERVICES.map(
     (srv) => `
@@ -175,25 +176,22 @@ function renderCoreServices(): void {
               <i data-lucide="${escapeHtml(srv.icon)}" class="w-5 h-5"></i>
             </div>
             <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
-              ${escapeHtml(srv.startingPriceNote)}
+              ${escapeHtml(dot(srv.startingPriceNote))}
             </span>
           </div>
 
-          <h3 class="text-xl font-extrabold text-slate-950 dark:text-white mb-2">${escapeHtml(srv.title)}</h3>
+          <h3 class="text-xl font-extrabold text-slate-950 dark:text-white mb-2">${escapeHtml(dot(srv.title))}</h3>
           <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">${escapeHtml(srv.shortDescription)}</p>
 
           <div class="mb-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 p-3.5">
             <div class="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-              Problems Solved
+              Problems Solved.
             </div>
             <ul class="space-y-1.5">
               ${srv.problemsSolved
                 .map(
-                  (prob) => `
-                <li class="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300">
-                  <i data-lucide="check" class="w-3.5 h-3.5 text-brand-500 shrink-0 mt-0.5"></i>
-                  <span>${escapeHtml(prob)}</span>
-                </li>`
+                  (prob) =>
+                    `<li class="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300"><span class="text-brand-500 font-bold">✓</span> ${escapeHtml(dot(prob))}</li>`
                 )
                 .join('')}
             </ul>
@@ -201,13 +199,13 @@ function renderCoreServices(): void {
 
           <div class="mb-5">
             <div class="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-              Includes
+              Includes.
             </div>
             <div class="flex flex-wrap gap-1.5">
               ${srv.keyFeatures
                 .map(
                   (feat) =>
-                    `<span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200">${escapeHtml(feat)}</span>`
+                    `<span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200">${escapeHtml(dot(feat))}</span>`
                 )
                 .join('')}
             </div>
@@ -502,6 +500,7 @@ function initCaseStudies(): void {
 function renderProcessSteps(): void {
   const container = document.getElementById('processGrid');
   if (!container) return;
+  const dot = (s: string) => (/[.!?]$/.test(s.trim()) ? s : `${s.trim()}.`);
 
   container.innerHTML = DELIVERY_PROCESS.map(
     (step) => `
@@ -509,19 +508,16 @@ function renderProcessSteps(): void {
         <div>
           <div class="flex items-center justify-between mb-3">
             <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl font-mono font-bold text-xs bg-brand-600 text-white">${escapeHtml(step.step)}</span>
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">${escapeHtml(step.duration)}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">${escapeHtml(dot(step.duration))}</span>
           </div>
-          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">${escapeHtml(step.title)}</h3>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">${escapeHtml(dot(step.title))}</h3>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">${escapeHtml(step.description)}</p>
         </div>
         <ul class="space-y-1.5 pt-3 border-t border-slate-100 dark:border-slate-800">
           ${step.outputs
             .map(
-              (o) => `
-            <li class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
-              <i data-lucide="check" class="w-3.5 h-3.5 text-brand-500 shrink-0"></i>
-              <span>${escapeHtml(o)}</span>
-            </li>`
+              (o) =>
+                `<li class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300"><span class="text-brand-500 font-bold">✓</span> ${escapeHtml(dot(o))}</li>`
             )
             .join('')}
         </ul>
@@ -533,6 +529,7 @@ function renderProcessSteps(): void {
 function renderWhyChooseSection(): void {
   const container = document.getElementById('whyChooseGrid');
   if (!container) return;
+  const dot = (s: string) => (/[.!?]$/.test(s.trim()) ? s : `${s.trim()}.`);
 
   container.innerHTML = WHY_CHOOSE_VEBZIO.map(
     (item) => `
@@ -541,11 +538,11 @@ function renderWhyChooseSection(): void {
           <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center border border-brand-200/70 dark:border-brand-700/40 mb-3">
             <i data-lucide="${escapeHtml(item.icon)}" class="w-5 h-5"></i>
           </div>
-          <h3 class="text-base font-bold text-slate-950 dark:text-white mb-1.5">${escapeHtml(item.title)}</h3>
+          <h3 class="text-base font-bold text-slate-950 dark:text-white mb-1.5">${escapeHtml(dot(item.title))}</h3>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">${escapeHtml(item.description)}</p>
         </div>
         <div class="pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] font-mono font-semibold text-emerald-700 dark:text-emerald-400">
-          ${escapeHtml(item.evidence)}
+          ${escapeHtml(dot(item.evidence))}
         </div>
       </article>
     `
@@ -636,11 +633,8 @@ function renderHomepagePricingTabbed(
                       <ul class="space-y-2 mb-6 flex-1">
                         ${pkg.features
                           .map(
-                            (f) => `
-                          <li class="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-200">
-                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 ${isPopular ? 'text-brand-600 dark:text-brand-400' : 'text-emerald-500'} shrink-0 mt-0.5"></i>
-                            <span>${escapeHtml(f)}</span>
-                          </li>`
+                            (f) =>
+                              `<li class="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-200"><span class="${isPopular ? 'text-brand-600 dark:text-brand-400' : 'text-emerald-500'} font-bold">✓</span> ${escapeHtml(/[.!?]$/.test(f.trim()) ? f : `${f.trim()}.`)}</li>`
                           )
                           .join('')}
                       </ul>

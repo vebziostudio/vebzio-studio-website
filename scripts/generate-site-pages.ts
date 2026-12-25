@@ -245,7 +245,7 @@ function buildHomepage(): string {
             </h1>
 
             <p class="summary text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-              Vebzio Studio is a custom website and software agency based in Kolhapur, India that builds sites, web apps, and AI tools. We bring [ADD: years of experience] years of delivery across 7 industries, with 6 system blueprints. Custom site packages start at ₹4,999, web apps at ₹14,999, and custom software at ₹99,999.
+              Vebzio Studio is a custom website and software agency in Kolhapur, India. We build sites, web apps, and AI tools for firms across India. Our starter plan costs ₹4,999 for up to 3 pages with 0 hidden fees. Every build includes a written scope, 7-step plan, 2 design edits, and 100% code ownership. We bring [ADD: years of experience] years of work across 7 industries and 6 system blueprints.
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
