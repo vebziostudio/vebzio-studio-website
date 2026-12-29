@@ -1629,7 +1629,8 @@ function buildSitemapXml(): string {
       freq: 'monthly'
     })),
     { loc: 'https://vebziostudio.me/privacy.html', priority: '0.3', freq: 'yearly' },
-    { loc: 'https://vebziostudio.me/terms.html', priority: '0.3', freq: 'yearly' }
+    { loc: 'https://vebziostudio.me/terms.html', priority: '0.3', freq: 'yearly' },
+    { loc: 'https://vebziostudio.me/refund.html', priority: '0.3', freq: 'yearly' }
   ];
 
   return `<?xml version="1.0" encoding="UTF-8"?>

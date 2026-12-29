@@ -199,3 +199,30 @@ export function csrfProtection(config: AppConfig): Middleware {
     await next();
   };
 }
+
+/**
+ * Verifies a Cloudflare Turnstile token when TURNSTILE_SECRET_KEY is configured.
+ */
+export async function verifyTurnstileToken(
+  token: string | undefined,
+  secretKey: string,
+  remoteIp?: string
+): Promise<boolean> {
+  if (!secretKey) return true;
+  if (!token || token.trim().length === 0) return false;
+
+  const body = new URLSearchParams({
+    secret: secretKey,
+    response: token.trim(),
+    ...(remoteIp ? { remoteip: remoteIp } : {})
+  });
+
+  const resp = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body
+  });
+  if (!resp.ok) return false;
+  const data = (await resp.json()) as { success?: boolean };
+  return data.success === true;
+}

@@ -8,6 +8,7 @@ function collectHtmlInputs(): Record<string, string> {
     pricingLegacy: resolve(__dirname, 'pricing.html'),
     privacy: resolve(__dirname, 'privacy.html'),
     terms: resolve(__dirname, 'terms.html'),
+    refund: resolve(__dirname, 'refund.html'),
     admin: resolve(__dirname, 'admin.html'),
     notFound: resolve(__dirname, '404.html')
   };

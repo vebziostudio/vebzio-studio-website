@@ -18,10 +18,17 @@
 *.sqlite-shm
 *.sqlite-wal
 
-# Test artifacts
+# Test artifacts & audit reports
 /playwright-report/
 /test-results/
 /coverage/
+audit-report.md
+
+# Private uploads, keys & certs
+/private_uploads/
+*.pem
+*.key
+*.sql
 
 # OS & Editor
 .DS_Store

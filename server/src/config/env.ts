@@ -24,6 +24,12 @@ const envSchema = z.object({
     .string()
     .min(16)
     .default('dev_only_payment_secret_replace_with_32_plus_random_bytes'),
+  LEAD_ENCRYPTION_KEY: z
+    .string()
+    .min(16)
+    .default('dev_only_lead_aes_256_gcm_key_replace_with_32_plus_chars'),
+  ADMIN_ROUTE_PATH: z.string().min(1).default('/admin.html'),
+  TURNSTILE_SECRET_KEY: z.string().optional().default(''),
   CORS_ALLOWED_ORIGINS: z
     .string()
     .default(
@@ -48,6 +54,9 @@ export interface AppConfig {
   cookieSecret: string;
   webhookSecret: string;
   paymentKeySecret: string;
+  leadEncryptionKey: string;
+  adminRoutePath: string;
+  turnstileSecretKey: string;
   corsAllowedOrigins: string[];
   rateLimitWindowMs: number;
   rateLimitMaxPublic: number;
@@ -64,7 +73,8 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env): AppConfig {
       ['JWT_SECRET', parsed.JWT_SECRET],
       ['COOKIE_SECRET', parsed.COOKIE_SECRET],
       ['WEBHOOK_SECRET', parsed.WEBHOOK_SECRET],
-      ['PAYMENT_KEY_SECRET', parsed.PAYMENT_KEY_SECRET]
+      ['PAYMENT_KEY_SECRET', parsed.PAYMENT_KEY_SECRET],
+      ['LEAD_ENCRYPTION_KEY', parsed.LEAD_ENCRYPTION_KEY]
     ] as const;
 
     for (const [name, value] of secrets) {
@@ -89,6 +99,9 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env): AppConfig {
     cookieSecret: parsed.COOKIE_SECRET,
     webhookSecret: parsed.WEBHOOK_SECRET,
     paymentKeySecret: parsed.PAYMENT_KEY_SECRET,
+    leadEncryptionKey: parsed.LEAD_ENCRYPTION_KEY,
+    adminRoutePath: parsed.ADMIN_ROUTE_PATH.startsWith('/') ? parsed.ADMIN_ROUTE_PATH : `/${parsed.ADMIN_ROUTE_PATH}`,
+    turnstileSecretKey: parsed.TURNSTILE_SECRET_KEY,
     corsAllowedOrigins: parsed.CORS_ALLOWED_ORIGINS.split(',')
       .map((s) => s.trim())
       .filter(Boolean),

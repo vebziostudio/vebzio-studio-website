@@ -1,12 +1,21 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  buildTotpUri,
   computeHmacSha256,
+  computeTotpCode,
+  decryptPiiAesGcm,
+  encryptPiiAesGcm,
+  generateRecoveryCodes,
+  generateTotpSecret,
   hashPassword,
+  maskEmail,
+  maskPhone,
   signAccessToken,
   verifyAccessToken,
   verifyHmacSha256,
-  verifyPassword
+  verifyPassword,
+  verifyTotpCode
 } from '../../server/src/utils/crypto.js';
 import { redactSensitiveData } from '../../server/src/utils/logger.js';
 import {
@@ -191,5 +200,30 @@ test('updateEnquirySchema accepts all official CRM pipeline statuses', () => {
     const parsed = updateEnquirySchema.safeParse({ status, note: `Pipeline stage moved to ${status}` });
     assert.equal(parsed.success, true);
   }
+});
+
+test('AES-256-GCM PII encryption, tamper detection, and masking work accurately', () => {
+  const key = 'test_lead_encryption_key_32_bytes_minimum!';
+  const encrypted = encryptPiiAesGcm('+91-9322554318', key);
+  assert.ok(encrypted.startsWith('v1.'));
+  assert.equal(decryptPiiAesGcm(encrypted, key), '+91-9322554318');
+  assert.throws(() => decryptPiiAesGcm(`${encrypted.slice(0, -2)}AA`, key));
+  assert.equal(maskEmail('vebziostudio@gmail.com'), 've***@gmail.com');
+  assert.equal(maskPhone('+91 9322554318'), '*********4318');
+});
+
+test('TOTP 2FA secret, URI, code verification, and 8 recovery codes work accurately', () => {
+  const secret = generateTotpSecret();
+  assert.ok(secret.length >= 32);
+  const uri = buildTotpUri(secret, 'owner@vebziostudio.me');
+  assert.ok(uri.startsWith('otpauth://totp/'));
+  const now = 1_760_000_000_000;
+  const code = computeTotpCode(secret, now);
+  assert.match(code, /^\d{6}$/);
+  assert.equal(verifyTotpCode(secret, code, 1, now), true);
+  assert.equal(verifyTotpCode(secret, '000000', 0, now), code === '000000');
+  const codes = generateRecoveryCodes(8);
+  assert.equal(codes.length, 8);
+  assert.match(codes[0] ?? '', /^[0-9A-F]{4}-[0-9A-F]{4}$/);
 });
 

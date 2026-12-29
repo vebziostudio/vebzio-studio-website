@@ -381,6 +381,15 @@ export function createAppServer(config: AppConfig): ServerBundle {
     };
 
     try {
+      const normalizedAdminPath = config.adminRoutePath.toLowerCase();
+      if (
+        (ctx.path === '/admin' || ctx.path === '/admin.html') &&
+        normalizedAdminPath !== '/admin' &&
+        normalizedAdminPath !== '/admin.html'
+      ) {
+        throw Errors.notFound('Route not found.');
+      }
+
       if (ctx.method === 'POST' || ctx.method === 'PATCH' || ctx.method === 'PUT' || ctx.method === 'DELETE') {
         ctx.rawBody = await readBodyWithLimit(req, 65_536);
         if (ctx.rawBody.trim().length > 0) {

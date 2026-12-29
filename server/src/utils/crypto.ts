@@ -147,3 +147,138 @@ export function verifyAccessToken(token: string, secret: string): AccessTokenPay
     return null;
   }
 }
+
+function deriveAes256Key(secret: string): Buffer {
+  return crypto.createHash('sha256').update(secret, 'utf8').digest();
+}
+
+/**
+ * Encrypts sensitive PII using AES-256-GCM with a random 12-byte IV.
+ */
+export function encryptPiiAesGcm(plaintext: string, keyMaterial: string): string {
+  const key = deriveAes256Key(keyMaterial);
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);
+  const encrypted = Buffer.concat([cipher.update(plaintext, 'utf8'), cipher.final()]);
+  const authTag = cipher.getAuthTag();
+  return `v1.${iv.toString('base64url')}.${authTag.toString('base64url')}.${encrypted.toString('base64url')}`;
+}
+
+/**
+ * Decrypts AES-256-GCM encrypted PII and verifies authentication tag integrity.
+ */
+export function decryptPiiAesGcm(payload: string, keyMaterial: string): string {
+  const [version, ivB64, tagB64, dataB64] = payload.split('.');
+  if (version !== 'v1' || !ivB64 || !tagB64 || !dataB64) {
+    throw new Error('Invalid encrypted PII payload format.');
+  }
+  const key = deriveAes256Key(keyMaterial);
+  const decipher = crypto.createDecipheriv('aes-256-gcm', key, Buffer.from(ivB64, 'base64url'));
+  decipher.setAuthTag(Buffer.from(tagB64, 'base64url'));
+  const decrypted = Buffer.concat([
+    decipher.update(Buffer.from(dataB64, 'base64url')),
+    decipher.final()
+  ]);
+  return decrypted.toString('utf8');
+}
+
+export function maskEmail(email: string): string {
+  const [local, domain] = email.split('@');
+  if (!local || !domain) return '***';
+  const visible = local.slice(0, 2);
+  return `${visible}***@${domain}`;
+}
+
+export function maskPhone(phone: string): string {
+  const digits = phone.replace(/\s+/g, '');
+  if (digits.length <= 4) return '****';
+  return `${'*'.repeat(digits.length - 4)}${digits.slice(-4)}`;
+}
+
+const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+
+function encodeBase32(buf: Buffer): string {
+  let bits = 0;
+  let value = 0;
+  let output = '';
+  for (const byte of buf) {
+    value = (value << 8) | byte;
+    bits += 8;
+    while (bits >= 5) {
+      output += BASE32_ALPHABET[(value >>> (bits - 5)) & 31];
+      bits -= 5;
+    }
+  }
+  if (bits > 0) {
+    output += BASE32_ALPHABET[(value << (5 - bits)) & 31];
+  }
+  return output;
+}
+
+function decodeBase32(input: string): Buffer {
+  const clean = input.toUpperCase().replace(/=+$/, '').replace(/\s+/g, '');
+  let bits = 0;
+  let value = 0;
+  const bytes: number[] = [];
+  for (const ch of clean) {
+    const idx = BASE32_ALPHABET.indexOf(ch);
+    if (idx === -1) throw new Error('Invalid Base32 TOTP secret.');
+    value = (value << 5) | idx;
+    bits += 5;
+    if (bits >= 8) {
+      bytes.push((value >>> (bits - 8)) & 255);
+      bits -= 8;
+    }
+  }
+  return Buffer.from(bytes);
+}
+
+/**
+ * Generates an RFC 6238 Base32 TOTP secret (160-bit).
+ */
+export function generateTotpSecret(bytes = 20): string {
+  return encodeBase32(crypto.randomBytes(bytes));
+}
+
+export function buildTotpUri(secretBase32: string, accountEmail: string, issuer = 'Vebzio Studio'): string {
+  const label = encodeURIComponent(`${issuer}:${accountEmail}`);
+  return `otpauth://totp/${label}?secret=${secretBase32}&issuer=${encodeURIComponent(issuer)}&algorithm=SHA1&digits=6&period=30`;
+}
+
+export function computeTotpCode(secretBase32: string, timeMs = Date.now(), stepSeconds = 30): string {
+  const key = decodeBase32(secretBase32);
+  const counter = Math.floor(timeMs / 1000 / stepSeconds);
+  const counterBuf = Buffer.alloc(8);
+  counterBuf.writeBigUInt64BE(BigInt(counter));
+  const hmac = crypto.createHmac('sha1', key).update(counterBuf).digest();
+  const offset = (hmac[hmac.length - 1] ?? 0) & 0x0f;
+  const binary =
+    (((hmac[offset] ?? 0) & 0x7f) << 24) |
+    (((hmac[offset + 1] ?? 0) & 0xff) << 16) |
+    (((hmac[offset + 2] ?? 0) & 0xff) << 8) |
+    ((hmac[offset + 3] ?? 0) & 0xff);
+  return String(binary % 1_000_000).padStart(6, '0');
+}
+
+export function verifyTotpCode(
+  secretBase32: string,
+  code: string,
+  windowSteps = 1,
+  timeMs = Date.now()
+): boolean {
+  const normalized = code.trim();
+  if (!/^\d{6}$/.test(normalized)) return false;
+  for (let offset = -windowSteps; offset <= windowSteps; offset += 1) {
+    const candidate = computeTotpCode(secretBase32, timeMs + offset * 30_000);
+    if (crypto.timingSafeEqual(Buffer.from(candidate), Buffer.from(normalized))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+export function generateRecoveryCodes(count = 8): string[] {
+  return Array.from({ length: count }, () =>
+    `${crypto.randomBytes(2).toString('hex').toUpperCase()}-${crypto.randomBytes(2).toString('hex').toUpperCase()}`
+  );
+}
